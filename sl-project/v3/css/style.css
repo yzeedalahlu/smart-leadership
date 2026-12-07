@@ -531,7 +531,7 @@ details[open]>summary::after{transform:translateY(.15rem) rotate(-135deg)}
 }
 .anatomy{padding:1rem;border-radius:var(--r);border:1px solid var(--line);background:#fff}
 .ana-text{line-height:2.4;margin:.4rem 0 .8rem}
-.seg{background:var(--cl);border-bottom:2px solid var(--c);padding:.1rem .3rem;border-radius:.3rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.seg{display:inline-block;max-width:100%;margin-block:.15rem;line-height:1.9;background:var(--cl);border-bottom:2px solid var(--c);padding:.1rem .35rem;border-radius:.3rem}
 .seg-l{display:inline-block;margin-inline-end:.35rem;padding:0 .4rem;border-radius:.3rem;background:var(--c);color:#fff;font-size:.72rem;font-weight:700;line-height:1.6;vertical-align:.12em}
 .ptags{display:flex;flex-wrap:wrap;gap:.35rem}
 .ptag{padding:0 .6rem;border-radius:999px;background:var(--cl);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);font-size:.8rem;font-weight:700;line-height:1.8}
