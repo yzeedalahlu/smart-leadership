@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كتيب القيادة الذكية</title>
+<meta name="description" content="مبادرة للتمكين الرقمي وتوظيف التقنيات الذكية في البيئة المدرسية">
+<meta name="theme-color" content="#14525C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314525C'/%3E%3Cg fill='none' stroke='%23C9A45C' stroke-width='1.8'%3E%3Crect x='9' y='9' width='14' height='14'/%3E%3Crect x='9' y='9' width='14' height='14' transform='rotate(45 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="cover">
+
+<!-- مجموعة الأيقونات: رسم موحد (خط 1.75، أطراف مدورة) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <symbol id="i-copilot" viewBox="0 0 24 24"><path d="M5 4.5h14A2 2 0 0 1 21 6.5v8.5a2 2 0 0 1-2 2h-5.6L9 20.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/><path d="M12 7.6l.95 2.15 2.15.95-2.15.95L12 13.8l-.95-2.15L8.9 10.7l2.15-.95z"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6h3a4 4 0 0 1 4 4v1M7 18h3a4 4 0 0 0 4-4v-1M14 12h3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M7.5 9h.01M7.5 12.5h.01M7.5 16h.01M11 9h5.5M11 12.5h5.5M11 16h3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10 5 7 4.5 3.5 5v12.2c3.5-.4 6.5.1 8.5 1.6 2-1.5 5-2 8.5-1.6V5C17 4.5 14 5 12 6.6zM12 6.6v12.2"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.2"/><path d="M8 20.5l1.8-4M16 20.5l-1.8-4M12 16.5v4M7.5 8.2h3.5v3H7.5zM14 9h3M14 12h2"/></symbol>
+  <symbol id="i-notebook" viewBox="0 0 24 24"><rect x="5.5" y="3" width="14" height="18" rx="2.6"/><path d="M9.5 3v18M12.8 8h3.6M12.8 11.5h3.6M3 7.5h2.5M3 12h2.5M3 16.5h2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24"><path d="M10 6h10.5M10 12h10.5M10 18h10.5M3.5 6.2l1.3 1.3 2.4-2.6M3.5 12.2l1.3 1.3 2.4-2.6M3.5 18.2l1.3 1.3 2.4-2.6"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20.5L14.5 10M13.5 4.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9zM19 12.5l.7 1.5 1.5.7-1.5.7-.7 1.5-.7-1.5-1.5-.7 1.5-.7z"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.7M12 16.9h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11.5" height="11.5" rx="2.6"/><path d="M5 15.5v-9A2.5 2.5 0 0 1 7.5 4H15"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+  <symbol id="i-index" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.1 1.1 1.9v.3h5v-.3c0-.8.5-1.4 1.1-1.9A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.2c0 4.4-3.1 8-7.5 9.8-4.4-1.8-7.5-5.4-7.5-9.8V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-star8" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.2"/><rect x="6" y="6" width="12" height="12" rx="1.2" transform="rotate(45 12 12)"/></symbol>
+  <symbol id="i-admin" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2.6"/><path d="M9 4.5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v.5M9 13.2l2.2 2.2 4.3-4.4"/></symbol>
+  <symbol id="i-teacher" viewBox="0 0 24 24"><path d="M3 4.5h18M5 4.5V14h14V4.5M12 14v4M8.5 20.5l3.5-2.5 3.5 2.5M9 9.5l2 2 4-4"/></symbol>
+  <symbol id="i-student" viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14zM6.5 11.8V16c0 1.3 2.5 2.5 5.5 2.5s5.5-1.2 5.5-2.5v-4.2M21.5 9.5V15"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+  <!-- V3: أيقونات الصفحة التعريفية بالرسم نفسه -->
+  <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/><circle cx="12" cy="12" r="6.4"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.2 17.5a9 9 0 1 1 15.6 0"/><path d="M12 13.5l4-4.5M12 13.5h.01M7 13.5h.01M17 13.5h.01"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M3.5 7V5h10v2M8.5 5v14M6.5 19h4M14.5 12.5v-1.5h6v1.5M17.5 11v8M16 19h3"/></symbol>
+ </defs>
+</svg>
+
+<a class="skip" href="#book">انتقل إلى المحتوى</a>
+
+<div class="app" id="app">
+
+ <header class="topbar">
+  <button class="brand" type="button" data-go="0" aria-label="الغلاف">
+   <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#14525C"/><g fill="none" stroke="#C9A45C" stroke-width="1.7"><rect x="9" y="9" width="14" height="14"/><rect x="9" y="9" width="14" height="14" transform="rotate(45 16 16)"/></g><circle cx="16" cy="16" r="2.2" fill="#fff"/></svg>
+   <span class="brand-name">القيادة الذكية</span>
+  </button>
+  <p class="where" id="where"></p>
+  <div class="tools">
+   <button id="zm" class="icon-btn" type="button" aria-label="تصغير الخط">أ−</button>
+   <button id="zp" class="icon-btn" type="button" aria-label="تكبير الخط">أ+</button>
+   <button id="idx" class="icon-btn compact-only" type="button" aria-label="فتح الفهرس" aria-expanded="false" aria-controls="rail"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+ </header>
+
+ <nav class="dots" id="dots" aria-label="مواضع الكتيب"></nav>
+
+ <div class="shell">
+  <aside class="rail" id="rail" aria-label="الفهرس">
+   <div class="rail-head">
+    <p class="rail-title">الفهرس<span class="en">Contents</span></p>
+    <button class="icon-btn compact-only" type="button" id="railClose" aria-label="إغلاق الفهرس"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+   </div>
+   <ol class="route" id="railList"></ol>
+  </aside>
+  <main id="stage" tabindex="-1">
+   <div class="book" id="book"></div>
+  </main>
+ </div>
+
+ <nav class="dock" aria-label="التنقل بين الصفحات">
+  <div class="dock-in">
+   <button id="prev" class="btn ghost" type="button"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg><span>السابق</span></button>
+   <div class="dock-mid">
+    <button id="home" class="btn soft" type="button"><svg class="ico" aria-hidden="true"><use href="#i-index"/></svg><span>الفهرس</span></button>
+    <span id="num" class="num" aria-live="polite"></span>
+   </div>
+   <button id="next" class="btn solid" type="button"><span>التالي</span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </div>
+ </nav>
+
+ <div class="scrim" id="scrim" hidden></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
