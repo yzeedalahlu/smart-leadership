@@ -1,5 +1,6 @@
-/* القيادة الذكية: منطق الكتيب (V3 · المرحلة الثانية: كتيب معرفي دون نظام إنجاز).
-   المحتوى (apps و roles و ready و cover و about) في content.js.
+/* القيادة الذكية: منطق الكتيب (V3 · المرحلة الرابعة: هندسة البرومبت والمكتبة الذكية).
+   المحتوى (apps و roles و ready و cover و about و PE و LIB_UI) في content.js،
+   وبيانات المكتبة (LIBRARY) في prompt-library.js مستخرجة حرفيًا من ملف Word.
    التخزين المحلي يحفظ تفضيلات الاستخدام فقط: الفئة المختارة وحجم الخط. */
 (function () {
 'use strict';
@@ -12,9 +13,8 @@ const ico = (n, c = '') => `<svg class="ico ${c}" aria-hidden="true" focusable="
 const APP_ICON = ['copilot', 'flow', 'list', 'book', 'board', 'notebook'];
 const ROLE_ICON = { prin: 'star8', admin: 'admin', teach: 'teacher', stud: 'student', all: 'layers' };
 const ROLE_ORDER = ['prin', 'admin', 'teach', 'stud', 'all'];
-const KIND_ICON = { cover: 'star8', about: 'about', role: 'target', guide: 'wand', build: 'spark', };
-const KIND_SUB = { cover: 'Smart Leadership', about: 'About the Initiative', role: 'Choose your role', guide: 'Prompt Engineering', build: 'Prompt Builder' };
-const EMPTY_PROMPT = 'يظهر البرومبت هنا.';
+const KIND_ICON = { cover: 'star8', about: 'about', role: 'target', guide: 'wand', lib: 'library' };
+const KIND_SUB = { cover: 'Smart Leadership', about: 'About the Initiative', role: 'Choose your role', guide: 'Prompt Engineering', lib: 'Smart Prompt Library' };
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- التفضيلات (الفئة فقط؛ حجم الخط بمفتاح مستقل) ---------- */
@@ -41,7 +41,7 @@ function screen(html, cls, props) {
   return s;
 }
 const li = x => `<ul>${x.map(t => `<li>${t}</li>`).join('')}</ul>`;
-const copyBox = t => `<div class="prompt">${ico('wand', 'pi')}<span class="ptext">${t}</span><button type="button" class="btn mini" data-copy>${ico('copy')}<span class="lbl">انسخ البرومبت</span></button></div>`;
+const copyBox = t => `<div class="prompt">${ico('wand', 'pi')}<span class="ptext">${t}</span><button type="button" class="btn mini" data-copy>${ico('copy')}<span class="lbl">نسخ البرومبت</span></button></div>`;
 
 /* كوكبة التطبيقات الستة: نقطة لكل تطبيق حول نجمة ثمانية (هوية الغلاف الأصلية) */
 function art(uid, mode) {
@@ -245,44 +245,145 @@ apps.forEach((a, k) => {
   }
 });
 
-/* ---------- هندسة البرومبت ---------- */
-const guide = screen(`<header class="sec-head"><h2>هندسة البرومبت<span class="en">Prompt Engineering</span></h2>
- <p>البرومبت هو الطلب الذي تكتبه للذكاء الاصطناعي. كلما كان أوضح، كانت الإجابة أقرب لما تريد، ووصلت إليها أسرع.</p></header>
- <section class="blk"><h3>خمسة عناصر لبرومبت قوي</h3>
- <ul class="five">
-  <li><strong>الدور:</strong> <span>من تريده أن يكون؟</span></li><li><strong>المهمة:</strong> <span>ماذا تريد بالضبط؟</span></li><li><strong>السياق:</strong> <span>لمن، ولماذا؟</span></li><li><strong>الشكل:</strong> <span>جدول، نقاط، خطاب، وبأي طول؟</span></li><li><strong>الشروط:</strong> <span>ما الذي يلتزم به أو يتجنبه؟</span></li></ul></section>
- <section class="blk versus"><div class="vs weak"><h3>ضعيف</h3><p>اكتب نشاطاً عن الماء.</p></div>
-  <div class="vs strong"><h3>قوي</h3>${copyBox('أنت معلمة علوم. صممي نشاطاً جماعياً عن دورة الماء لطالبات الصف الرابع، مدته 10 دقائق، بأدوات متوفرة في الصف، واكتبيه في خطوات مرقمة مع سؤال تقويم.')}</div></section>
- <section class="blk"><h3>لتصل أسرع</h3><ul class="fast"><li>اطلب شيئاً واحداً في كل مرة.</li><li>أعطه مثالاً للشكل الذي يعجبك.</li><li>حسن النتيجة بطلب متابعة: اختصر، بسط، حولها لجدول.</li><li>قل له: اسألني قبل أن تبدأ إذا نقصت معلومة.</li></ul></section>
- <div class="note">${ico('shield')}<p><strong>استخدام مسؤول:</strong> لا تكتب أسماء الطلاب أو بياناتهم، وراجع الإجابة قبل اعتمادها لأنها قد تخطئ. استخدام الصغار يكون بإشراف.</p></div>`,
- 'guide', { kind: 'guide', title: 'هندسة البرومبت', toc: '1' });
+/* ---------- هندسة البرومبت (المرحلة الرابعة) ---------- */
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const PART = Object.fromEntries(PE.parts.map(x => [x.k, x]));
+const PE_SECTIONS = ['ما البرومبت؟', 'ما هندسة البرومبت؟', 'لماذا نهتم بصياغة البرومبت؟', 'مكونات البرومبت الاحترافي', 'خطوات كتابة برومبت فعّال', 'أمثلة قبل التحسين وبعده', 'أخطاء شائعة عند كتابة البرومبت', 'تحسين البرومبت تدريجيًا', 'التحقق من جودة المخرجات', 'الاستخدام الآمن والمسؤول', 'أسئلة معرفية اختيارية', 'الانتقال إلى المكتبة الذكية'];
+const peSec = (n, en, html, cls = '') => `<section class="pe-sec ${cls}" id="pe-${n}" aria-labelledby="pe-${n}-h">
+  <header class="pe-h"><span class="pe-n" aria-hidden="true">${String(n).padStart(2, '0')}</span><h3 id="pe-${n}-h">${PE_SECTIONS[n - 1]}<span class="en">${en}</span></h3></header>${html}</section>`;
+const ptag = k => `<span class="ptag pt-${k}">${PART[k].t}</span>`;
+const examplesByRole = Object.keys(roles).map(r => `<div class="ex-role"${forAttr(r)}>
+   <h4 class="path"><span class="role-ic">${ico(ROLE_ICON[r])}</span>${roles[r]}</h4>
+   ${PE.examples.filter(x => x.for === r).map(x => `<article class="ex">
+    <header><h5>${x.t}</h5><p><strong>الهدف:</strong> ${x.goal}</p></header>
+    <div class="ex-cmp">
+     <div class="ex-before"><p class="ex-k">${ico('close')}قبل التحسين</p><p class="ex-p">«${x.before}»</p></div>
+     <div class="ex-after"><p class="ex-k">${ico('check')}بعد التحسين</p>${copyBox(x.after)}</div>
+    </div>
+    <div class="ex-why"><p class="ex-k2">لماذا هو أفضل؟</p><ul>${x.why.map(t => `<li>${t}</li>`).join('')}</ul>
+     <p class="ex-k2">العناصر المضافة</p><p class="ptags">${x.added.map(ptag).join('')}</p></div>
+   </article>`).join('')}
+   ${r === 'stud' ? `<p class="ex-note">${ico('shield')}<span>${PE.studNote}</span></p>` : ''}
+   <details class="ex-ready"><summary>${ico('wand')}برومبت جاهز للتجربة</summary>${copyBox(ready[r])}</details>
+  </div>`).join('');
 
-/* ---------- ابن برومبتك ---------- */
-const FIELDS = [['الدور', 'معلمة لغتي'], ['المهمة', 'إعداد 5 أسئلة فهم'], ['السياق', 'لطالبات الصف الثالث'], ['الشكل', 'قائمة مرقمة'], ['الشروط', 'لغة بسيطة']];
-const build = screen(`<header class="sec-head"><h2>ابن برومبتك<span class="en">Prompt Builder</span></h2><p>املأ الخانات، ويتكون البرومبت أمامك.</p></header>
- <div class="builder">
-  <div class="fields">${FIELDS.map(f => `<label class="field">${f[0]}<input type="text" data-f="${f[0]}" placeholder="مثال: ${f[1]}" autocomplete="off"></label>`).join('')}</div>
-  <div class="preview"><div class="prompt live">${ico('wand', 'pi')}<span class="ptext" id="out" aria-live="polite">${EMPTY_PROMPT}</span><button type="button" class="btn mini" data-copy id="copyOut" disabled>${ico('copy')}<span class="lbl">انسخ البرومبت</span></button></div></div>
- </div>
- <header class="sec-head sub"><h3>برومبتات جاهزة</h3></header>
- <div class="ready">${Object.keys(roles).map(r => `<div class="rcard" data-for="${r}"><div class="rhead"><span class="role-ic">${ico(ROLE_ICON[r])}</span><strong>${roles[r]}</strong></div>${copyBox(ready[r])}</div>`).join('')}</div>`,
- 'build', { kind: 'build', title: 'ابن برومبتك', toc: '1' });
-build.addEventListener('input', () => {
-  const parts = $$('[data-f]', build).map(x => {
-    const v = x.value.trim().replace(/[.。]+$/, '').trim();
-    return v ? (x.dataset.f === 'الدور' ? 'أنت: ' : x.dataset.f + ': ') + v : '';
-  }).filter(Boolean);
-  const txt = parts.length ? parts.join('. ') + '.' : '';
-  $('#out').textContent = txt || EMPTY_PROMPT;
-  $('#copyOut').disabled = !txt;
-});
+const guide = screen(`<header class="sec-head"><h2>${PE.title}<span class="en">${PE.en}</span></h2><p>${PE.lead}</p></header>
+ <nav class="pe-nav" aria-label="أقسام صفحة هندسة البرومبت"><ol>${PE_SECTIONS.map((t, n) => `<li><button type="button" data-jump="pe-${n + 1}"><span aria-hidden="true">${n + 1}</span>${t}</button></li>`).join('')}</ol></nav>
+ ${peSec(1, 'What is a prompt?', `<div class="pe-def"><p>${PE.what.def}</p><p class="pe-eg"><span>مثال</span>«${PE.what.ex}»</p></div>`)}
+ ${peSec(2, 'Prompt engineering', `<div class="pe-def alt"><p>${PE.eng.def}</p></div><p class="ex-k2">ما الذي يؤثر في جودة النتيجة؟</p><ul class="pe-factors">${PE.eng.factors.map(f => `<li><b>${f.t}</b><span>${f.d}</span></li>`).join('')}</ul>`)}
+ ${peSec(3, 'Why it matters', `<ul class="pe-why">${PE.why.points.map(t => `<li>${ico('check')}<span>${t}</span></li>`).join('')}</ul><p class="pe-caution">${ico('about')}<span>${PE.why.caution}</span></p>`)}
+ ${peSec(4, 'Six elements', `<figure class="hub" aria-label="العناصر الستة للبرومبت الاحترافي">
+   <div class="hub-core" aria-hidden="true">${ico('star8')}<b>برومبت احترافي</b></div>
+   <ol class="hub-items">${PE.parts.map((x, n) => `<li class="pt-${x.k}"><span class="hub-i" aria-hidden="true">${n + 1}</span><b>${x.t}<span class="en">${x.en}</span></b><small>${x.q}</small></li>`).join('')}</ol>
+  </figure>
+  <p class="pe-note">${ico('bulb')}<span>${PE.partsNote}</span></p>
+  <div class="anatomy"><p class="ex-k2">مثال: كل لون يمثل عنصرًا من العناصر الستة</p>
+   <p class="ana-text">${PE.sample.map(x => `<span class="seg pt-${x.k}"><span class="seg-l">${PART[x.k].t}</span>${x.t}</span>`).join(' ')}</p>
+   ${copyBox(PE.sample.map(x => x.t).join(' '))}</div>`)}
+ ${peSec(5, 'Writing steps', `<ol class="usage">${PE.steps.map(x => `<li><span class="u-n" aria-hidden="true"></span><div class="u-t"><b>${x.t}</b><span>${x.d}</span></div></li>`).join('')}</ol>
+  <figure class="cycle"><figcaption>${ico('bulb')}<span>${PE.stepsNote}</span></figcaption>
+   <ol aria-label="دورة تحسين البرومبت">${PE.cycle.map((t, n) => `<li><span aria-hidden="true">${n + 1}</span>${t}</li>`).join('')}</ol>
+   <p class="cycle-back">${ico('prev')}<span>ثم تبدأ الدورة من جديد حتى تصل النتيجة إلى الهدف.</span></p></figure>`)}
+ ${peSec(6, 'Before & after', `<p class="panel-lead">تظهر الأمثلة بحسب الفئة المختارة، وعند اختيار «الكل» تظهر أمثلة الفئات جميعها.</p>${examplesByRole}`)}
+ ${peSec(7, 'Common mistakes', `<ul class="mk">${PE.mistakes.map(x => `<li><p class="mk-m">${ico('close')}<span>${x.m}</span></p><p class="mk-f">${ico('check')}<span>${x.fix}</span></p></li>`).join('')}</ul>`)}
+ ${peSec(8, 'Iterate', `<p class="panel-lead">${PE.iterate.intro}</p><ol class="iter">${PE.iterate.rounds.map(x => `<li><p class="it-t">${x.t}</p><p class="it-p">«${x.p}»</p><p class="it-r">${ico('next')}<span>${x.r}</span></p></li>`).join('')}</ol>
+  <ul class="fast">${PE.iterate.tips.map(t => `<li>${t}</li>`).join('')}</ul>`)}
+ ${peSec(9, 'Check the output', `<ul class="verify">${PE.verify.map(x => `<li>${ico('check')}<div><b>${x.t}</b><span>${x.d}</span></div></li>`).join('')}</ul>`)}
+ ${peSec(10, 'Responsible use', `<ul class="pe-safe">${PE.safe.map(x => `<li>${ico(x.i)}<div><b>${x.t}</b><span>${x.d}</span></div></li>`).join('')}</ul>`)}
+ ${peSec(11, 'Optional questions', `<p class="panel-lead">${QUIZ_LEAD}</p>${PE.quiz.map((x, n) => quizItem('pe', x, n, PE.quiz.length)).join('')}`, 'pe-quiz')}
+ ${peSec(12, 'Smart library', `<div class="pe-lib" data-for="teach">${ico('library')}<div><b>${PE.lib.t}</b><p>${PE.lib.d}</p></div><button type="button" class="btn solid" data-goto="lib"><span>${PE.lib.btn}</span>${ico('next')}</button></div>
+  <p class="pe-note" data-for="prin admin stud">${ico('about')}<span>${PE.libOther}</span></p>`)}`,
+ 'guide', { kind: 'guide', title: PE.title, toc: '1' });
+
+/* ---------- مكتبتي الذكية للبرومبتات التعليمية (المرحلة الرابعة) ---------- */
+const L = LIBRARY, LM = L.meta, LS = L.source;
+const CAT = Object.fromEntries(L.cats.map(c => [c.id, c]));
+const bullet = t => t.replace(/^•\s*/, '');
+// تطبيع للبحث فقط (التشكيل والتطويل وأشكال الألف والياء والتاء المربوطة والأرقام والمسافات)؛ النص المعروض والمنسوخ لا يتغير
+const norm = t => String(t).replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+  .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+  .toLowerCase().replace(/\s+/g, ' ').trim();
+const plGuide = x => {
+  const g = [];
+  const named = x.fields.filter(f => f !== '[..]');
+  if (x.fields.includes('[..]')) g.push('استبدلي كل <code>[..]</code> بالمعلومة المطلوبة في موضعها، مثل عنوان الدرس أو الوحدة أو الصفحات أو الزمن.');
+  if (named.length) g.push(`خصصي الحقول بين الأقواس بما يناسب درسكِ: ${named.map(f => `<code>${esc(f)}</code>`).join(' ')}`);
+  if (!x.fields.length) g.push('لا يتضمن النص حقولًا بين أقواس؛ حددي الدرس أو النص المقصود عند استخدامه.');
+  x.attach.forEach(a => g.push(LIB_UI.attach[a]));
+  return `<div class="pl-guide"><p class="pl-gh">${ico('bulb')}إرشادات التخصيص <small>(ليست جزءًا من النص الأصلي، ولا تُنسخ معه)</small></p><ul>${g.map(t => `<li>${t}</li>`).join('')}</ul></div>`;
+};
+const plItem = x => `<details class="pl" id="pl-${x.id}" data-pid="${x.id}" data-cat="${x.cat}">
+  <summary><span class="pl-no" aria-hidden="true">${x.no}</span><span class="pl-h"><b><span class="sr">البرومبت رقم ${x.n}: </span>${esc(x.title)}</b><small>الغرض: ${esc(x.purpose)}</small></span><span class="pl-cat">${CAT[x.cat].title}</span></summary>
+  <div class="pl-body">
+   <p class="pl-lbl">نص البرومبت كما ورد في المكتبة</p>
+   <div class="prompt lib">${ico('wand', 'pi')}<span class="ptext">${esc(x.text)}</span><button type="button" class="btn mini" data-copy>${ico('copy')}<span class="lbl">نسخ البرومبت</span></button></div>
+   <p class="pl-check">${ico('check')}<span><strong>تحقق من جودة الناتج:</strong> ${esc(x.check)}</span></p>
+   ${plGuide(x)}
+  </div></details>`;
+const nPrompts = c => c.to - c.from + 1;
+const lib = screen(`<header class="lib-head">
+  <span class="lib-ic" aria-hidden="true">${ico('library')}</span>
+  <div class="lib-tt"><h2>${LM.title1} ${LM.title2}<span class="en">Smart Prompt Library</span></h2>
+   <p class="lib-sub">${LS.prep[1][1]}</p>
+   <p class="lib-by"><span>${LM.presenterLabel}</span><strong>${LM.presenter}</strong></p></div>
+  <dl class="lib-stats"><div><dd>${L.prompts.length}</dd><dt>برومبتًا</dt></div><div><dd>${L.cats.length}</dd><dt>تصنيفات</dt></div></dl>
+ </header>
+ <p class="lib-intro">${LIB_UI.intro}</p>
+ <ul class="lib-facts">${LIB_UI.facts.map(t => `<li>${ico('check')}<span>${t}</span></li>`).join('')}</ul>
+ <section class="blk lib-how" aria-labelledby="lib-how-h"><header class="sec-head sub"><h3 id="lib-how-h">كيف تستخدمين المكتبة؟<span class="en">How to use</span></h3></header>
+  <ol class="lh">${LIB_UI.how.map(t => `<li>${t}</li>`).join('')}</ol>
+  <p class="pe-note">${ico('book')}<span>${LIB_UI.howNote}</span></p>
+  <details class="lib-src"><summary>${ico('book')}<span>من مقدمة المكتبة الأصلية: ${LS.aboutTitle}، و${LS.usageTitle}، والبيانات المقترح تجهيزها</span></summary>
+   <div class="src-body"><p class="src-cap">نصوص من ملف المكتبة كما وردت</p>
+    <h4>${LS.aboutTitle}</h4>${LS.about.map(t => `<p>${esc(t)}</p>`).join('')}
+    <h4>${LS.usageTitle}</h4><ul>${LS.usage.map(t => `<li>${esc(bullet(t))}</li>`).join('')}</ul>
+    <h4>${LS.prepTitle}</h4><div class="vt-wrap" tabindex="0" role="region" aria-label="${LS.prepTitle}"><table><thead><tr>${LS.prep[0].map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${LS.prep.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <h4>${LS.closingTitle}</h4><ul>${LS.closing.map(t => `<li>${esc(bullet(t))}</li>`).join('')}</ul>
+    <p class="src-credit">${esc(LS.credit)}</p></div></details>
+ </section>
+ <section class="blk" aria-labelledby="lib-cats-h"><header class="sec-head sub"><h3 id="lib-cats-h">تصنيفات المكتبة<span class="en">Categories</span></h3></header>
+  <ul class="lib-cats">${L.cats.map((c, n) => `<li class="lc lc-${n}"><span class="lc-ic" aria-hidden="true">${ico(c.icon)}</span><h4>${c.title}</h4>
+   <p class="lc-n">${nPrompts(c) === 1 ? 'برومبت واحد' : nPrompts(c) + ' برومبتات'} · ${c.from === c.to ? 'رقم ' + c.from : 'من ' + c.from + ' إلى ' + c.to}</p><p class="lc-d">${c.desc}</p>
+   <button type="button" class="btn mini" data-libcat="${c.id}" aria-controls="libResults"><span>استكشفي التصنيف</span>${ico('next')}</button></li>`).join('')}</ul>
+ </section>
+ <section class="blk lib-browse" aria-labelledby="lib-list-h"><header class="sec-head sub"><h3 id="lib-list-h" tabindex="-1">البرومبتات التعليمية<span class="en">Prompts</span></h3></header>
+  <div class="lib-tools" role="search">
+   <label class="lib-search"><span class="sr">ابحثي في المكتبة</span>${ico('search')}<input type="search" id="libQ" placeholder="ابحثي عن برومبت تعليمي..." autocomplete="off" enterkeyhint="search"></label>
+   <button type="button" class="btn mini ghost" data-libclear>${ico('close')}<span>مسح البحث</span></button>
+  </div>
+  <div class="lib-filter" role="group" aria-label="تصفية حسب التصنيف"><button type="button" data-libf="all" aria-pressed="true">جميع البرومبتات</button>${L.cats.map(c => `<button type="button" data-libf="${c.id}" aria-pressed="false">${c.title}</button>`).join('')}</div>
+  <p class="lib-count" id="libCount" role="status" aria-live="polite"></p>
+  <div id="libResults">${L.cats.map(c => `<section class="lib-group" data-gcat="${c.id}" aria-label="${c.title}"><h4 class="lg-h">${ico(c.icon)}${c.title}</h4>${L.prompts.filter(x => x.cat === c.id).map(plItem).join('')}</section>`).join('')}
+   <p class="lib-empty" hidden>${ico('search')}<span>لم يتم العثور على برومبت مطابق. جرّبي كلمات بحث أخرى.</span></p></div>
+ </section>`, 'lib', { kind: 'lib', title: 'مكتبتي الذكية', toc: '1', roles: 'teach' });
+
+const LIX = L.prompts.map(x => ({ id: x.id, cat: x.cat, n: x.n, hay: norm([x.no, x.n, x.title, x.purpose, x.text, x.check, CAT[x.cat].title, CAT[x.cat].heading].join(' ')) }));
+const libState = { q: '', cat: 'all' }; // لا يُحفظ البحث في التخزين المحلي
+function libApply() {
+  const q = norm(libState.q), terms = q ? q.split(' ') : [];
+  const numOnly = /^\d+$/.test(q);
+  let shown = 0;
+  LIX.forEach(x => {
+    const okCat = libState.cat === 'all' || x.cat === libState.cat;
+    const okQ = !q || (numOnly ? x.n === +q : terms.every(t => x.hay.includes(t)));
+    const el = $('#pl-' + x.id, lib); el.hidden = !(okCat && okQ); if (!el.hidden) shown++;
+  });
+  $$('.lib-group', lib).forEach(g => g.hidden = !$$('.pl', g).some(e => !e.hidden));
+  $$('[data-libf]', lib).forEach(b => b.setAttribute('aria-pressed', b.dataset.libf === libState.cat));
+  $('.lib-empty', lib).hidden = shown > 0;
+  const scope = libState.cat === 'all' ? '' : ' في تصنيف «' + CAT[libState.cat].title + '»';
+  $('#libCount').textContent = (q || libState.cat !== 'all') ? 'عدد النتائج: ' + shown + ' من ' + L.prompts.length + scope : 'جميع البرومبتات: ' + L.prompts.length + ' برومبتًا في ' + L.cats.length + ' تصنيفات';
+}
+$('#libQ').addEventListener('input', e => { libState.q = e.target.value; libApply(); });
+libApply();
 
 /* ---------- التصفية بحسب الفئة والتنقل ---------- */
 const prev = $('#prev'), next = $('#next'), home = $('#home'), num = $('#num'), fill = $('#fill'), where = $('#where');
-const visible = () => pages.filter(p => p.dataset.app === undefined || st.role === 'all' || apps[p.dataset.app].r.includes(st.role));
+const visible = () => pages.filter(p => st.role === 'all' || (p.dataset.app !== undefined ? apps[p.dataset.app].r.includes(st.role) : (!p.dataset.roles || p.dataset.roles.split(' ').includes(st.role))));
 let i = 0, cur = null;
 // V3: الانتقال إلى صفحة بعينها مهما تغير ترتيبها أو عدد الصفحات الظاهرة
-const NAMED = { about: aboutPage, pick: pickPage };
+const NAMED = { about: aboutPage, pick: pickPage, lib };
 const at = p => Math.max(0, visible().indexOf(p));
 
 function routeItem(p, k) {
@@ -337,7 +438,7 @@ function show(n, o = {}) {
 }
 
 /* ---------- اختبري معرفتك: نشاط اختياري بلا درجات ولا حفظ ---------- */
-function quizOf(q) { const [k, n] = q.dataset.qz.split('-').map(Number); return apps[k].quiz[n]; }
+function quizOf(q) { const [k, n] = q.dataset.qz.split('-'); return (k === 'pe' ? PE.quiz : apps[+k].quiz)[+n]; }
 function settle(q, picked, how) {
   const x = quizOf(q), f = $('.fb', q);
   $$('.opt', q).forEach((o, j) => {
@@ -365,6 +466,29 @@ function resetQuiz(q) {
   const f = $('.fb', q); f.className = 'fb'; f.textContent = '';
   $('[data-reveal]', q).hidden = true; $('[data-retry]', q).hidden = true;
   $('.opt', q).focus();
+}
+
+/* ---------- النسخ: Clipboard API ثم بديل execCommand ثم تحديد النص للنسخ اليدوي ---------- */
+const live = document.createElement('div'); live.className = 'sr'; live.setAttribute('aria-live', 'polite'); document.body.append(live);
+function copyPrompt(b) {
+  const box = b.closest('.prompt'), t = box.querySelector('.ptext'), lbl = b.querySelector('.lbl'), txt = t.textContent;
+  const say = (m, ok) => {
+    lbl.textContent = ok ? 'تم النسخ' : 'تعذّر النسخ'; b.classList.toggle('copied', ok); b.classList.toggle('copy-fail', !ok);
+    live.textContent = m; clearTimeout(b._t);
+    b._t = setTimeout(() => { lbl.textContent = 'نسخ البرومبت'; b.classList.remove('copied', 'copy-fail'); }, ok ? 2000 : 7000);
+    const n = box.nextElementSibling; if (n && n.classList.contains('copy-msg')) n.remove();
+    if (!ok) box.insertAdjacentHTML('afterend', `<p class="copy-msg" role="alert">${m}</p>`);
+  };
+  const manual = () => {
+    const g = getSelection(), r = document.createRange(); r.selectNodeContents(t); g.removeAllRanges(); g.addRange(r);
+    say('تعذّر النسخ التلقائي في هذا المتصفح. حُدِّد النص لكِ: انسخيه يدويًا بالضغط على Ctrl+C، أو بالضغط المطوّل ثم «نسخ» في الجوال.', false);
+  };
+  const legacy = () => {
+    const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove();
+    ok ? say('تم نسخ البرومبت.', true) : manual();
+  };
+  try { (navigator.clipboard && window.isSecureContext) ? navigator.clipboard.writeText(txt).then(() => say('تم نسخ البرومبت.', true), legacy) : legacy(); } catch (e) { manual(); }
 }
 
 /* ---------- النقرات ---------- */
@@ -398,13 +522,11 @@ document.addEventListener('click', e => {
     show(t, { focus: true, dir: t >= i ? 1 : -1 });
     return;
   }
-  if (d.copy !== undefined) {
-    const t = b.closest('.prompt').querySelector('.ptext'), lbl = b.querySelector('.lbl');
-    const done = m => { lbl.textContent = m; clearTimeout(b._t); b._t = setTimeout(() => lbl.textContent = 'انسخ البرومبت', 1800); };
-    const pick = () => { const g = getSelection(), r = document.createRange(); r.selectNodeContents(t); g.removeAllRanges(); g.addRange(r); done('حدد النص، انسخه يدوياً'); };
-    try { navigator.clipboard ? navigator.clipboard.writeText(t.textContent).then(() => done('تم النسخ'), pick) : pick(); } catch (err) { pick(); }
-    return;
-  }
+  if (d.copy !== undefined) { copyPrompt(b); return; }
+  if (d.jump) { const t = document.getElementById(d.jump); if (t) { t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); const h = $('h3', t); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } return; }
+  if (d.libf) { libState.cat = d.libf; libApply(); return; }
+  if (d.libcat) { libState.cat = d.libcat; libApply(); const h = $('#lib-list-h'); h.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); h.focus({ preventScroll: true }); return; }
+  if (d.libclear !== undefined) { libState.q = ''; libState.cat = 'all'; $('#libQ').value = ''; libApply(); $('#libQ').focus(); return; }
   if (d.role) { st.role = d.role; save(); toc(); show(at(pickPage), { still: true, scroll: false }); return; }
   if (d.tab !== undefined) { selectTab(s, +d.tab); return; }
   const q = b.closest('.qz');

@@ -265,38 +265,6 @@ body[data-screen=cover] .rail,body[data-screen=cover] .dots{display:none}
 
 /* ---------- هندسة البرومبت والمنشئ ---------- */
 .blk h3{margin-bottom:.7rem;font:700 1.35rem/1.4 "El Messiri",serif;color:var(--petrol)}
-.five{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));counter-reset:e}
-.five li{counter-increment:e;position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:2.6rem 1rem 1rem;box-shadow:var(--shadow)}
-.five li::before{content:counter(e);position:absolute;inset-block-start:.7rem;inset-inline-start:1rem;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--petrol);color:#fff;font-weight:700;font-size:.9rem}
-.five strong{display:block;color:var(--petrol);font:700 1.2rem/1.4 "El Messiri",serif}
-.five span{color:var(--ink2)}
-.versus{display:grid;gap:.75rem}
-.vs{border-radius:var(--r);padding:1.1rem}
-.vs h3{font:700 1.2rem/1.4 "El Messiri",serif;margin-bottom:.4rem}
-.vs.weak{background:var(--bg);border:1px dashed #B9CFCB;color:var(--ink2)}
-.vs.weak h3{color:var(--no)}
-.vs.strong{background:#fff;border:1.5px solid var(--teal);box-shadow:var(--shadow)}
-.vs.strong h3{color:var(--ok)}
-.vs.strong .prompt{border:0;background:var(--mint);padding:.9rem}
-.fast{display:grid;gap:.5rem}
-.fast li{position:relative;padding:.7rem 1rem;padding-inline-start:2.8rem;background:var(--bg);border-radius:var(--r-s)}
-.fast li::before{content:"";position:absolute;inset-inline-start:1rem;inset-block-start:1.2rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--teal)}
-.note{display:flex;gap:.9rem;padding:1.1rem 1.2rem;border-radius:var(--r);background:var(--mint);border:1px solid var(--mint2)}
-.note .ico{width:1.8rem;height:1.8rem;color:var(--petrol);flex:none;margin-top:.1rem}
-.note strong{color:var(--petrol)}
-.builder{display:grid;gap:1rem;align-items:start}
-.fields{display:grid;gap:.9rem;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.2rem;box-shadow:var(--shadow)}
-.field{display:block;font-weight:700;color:var(--petrol)}
-.field input{display:block;width:100%;min-height:3rem;margin-top:.3rem;padding:.4rem .9rem;font:500 max(16px,1rem) Tajawal,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-s);transition:border-color .2s,background .2s}
-.field input::placeholder{color:#7C979C}
-.field input:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(42,157,149,.16)}
-.preview .prompt{min-height:9rem;background:linear-gradient(160deg,var(--mint),#fff);box-shadow:var(--shadow)}
-.ready{display:grid;gap:.75rem}
-.rcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1rem;box-shadow:var(--shadow)}
-.rhead{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
-.rhead .role-ic{margin:0}
-.rhead strong{font:700 1.2rem/1.4 "El Messiri",serif;color:var(--petrol)}
-.rcard .prompt{border-style:solid;border-width:1px;border-color:var(--mint2)}
 
 
 
@@ -501,13 +469,254 @@ details[open]>summary::after{transform:translateY(.15rem) rotate(-135deg)}
 .vid-soon p{font:600 1rem/1.6 "El Messiri",serif;color:var(--gold-d)}
 .panel:focus-visible{outline-offset:4px}
 
+
+/* ---------- V3 المرحلة الرابعة: هندسة البرومبت ---------- */
+.pt-role{--c:#14525C;--cl:#E3EFF0}.pt-task{--c:#1A7B75;--cl:#E1F3F0}.pt-ctx{--c:#2F6E8E;--cl:#E3EEF5}
+.pt-aud{--c:#86651B;--cl:#F7EFD9}.pt-rule{--c:#8C4A3C;--cl:#F6E7E2}.pt-fmt{--c:#545A8A;--cl:#E9EAF4}
+.pe-nav{margin-top:1rem!important;padding:.8rem;border-radius:var(--r);background:var(--bg);border:1px solid var(--line)}
+.pe-nav ol{display:flex;flex-wrap:wrap;gap:.4rem}
+.pe-nav button{display:inline-flex;align-items:center;gap:.4rem;min-height:2.4rem;padding:.15rem .75rem .15rem .55rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--petrol);font-size:.86rem;font-weight:600}
+.pe-nav button:hover{border-color:var(--teal);background:var(--mint)}
+.pe-nav button span{display:grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--mint);font-size:.76rem;font-weight:700}
+.pe-sec{scroll-margin-top:5.5rem;margin-top:2.4rem!important;padding-top:1.6rem;border-top:1px solid var(--line)}
+.pe-sec>*+*{margin-top:.9rem}
+.pe-h{display:flex;align-items:center;gap:.8rem}
+.pe-n{position:relative;flex:none;display:grid;place-items:center;width:2.9rem;height:2.9rem;font:700 1rem/1 "El Messiri",serif;color:var(--petrol)}
+.pe-n::before{content:"";position:absolute;inset:.35rem;border:1.5px solid var(--gold);border-radius:.5rem;transform:rotate(45deg);background:var(--gold-l);z-index:-1}
+.pe-n{z-index:0}
+.pe-h h3{font:700 clamp(1.25rem,3.2vw,1.5rem)/1.4 "El Messiri",serif;color:var(--petrol)}
+.pe-h h3:focus{outline:none}
+.pe-def{position:relative;overflow:hidden;padding:1.2rem 1.3rem;border-radius:var(--r);background:linear-gradient(135deg,var(--petrol),#1B6A74);color:#fff}
+.pe-def p{font:600 clamp(1.05rem,2.5vw,1.2rem)/1.9 "El Messiri",serif;max-width:46rem}
+.pe-def.alt{background:linear-gradient(135deg,#1B6A74,var(--teal-d))}
+.pe-eg{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem!important;font:500 1rem/1.7 Tajawal,sans-serif!important;color:#E6F4F2}
+.pe-eg span{padding:0 .65rem;border-radius:999px;background:var(--gold);color:var(--petrol-d);font-weight:700;font-size:.82rem}
+.pe-factors{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr))}
+.pe-factors li{padding:.8rem .9rem;border-radius:var(--r-s);background:var(--bg);border-top:3px solid var(--teal)}
+.pe-factors b{display:block;color:var(--petrol)}
+.pe-factors span{color:var(--ink2);font-size:.94rem;line-height:1.7}
+.pe-why{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.pe-why li{display:flex;gap:.55rem;align-items:flex-start;padding:.7rem .85rem;border-radius:var(--r-s);background:#fff;border:1px solid var(--line)}
+.pe-why .ico{color:var(--ok);flex:none;margin-top:.25rem}
+.pe-caution,.pe-note{display:flex;gap:.7rem;align-items:flex-start;padding:.85rem 1rem;border-radius:var(--r-s);line-height:1.85}
+.pe-caution{background:var(--gold-l);border-inline-start:4px solid var(--gold)}
+.pe-caution .ico{color:var(--gold-d);flex:none;margin-top:.3rem}
+.pe-note{background:var(--mint);color:var(--ink)}
+.pe-note .ico{color:var(--teal-d);flex:none;margin-top:.3rem}
+
+/* مخطط العناصر الستة */
+.hub{margin:0;display:grid;gap:.7rem}
+.hub-core{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem;border-radius:var(--r);background:radial-gradient(circle at 50% 40%,#1E6E78,var(--petrol-d));color:#fff;text-align:center}
+.hub-core .ico{width:2.4rem;height:2.4rem;color:var(--gold);stroke-width:1.4}
+.hub-core b{font:700 1.15rem/1.4 "El Messiri",serif}
+.hub-items{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.hub-items li{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;align-items:center;padding:.75rem .85rem;border-radius:var(--r-s);background:var(--cl);border:1px solid color-mix(in srgb,var(--c) 25%,transparent);border-inline-start:4px solid var(--c)}
+.hub-i{grid-row:span 2;display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:.9rem}
+.hub-items b{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5rem;color:var(--c);font:700 1.05rem/1.4 "El Messiri",serif}
+.hub-items b .en{font:600 .68rem/1.4 Tajawal,sans-serif;letter-spacing:.04em;color:var(--c);opacity:.85;margin:0;display:inline}
+.hub-items small{color:var(--ink);font-size:.9rem;line-height:1.6}
+@media (min-width:760px){
+  .hub{grid-template-columns:1fr 10rem 1fr;column-gap:1.6rem;align-items:center}
+  .hub-items{display:contents}
+  .hub-core{grid-column:2;grid-row:1/4;flex-direction:column;aspect-ratio:1;border-radius:50%;padding:1.2rem;box-shadow:0 0 0 8px var(--mint),0 0 0 9px var(--mint2)}
+  .hub-items li:nth-child(-n+3){grid-column:1}
+  .hub-items li:nth-child(n+4){grid-column:3}
+  .hub-items li:nth-child(1),.hub-items li:nth-child(4){grid-row:1}
+  .hub-items li:nth-child(2),.hub-items li:nth-child(5){grid-row:2}
+  .hub-items li:nth-child(3),.hub-items li:nth-child(6){grid-row:3}
+  .hub-items li::after{content:"";position:absolute;top:50%;width:1.6rem;border-top:2px dashed var(--c)}
+  .hub-items li:nth-child(-n+3)::after{inset-inline-end:-1.65rem}
+  .hub-items li:nth-child(n+4)::after{inset-inline-start:-1.65rem}
+  .hub-items li:nth-child(n+4){border-inline-start:1px solid color-mix(in srgb,var(--c) 25%,transparent);border-inline-end:4px solid var(--c)}
+}
+.anatomy{padding:1rem;border-radius:var(--r);border:1px solid var(--line);background:#fff}
+.ana-text{line-height:2.4;margin:.4rem 0 .8rem}
+.seg{background:var(--cl);border-bottom:2px solid var(--c);padding:.1rem .3rem;border-radius:.3rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.seg-l{display:inline-block;margin-inline-end:.35rem;padding:0 .4rem;border-radius:.3rem;background:var(--c);color:#fff;font-size:.72rem;font-weight:700;line-height:1.6;vertical-align:.12em}
+.ptags{display:flex;flex-wrap:wrap;gap:.35rem}
+.ptag{padding:0 .6rem;border-radius:999px;background:var(--cl);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);font-size:.8rem;font-weight:700;line-height:1.8}
+
+/* دورة التحسين */
+.cycle{margin:1rem 0 0;padding:1rem;border-radius:var(--r);border:1px solid var(--mint2);background:linear-gradient(160deg,var(--bg),#fff 70%)}
+.cycle figcaption{display:flex;gap:.5rem;align-items:flex-start;color:var(--ink);font-weight:600;margin-bottom:.8rem}
+.cycle figcaption .ico{color:var(--gold-d);flex:none;margin-top:.25rem}
+.cycle ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem .9rem}
+.cycle li{position:relative;display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.8rem .5rem;border-radius:var(--r-s);background:#fff;border:1.5px solid var(--teal);text-align:center;font-weight:700;color:var(--petrol);font-size:.95rem}
+.cycle li span{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--petrol);color:#fff;font-size:.85rem}
+.cycle li:not(:last-child)::after{content:"";position:absolute;width:.6rem;height:.6rem;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.cycle li:nth-child(odd):not(:last-child)::after{left:-.75rem;top:50%;transform:translateY(-50%) rotate(45deg)}
+.cycle li:nth-child(2)::after{bottom:-1rem;left:50%;transform:translateX(-50%) rotate(-45deg)}
+.cycle-back{display:flex;gap:.4rem;align-items:center;justify-content:center;margin-top:.8rem;color:var(--ink2);font-size:.88rem}
+.cycle-back .ico{color:var(--gold-d);width:1rem;height:1rem;transform:rotate(-90deg)}
+@media (min-width:760px){
+  .cycle ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cycle li:nth-child(2)::after,.cycle li:not(:last-child)::after{left:-.8rem;top:50%;bottom:auto;transform:translateY(-50%) rotate(45deg)}
+}
+
+/* أمثلة قبل التحسين وبعده */
+.ex-role+.ex-role{margin-top:1.6rem!important;padding-top:1.2rem;border-top:1px dashed var(--mint2)}
+.ex{margin-top:.8rem;padding:1rem 1.1rem;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.ex h5{margin:0;font:700 1.12rem/1.5 "El Messiri",serif;color:var(--petrol)}
+.ex header p{color:var(--ink2);font-size:.95rem}
+.ex header strong{color:var(--petrol)}
+.ex-cmp{display:grid;gap:.7rem;margin-top:.8rem}
+.ex-k{display:flex;align-items:center;gap:.4rem;font-weight:700;font-size:.9rem;margin-bottom:.35rem}
+.ex-k .ico{width:1.05rem;height:1.05rem}
+.ex-before{padding:.8rem .9rem;border-radius:var(--r-s);background:#F4F6F6;border:1px dashed #B9C8C8}
+.ex-before .ex-k{color:#7A5A52}
+.ex-before .ex-k .ico{color:#A36A5C}
+.ex-p{color:var(--ink2);font-size:1.02rem}
+.ex-after .ex-k{color:var(--ok)}
+.ex-after .prompt{border-style:solid}
+.ex-why{margin-top:.8rem;padding-top:.7rem;border-top:1px dashed var(--mint2)}
+.ex-k2{font-weight:700;color:var(--petrol);font-size:.92rem;margin:.2rem 0 .35rem}
+.ex-why ul{display:grid;gap:.25rem;margin-bottom:.5rem}
+.ex-why li{position:relative;padding-inline-start:1.1rem;line-height:1.75;font-size:.96rem}
+.ex-why li::before{content:"";position:absolute;inset-inline-start:0;top:.72rem;width:.42rem;height:.42rem;background:var(--teal);transform:rotate(45deg)}
+.ex-note{display:flex;gap:.6rem;align-items:flex-start;margin-top:.8rem;padding:.8rem 1rem;border-radius:var(--r-s);background:var(--gold-l);border-inline-start:4px solid var(--gold);line-height:1.8}
+.ex-note .ico{color:var(--gold-d);flex:none;margin-top:.3rem}
+.ex-ready{margin-top:.7rem;border-radius:var(--r-s);border:1px solid var(--line);background:#fff;padding:.15rem .9rem}
+.ex-ready[open]{padding-bottom:.9rem}
+.ex-ready summary,.lib-src summary{cursor:pointer;font-weight:700;color:var(--petrol);display:flex;align-items:center;gap:.5rem;min-height:2.7rem;list-style:none}
+.ex-ready summary::-webkit-details-marker,.lib-src summary::-webkit-details-marker,.pl summary::-webkit-details-marker{display:none}
+.ex-ready summary::after,.lib-src summary::after{content:"";margin-inline-start:auto;flex:none;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-.15rem) rotate(45deg);transition:transform .2s}
+.ex-ready .ico,.lib-src summary>.ico{color:var(--teal-d);flex:none}
+@media (min-width:900px){ .ex-cmp{grid-template-columns:.8fr 1.2fr;align-items:start} }
+
+/* الأخطاء الشائعة والتحسين والتحقق والاستخدام الآمن */
+.mk{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.mk li{border-radius:var(--r-s);border:1px solid var(--line);background:#fff;overflow:hidden}
+.mk p{display:flex;gap:.5rem;align-items:flex-start;padding:.65rem .85rem;line-height:1.7}
+.mk .ico{flex:none;margin-top:.22rem;width:1.05rem;height:1.05rem}
+.mk-m{background:#F7F1EF;color:#5F3D35;font-weight:700}
+.mk-m .ico{color:#A36A5C}
+.mk-f{color:var(--ink);font-size:.95rem}
+.mk-f .ico{color:var(--ok)}
+.iter{display:grid;gap:.6rem;counter-reset:it}
+.iter li{position:relative;padding:.8rem 1rem;border-radius:var(--r-s);background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--teal)}
+.iter li:first-child{border-inline-start-color:#B9C8C8}
+.iter li:last-child{border-inline-start-color:var(--gold)}
+.it-t{font-weight:700;color:var(--petrol);font-size:.9rem}
+.it-p{margin:.2rem 0;color:var(--ink)}
+.it-r{display:flex;gap:.35rem;align-items:center;color:var(--ink2);font-size:.9rem}
+.it-r .ico{width:1rem;height:1rem;color:var(--teal-d)}
+.fast{display:grid;gap:.5rem}
+.fast li{position:relative;padding:.7rem 1rem;padding-inline-start:2.8rem;background:var(--bg);border-radius:var(--r-s)}
+.fast li::before{content:"";position:absolute;inset-inline-start:1.1rem;inset-block-start:1.15rem;width:.7rem;height:.7rem;background:var(--teal);transform:rotate(45deg);border-radius:2px}
+.verify,.pe-safe{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.verify li,.pe-safe li{display:flex;gap:.65rem;align-items:flex-start;padding:.8rem .9rem;border-radius:var(--r-s);background:#fff;border:1px solid var(--line)}
+.verify .ico{flex:none;color:var(--ok);margin-top:.2rem}
+.pe-safe .ico{flex:none;color:var(--teal-d);width:1.4rem;height:1.4rem;margin-top:.1rem}
+.verify b,.pe-safe b{display:block;color:var(--petrol)}
+.verify span,.pe-safe span{display:block;color:var(--ink2);font-size:.94rem;line-height:1.7}
+.pe-quiz .qz{padding:1rem;border-radius:var(--r);border:1px solid var(--line);background:#fff}
+.pe-quiz .qz+.qz{margin-top:.8rem;border-top:1px solid var(--line)}
+.pe-lib{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding:1.2rem;border-radius:var(--r);background:linear-gradient(135deg,var(--gold-l),#fff);border:1px solid #EFE1BF}
+.pe-lib>.ico{width:2.6rem;height:2.6rem;color:var(--petrol);flex:none}
+.pe-lib>div{flex:1 1 16rem}
+.pe-lib b{font:700 1.15rem/1.5 "El Messiri",serif;color:var(--petrol)}
+.pe-lib p{color:var(--ink2)}
+
+/* ---------- V3 المرحلة الرابعة: مكتبتي الذكية ---------- */
+.lib-head{display:grid;grid-template-columns:auto 1fr;gap:1rem 1.1rem;align-items:center;padding:1.3rem;border-radius:var(--r);background:linear-gradient(135deg,var(--petrol) 0,#1B6A74 100%);color:#fff;position:relative;overflow:hidden}
+.lib-head::after{content:"";position:absolute;inset-block:-40% auto;inset-inline-end:-6%;width:14rem;aspect-ratio:1;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Crect x='20' y='20' width='60' height='60'/%3E%3Crect x='20' y='20' width='60' height='60' transform='rotate(45 50 50)'/%3E%3Ccircle cx='50' cy='50' r='34'/%3E%3C/g%3E%3C/svg%3E");background-size:contain;pointer-events:none}
+.lib-ic{display:grid;place-items:center;width:4rem;height:4rem;border-radius:1.2rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+.lib-ic .ico{width:2.2rem;height:2.2rem;color:var(--gold)}
+.lib-tt{position:relative;z-index:1}
+.lib-tt h2{font:700 clamp(1.4rem,4vw,2rem)/1.35 "El Messiri",serif;color:#fff}
+.lib-tt h2 .en{color:#BFE3DE}
+.lib-sub{margin-top:.3rem;color:#E6F4F2;font-weight:600}
+.lib-by{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;margin-top:.6rem;padding-top:.6rem;border-top:1px solid rgba(201,162,74,.6)}
+.lib-by span{color:#F3E3B8;font-size:.9rem}
+.lib-by strong{font:700 1.2rem/1.4 "El Messiri",serif;color:#fff}
+.lib-stats{grid-column:1/-1;display:flex;gap:.6rem;margin:0;position:relative;z-index:1}
+.lib-stats div{display:flex;align-items:baseline;gap:.4rem;padding:.3rem .9rem;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.lib-stats dd{margin:0;font:700 1.3rem/1.2 "El Messiri",serif;color:var(--gold)}
+.lib-stats dt{color:#E6F4F2;font-size:.9rem}
+.lib-intro{margin-top:1.1rem!important;font-size:1.05rem;line-height:1.95;color:var(--ink)}
+.lib-facts{display:grid;gap:.45rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));margin-top:.8rem!important}
+.lib-facts li{display:flex;gap:.5rem;align-items:flex-start;padding:.6rem .8rem;border-radius:var(--r-s);background:var(--bg);font-size:.95rem}
+.lib-facts .ico{flex:none;color:var(--teal-d);margin-top:.22rem;width:1.05rem;height:1.05rem}
+.lh{display:grid;gap:.45rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));counter-reset:lh;margin-bottom:.8rem}
+.lh li{counter-increment:lh;display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:var(--r-s);background:#fff;border:1px solid var(--line)}
+.lh li::before{content:counter(lh);flex:none;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:.55rem;background:var(--petrol);color:#fff;font-weight:700;font-size:.85rem}
+.lib-src{margin-top:.8rem;border-radius:var(--r-s);border:1px solid var(--line);background:#fff;padding:.15rem .9rem}
+.lib-src summary span{line-height:1.6}
+.lib-src[open] summary::after,.ex-ready[open] summary::after{transform:translateY(.15rem) rotate(-135deg)}
+.src-body{padding:.3rem 0 .9rem}
+.src-body>*+*{margin-top:.6rem}
+.src-cap{display:inline-block;padding:0 .6rem;border-radius:999px;background:var(--gold-l);color:var(--gold-d);font-size:.8rem;font-weight:700}
+.src-body h4{font:700 1.05rem/1.5 "El Messiri",serif;color:var(--petrol);margin-top:1rem}
+.src-body p,.src-body li{line-height:1.9}
+.src-body ul{display:grid;gap:.3rem}
+.src-body li{position:relative;padding-inline-start:1.1rem}
+.src-body li::before{content:"";position:absolute;inset-inline-start:0;top:.8rem;width:.4rem;height:.4rem;border-radius:50%;background:var(--gold)}
+.src-body table{min-width:22rem}
+.src-credit{color:var(--petrol);font-weight:700}
+.lib-cats{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.lc{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;padding:1rem;border-radius:var(--r);background:#fff;border:1px solid var(--line);border-top:3px solid var(--teal);box-shadow:var(--shadow)}
+.lc-5{border-top-color:var(--gold)}
+.lc-ic{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:.9rem;background:var(--mint);color:var(--petrol);margin-bottom:.2rem}
+.lc-5 .lc-ic{background:var(--gold-l);color:var(--gold-d)}
+.lc h4{font:700 1.08rem/1.45 "El Messiri",serif;color:var(--petrol)}
+.lc-n{font-size:.82rem;font-weight:700;color:var(--teal-d)}
+.lc-d{flex:1;color:var(--ink2);font-size:.93rem;line-height:1.75}
+.lc .btn{margin-top:.4rem}
+.lib-browse h3:focus{outline:none}
+.lib-tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.lib-search{position:relative;flex:1 1 16rem;display:block}
+.lib-search .ico{position:absolute;inset-inline-start:.9rem;top:50%;transform:translateY(-50%);color:var(--teal-d);pointer-events:none}
+.lib-search input{width:100%;min-height:3rem;padding:.4rem 1rem;padding-inline-start:2.7rem;font:500 max(16px,1rem) Tajawal,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;transition:border-color .2s,box-shadow .2s}
+.lib-search input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(42,157,149,.16)}
+.lib-search input::placeholder{color:#7C979C}
+.lib-filter{display:flex;gap:.4rem;margin-top:.7rem;overflow-x:auto;padding-bottom:.3rem;scrollbar-width:thin}
+.lib-filter button{flex:none;min-height:2.5rem;padding:.2rem .9rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--petrol);font-weight:600;font-size:.88rem;white-space:nowrap}
+.lib-filter button[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.lib-filter button:hover:not([aria-pressed=true]){background:var(--mint)}
+@media (min-width:900px){ .lib-filter{flex-wrap:wrap;overflow:visible} }
+.lib-count{margin-top:.6rem!important;color:var(--ink2);font-size:.92rem;font-weight:600}
+.lib-group{margin-top:1rem}
+.lg-h{display:flex;align-items:center;gap:.5rem;font:700 1.1rem/1.5 "El Messiri",serif;color:var(--petrol);margin-bottom:.5rem}
+.lg-h .ico{color:var(--gold-d)}
+.pl{margin-top:.5rem;border-radius:var(--r-s);border:1px solid var(--line);background:#fff;transition:border-color .2s,box-shadow .2s}
+.pl summary{display:grid;grid-template-columns:auto 1fr auto;gap:.3rem .8rem;align-items:center;padding:.75rem .9rem;cursor:pointer;list-style:none;border-radius:var(--r-s)}
+.pl summary::after{content:"";grid-column:3;grid-row:1;justify-self:end;width:.55rem;height:.55rem;border-right:2px solid var(--petrol);border-bottom:2px solid var(--petrol);transform:translateY(-.15rem) rotate(45deg);transition:transform .2s}
+.pl[open] summary::after{transform:translateY(.15rem) rotate(-135deg)}
+.pl summary:hover{background:var(--bg)}
+.pl-no{grid-row:span 2;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:.75rem;background:var(--mint);color:var(--petrol);font:700 .95rem/1 "El Messiri",serif;direction:ltr}
+.pl-h{min-width:0}
+.pl-h b{display:block;color:var(--petrol);font-weight:700;line-height:1.6}
+.pl-h small{display:block;color:var(--ink2);font-size:.88rem;line-height:1.65}
+.pl-cat{grid-column:2/4;justify-self:start;padding:0 .55rem;border-radius:999px;background:var(--bg);color:var(--teal-d);font-size:.75rem;font-weight:700;line-height:1.8}
+.pl[open]{border-color:var(--teal);box-shadow:0 8px 22px rgba(15,60,68,.1);border-inline-start:4px solid var(--teal)}
+.pl[open] .pl-no{background:var(--petrol);color:#fff}
+.pl-body{padding:0 .9rem 1rem}
+.pl-body>*+*{margin-top:.7rem}
+.pl-lbl{font-size:.82rem;font-weight:700;color:var(--teal-d)}
+.prompt.lib{border-style:solid;border-width:1px;border-color:var(--mint2)}
+.prompt.lib .ptext{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.02rem}
+.pl-check{display:flex;gap:.5rem;align-items:flex-start;padding:.65rem .85rem;border-radius:var(--r-s);background:var(--okbg);line-height:1.8}
+.pl-check .ico{flex:none;color:var(--ok);margin-top:.25rem}
+.pl-check strong{color:var(--ok)}
+.pl-guide{padding:.7rem .85rem;border-radius:var(--r-s);background:var(--gold-l)}
+.pl-gh{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-weight:700;color:var(--gold-d);font-size:.92rem}
+.pl-gh small{font-weight:500;color:var(--ink2)}
+.pl-gh .ico{width:1.05rem;height:1.05rem}
+.pl-guide ul{display:grid;gap:.3rem;margin-top:.35rem}
+.pl-guide li{position:relative;padding-inline-start:1rem;font-size:.93rem;line-height:1.8;overflow-wrap:anywhere}
+.pl-guide li::before{content:"";position:absolute;inset-inline-start:0;top:.75rem;width:.38rem;height:.38rem;border-radius:50%;background:var(--gold)}
+.pl-guide code{font:600 .88rem/1.5 Tajawal,sans-serif;background:#fff;border:1px solid #EAD9AE;border-radius:.3rem;padding:0 .3rem;white-space:nowrap}
+.lib-empty{display:flex;gap:.6rem;align-items:center;justify-content:center;margin-top:1rem;padding:1.4rem 1rem;border-radius:var(--r);border:1.5px dashed var(--mint2);color:var(--ink2);text-align:center}
+.lib-empty .ico{color:var(--teal-d);flex:none}
+.copy-msg{margin-top:.5rem;padding:.6rem .8rem;border-radius:var(--r-s);background:var(--gold-l);color:var(--gold-d);font-size:.9rem;line-height:1.7}
+.btn.copied{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
+.btn.copy-fail{border-color:var(--gold-d)!important;color:var(--gold-d)!important}
+
 /* ---------- تجاوب ---------- */
 @media (min-width:640px){
   .brand-name{display:block}
   .cover-art{width:min(100%,19rem)}
   .roles{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .versus{grid-template-columns:1fr 1fr}
-  .ready{grid-template-columns:1fr 1fr}
   .cover-grid{padding:2.5rem 2.5rem}
   .ab-pair{grid-template-columns:1fr 1fr}
   .ab-hero{padding:1.8rem 2rem}
@@ -522,7 +731,6 @@ details[open]>summary::after{transform:translateY(.15rem) rotate(-135deg)}
   .cover-art{order:0;width:min(100%,29rem)}
   .roles{grid-template-columns:repeat(5,minmax(0,1fr))}
   .roles .role{padding:1rem .9rem}
-  .builder{grid-template-columns:1fr 1fr}
   .preview{position:sticky;inset-block-start:5.5rem}
   .ab-roles{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
@@ -560,7 +768,8 @@ details[open]>summary::after{transform:translateY(.15rem) rotate(-135deg)}
 
 /* ---------- الطباعة: كل الصفحات متتابعة مع رموز QR ---------- */
 @media print{
-  .topbar,.dots,.dock,.rail,.scrim,.skip,.tabs,.cta,[data-copy],.qz-actions,.open-app{display:none!important}
+  .topbar,.dots,.dock,.rail,.scrim,.skip,.tabs,.cta,[data-copy],.qz-actions,.open-app,.pe-nav,.lib-tools,.lib-filter,.lc .btn{display:none!important}
+  .pl,.ex{break-inside:avoid}
   .vb-col li{transform:none!important}
   .shell{display:block;padding:0}
   .screen,.screen.is-current{display:block!important;max-width:none;break-after:page;padding:0 0 1rem;animation:none!important}
