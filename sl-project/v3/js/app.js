@@ -130,33 +130,102 @@ screen(`<div class="welcome">
   <p class="w-line">نحو قيادة مدرسية مبتكرة، وإدارة أكثر كفاءة، وتعليم أكثر ذكاءً</p>
   <p class="w-sub">مبادرة للتمكين الرقمي وتوظيف التقنيات الذكية في البيئة المدرسية</p>
  </div>
- <header class="sec-head"><h2>من أنت؟<span class="en">Choose your role</span></h2><p>اختر دورك لتظهر تطبيقاتك.</p></header>
+ <header class="sec-head"><h2>من أنتِ؟<span class="en">Choose your role</span></h2><p>اختاري فئتكِ لتظهر التطبيقات والمسارات المرتبطة بها.</p></header>
  <div class="roles" role="group" aria-label="الفئات">${ROLE_ORDER.map(r => {
    const n = r === 'all' ? apps.length : apps.filter(a => a.r.includes(r)).length;
    return `<button type="button" class="role" data-role="${r}" aria-pressed="false"><span class="role-ic">${ico(ROLE_ICON[r])}</span><strong>${r === 'all' ? 'الكل' : roles[r]}</strong><small>${n} تطبيقات</small><span class="tick">${ico('check')}</span></button>`;
  }).join('')}</div>
  <p class="role-note" id="roleNote" aria-live="polite"></p>
  <header class="sec-head sub"><h3>الفهرس<span class="en">Contents</span></h3></header>
- <ol class="route big" id="toc"></ol>`, 'pick', { kind: 'role', title: 'من أنت؟' });
+ <ol class="route big" id="toc"></ol>`, 'pick', { kind: 'role', title: 'من أنتِ؟' });
 const pickPage = pages[pages.length - 1];
 
-/* ---------- صفحات التطبيقات الستة ---------- */
-const TAB_LABELS = ['المميزات', 'وش يفيدني؟', 'دليل الاستخدام', 'مثال وبرومبت', 'اختبري معرفتك'];
+/* ---------- صفحات التطبيقات الستة (المرحلة الثالثة: ستة تبويبات ومحتوى بحسب الفئة) ---------- */
+const TAB_LABELS = ['عن التطبيق', 'كيف أستفيد؟', 'دليل الاستخدام', 'تطبيقات عملية', 'الاستخدام الآمن', 'اختبري معرفتك'];
+const TAB_ICONS = ['about', 'target', 'guide', 'wand', 'shield', 'quiz'];
 const QUIZ_LEAD = 'أسئلة تفاعلية تساعدكِ على تعزيز فهمكِ للتطبيق والتعرف على الاستخدام الصحيح له.';
+const PATH = { prin: 'مسار المديرة', admin: 'مسار الإدارية', teach: 'مسار المعلمة', stud: 'مسار الطالبة' };
+const forAttr = who => ` data-for="${[].concat(who).join(' ')}"`;
+const chips = who => `<span class="who">${[].concat(who).map(r => `<em>${roles[r]}</em>`).join('')}</span>`;
 const quizItem = (k, x, n, total) => `<div class="qz" data-qz="${k}-${n}">
      <h4 class="qz-q" id="qz-${k}-${n}">${total > 1 ? `<span class="qz-n">السؤال ${n + 1}</span>` : ''}${x.q}</h4>
      <div class="opts" role="group" aria-labelledby="qz-${k}-${n}">${x.a.map((t, j) => `<button type="button" class="opt" data-ans="${j}"><span class="lt" aria-hidden="true">${'أبجدهو'[j]}</span><span class="ot">${t}</span><span class="otag" aria-hidden="true"></span><span class="oi" aria-hidden="true">${ico('check', 'oi-ok')}${ico('close', 'oi-no')}</span></button>`).join('')}</div>
      <div class="fb" role="status" aria-live="polite"></div>
      <div class="qz-actions"><button type="button" class="btn mini" data-reveal hidden>${ico('bulb')}<span>إظهار الإجابة الصحيحة</span></button><button type="button" class="btn mini ghost" data-retry hidden>${ico('prev')}<span>إعادة المحاولة</span></button></div>
     </div>`;
-const TAB_ICONS = ['spark', 'target', 'guide', 'wand', 'quiz'];
+
+/* رسوم توضيحية مبنية بـ HTML وCSS (ليست صورًا لواجهات التطبيقات) */
+function visual(v) {
+  if (!v) return '';
+  const head = `<figcaption class="vis-h">${ico('star8')}<span><b>${v.title}</b>${v.sub ? `<small>${v.sub}</small>` : ''}</span></figcaption>`;
+  const note = v.note ? `<p class="vis-note">${ico('about')}<span>${v.note}</span></p>` : '';
+  if (v.type === 'flow') return `<figure class="vis vflow">${head}<ol class="vf">${v.steps.map(x => `<li><span class="vf-n" aria-hidden="true"></span><b>${x.t}</b><small>${x.d}</small></li>`).join('')}</ol>${note}</figure>`;
+  if (v.type === 'table') {
+    const st = { 'مكتمل': 'ok', 'جارٍ': 'on', 'متأخر': 'late', 'لم يبدأ': 'new' };
+    return `<figure class="vis vtable">${head}<div class="vt-wrap" tabindex="0" role="region" aria-label="${v.title}"><table><thead><tr>${v.cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${v.rows.map(r => `<tr>${r.map((c, n) => n === v.status ? `<td><span class="st st-${st[c] || 'new'}">${c}</span></td>` : `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${note}</figure>`;
+  }
+  if (v.type === 'board') return `<figure class="vis vboard">${head}<div class="vb" role="list">${v.cols.map((c, n) => `<div class="vb-col vb-${n}" role="listitem"><h5>${c.t}</h5><ul>${c.notes.map(t => `<li>${t}</li>`).join('')}</ul></div>`).join('')}</div>${note}</figure>`;
+  if (v.type === 'sections') return `<figure class="vis vsec">${head}<ul class="vs-grid">${v.items.map(x => `<li><h5>${x.t}<span class="en">${x.en}</span></h5><p><span class="vs-who">${ico('teacher')}المعلمة</span>${x.teach}</p><p><span class="vs-who">${ico('student')}الطالبة</span>${x.stud}</p></li>`).join('')}</ul>${note}</figure>`;
+  return '';
+}
+const listBlock = (icon, title, items) => items && items.length ? `<section class="sf-card"><h4>${ico(icon)}${title}</h4><ul>${items.map(t => `<li>${t}</li>`).join('')}</ul></section>` : '';
+
+function aboutPanel(a) {
+  const ab = a.about;
+  return `<p class="kind">${ico(a.kind.includes('الذكاء') ? 'spark' : 'layers')}<span>${a.kind}</span></p>
+   <div class="intro">${ab.intro.map(t => `<p>${t}</p>`).join('')}</div>
+   <p class="goal">${ico('target')}<span><strong>الهدف الأساسي:</strong> ${ab.goal}</span></p>
+   ${a.terms ? `<h3 class="ph">مفاهيم أساسية</h3><dl class="terms">${a.terms.map(x => `<div><dt>${x.t}<span class="en">${x.en}</span></dt><dd>${x.d}</dd></div>`).join('')}</dl>` : ''}
+   ${a.vis && a.vis.at === 'about' ? visual(a.vis) : ''}
+   <h3 class="ph">أهم الخصائص والإمكانات</h3>
+   <ul class="fgrid">${ab.feat.map(f => `<li><b>${f.t}</b><span>${f.d}</span></li>`).join('')}</ul>
+   <section class="req"><h4>${ico('about')}المتطلبات والحدود</h4><ul>${ab.req.map(t => `<li>${t}</li>`).join('')}</ul></section>
+   <details class="refs"><summary>${ico('book')}المراجع الرسمية</summary><ul>${a.refs.map(r => `<li><a href="${r.url}" target="_blank" rel="noopener"><bdi>${r.t}</bdi>${ico('ext')}</a></li>`).join('')}</ul><p>تاريخ الاطلاع: ${REFS_DATE}</p></details>`;
+}
+function howPanel(a) {
+  return `<h3>كيف أستفيد؟</h3><p class="panel-lead">استخدامات عملية بحسب الفئة، وما يضيفه كل استخدام.</p>
+   ${a.r.map(r => `<section class="how"${forAttr(r)}><h4 class="path"><span class="role-ic">${ico(ROLE_ICON[r])}</span>${roles[r]}</h4>
+    <ul class="uses">${a.how[r].map(x => `<li><p>${x.t}</p><p class="val">${ico('spark')}<span><strong>القيمة:</strong> ${x.v}</span></p></li>`).join('')}</ul></section>`).join('')}`;
+}
+function guidePanel(a) {
+  return `<h3>دليل الاستخدام</h3><p class="panel-lead">تعرّفي على الخطوات الأساسية لاستخدام التطبيق والاستفادة من إمكاناته.</p>
+   ${a.guide.map(g => `<section class="gpath"${g.for ? forAttr(g.for) : ''}>${g.for ? `<h4 class="path"><span class="role-ic">${ico(ROLE_ICON[g.for])}</span>${PATH[g.for]}</h4>` : ''}
+    <ol class="usage">${g.steps.map(x => `<li><span class="u-n" aria-hidden="true"></span><div class="u-t"><b>${x.t}</b><span>${x.d}</span>${x.res ? `<small class="u-res">${ico('check')}<span>${x.res}</span></small>` : ''}</div></li>`).join('')}</ol></section>`).join('')}`;
+}
+function casesPanel(a) {
+  return `<h3>تطبيقات عملية</h3><p class="panel-lead">سيناريوهات واقعية من البيئة المدرسية، ببيانات افتراضية.</p>
+   ${a.vis && a.vis.at === 'cases' ? visual(a.vis) : ''}
+   <div class="cases">${a.cases.map(c => `<article class="case"${forAttr(c.who)}>
+     <header><h4>${c.t}</h4>${chips(c.who)}</header>
+     <p class="c-goal"><strong>الهدف:</strong> ${c.goal}</p>
+     <p class="c-k">طريقة التنفيذ</p><ol class="c-how">${c.how.map(t => `<li>${t}</li>`).join('')}</ol>
+     <p class="c-res">${ico('check')}<span><strong>النتيجة المتوقعة:</strong> ${c.res}</span></p>
+     ${c.p ? `<details class="c-p"><summary>${ico('wand')}برومبت مقترح</summary>${copyBox(c.p)}${c.pNote ? `<p class="p-note">${c.pNote}</p>` : ''}</details>` : ''}
+    </article>`).join('')}</div>`;
+}
+function safePanel(a) {
+  const f = a.safe;
+  return `<h3>الاستخدام الآمن</h3><p class="panel-lead">الخصوصية والصلاحيات وأفضل الممارسات، وحدود الاعتماد على التطبيق.</p>
+   <div class="sf-grid">${listBlock('shield', 'الخصوصية', f.privacy)}${listBlock('layers', 'الصلاحيات والمشاركة', f.share)}${listBlock('bulb', 'أفضل الممارسات', f.best)}${listBlock('about', 'حدود الاعتماد على التطبيق', f.limits)}</div>
+   <h4 class="ph4">الأخطاء الشائعة وكيفية تجنبها</h4>
+   <div class="mist">${f.mistakes.map(x => `<details><summary>${x.m}</summary><p>${ico('check')}<span>${x.fix}</span></p></details>`).join('')}</div>`;
+}
+function sidePanel(a) {
+  const vid = a.video ? `<div class="qrc"><a class="code" href="${a.video}" target="_blank" rel="noopener" aria-label="شاهدي فيديو شرح ${a.n}"></a><div class="qrc-t"><p>امسحي الرمز أو اضغطي الزر لمشاهدة الشرح</p><a class="btn solid" href="${a.video}" target="_blank" rel="noopener"><span>مشاهدة فيديو الشرح</span>${ico('ext')}</a></div></div>`
+    : `<div class="vid-soon">${ico('video')}<p>سيُضاف فيديو الشرح قريبًا</p></div>`;
+  return `<div class="open-app"><a class="btn solid" href="${a.url}" target="_blank" rel="noopener"><span>فتح التطبيق</span>${ico('ext')}</a><small>يفتح الموقع الرسمي للتطبيق في نافذة جديدة</small></div>
+    <section class="vid" aria-labelledby="vid-h-${a.n.replace(/\W/g, '')}"><h3 id="vid-h-${a.n.replace(/\W/g, '')}">${ico('video')}شرح التطبيق بالفيديو</h3>${vid}</section>
+    <div class="tip">${ico('bulb')}<p><strong>نصيحة:</strong> ${a.tip}</p></div>`;
+}
+const PANELS = [aboutPanel, howPanel, guidePanel, casesPanel, safePanel,
+  (a, k) => `<h3>اختبري معرفتك</h3><p class="panel-lead">${QUIZ_LEAD}</p>${a.quiz.map((x, n) => quizItem(k, x, n, a.quiz.length)).join('')}`];
+
 apps.forEach((a, k) => {
-  const link = a.video || a.url;
   const s = screen(`
   <header class="app-head">
    <div class="app-badge">${ico(APP_ICON[k])}</div>
    <div class="app-ttl">
-    <p class="eyebrow"><span data-eyebrow></span><span class="who">${a.r.map(r => `<em>${roles[r]}</em>`).join('')}</span></p>
+    <p class="eyebrow"><span data-eyebrow></span>${chips(a.r)}</p>
     <h2><bdi>${a.n}</bdi><span class="en">${a.en}</span></h2>
    </div>
   </header>
@@ -164,24 +233,16 @@ apps.forEach((a, k) => {
   <div class="app-grid">
    <div class="app-main">
     <div class="tabs" role="tablist" aria-label="أقسام الصفحة">${TAB_LABELS.map((t, j) => `<button type="button" role="tab" id="tab-${k}-${j}" aria-controls="panel-${k}-${j}" aria-selected="${j === 0}" tabindex="${j === 0 ? 0 : -1}" data-tab="${j}">${ico(TAB_ICONS[j])}<span>${t}</span></button>`).join('')}</div>
-    <div class="panel on" role="tabpanel" id="panel-${k}-0" aria-labelledby="tab-${k}-0" data-panel="0"><div class="feat">${li(a.feat)}</div></div>
-    <div class="panel" role="tabpanel" id="panel-${k}-1" aria-labelledby="tab-${k}-1" data-panel="1">${a.r.map(r => `<div class="ben" data-for="${r}"><span class="role-ic">${ico(ROLE_ICON[r])}</span><div><h3>${roles[r]}</h3><p>${a.ben[r]}</p></div></div>`).join('')}</div>
-    <div class="panel" role="tabpanel" id="panel-${k}-2" aria-labelledby="tab-${k}-2" data-panel="2">
-     <h3>دليل الاستخدام</h3><p class="panel-lead">تعرّفي على الخطوات الأساسية لاستخدام التطبيق والاستفادة من إمكاناته.</p>
-     <ol class="usage">${a.steps.map(t => `<li><span class="u-n" aria-hidden="true"></span><span class="u-t">${t}</span></li>`).join('')}</ol>
-    </div>
-    <div class="panel" role="tabpanel" id="panel-${k}-3" aria-labelledby="tab-${k}-3" data-panel="3"><h3>مثال تطبيقي</h3><p>${a.ex}</p>${copyBox(a.p)}</div>
-    <div class="panel" role="tabpanel" id="panel-${k}-4" aria-labelledby="tab-${k}-4" data-panel="4"><h3>اختبري معرفتك</h3><p class="panel-lead">${QUIZ_LEAD}</p>${a.quiz.map((x, n) => quizItem(k, x, n, a.quiz.length)).join('')}</div>
+    ${PANELS.map((f, j) => `<div class="panel${j === 0 ? ' on' : ''}" role="tabpanel" id="panel-${k}-${j}" aria-labelledby="tab-${k}-${j}" data-panel="${j}" tabindex="0">${f(a, k)}</div>`).join('')}
    </div>
-   <aside class="app-side">
-    <div class="tip">${ico('bulb')}<p><strong>نصيحة:</strong> ${a.tip}</p></div>
-    <div class="qrc"><a class="code" href="${link}" target="_blank" rel="noopener" aria-label="افتح ${a.n}"></a><div class="qrc-t"><p>اضغط الرمز أو امسحه</p><a class="btn solid" href="${link}" target="_blank" rel="noopener"><span>${a.video ? 'شاهد الشرح' : 'افتح التطبيق'}</span>${ico('ext')}</a></div></div>
-   </aside>
+   <aside class="app-side" aria-label="روابط ${a.n}">${sidePanel(a)}</aside>
   </div>`, 'app', { kind: 'app', app: k, title: a.n, toc: '1' });
   const box = $('.code', s);
-  if (window.QRCode) new QRCode(box, { text: link, width: 120, height: 120, colorDark: '#0B3A42', colorLight: '#ffffff' });
-  else box.textContent = 'QR';
-  box.removeAttribute('title');
+  if (box) {
+    if (window.QRCode) new QRCode(box, { text: a.video, width: 120, height: 120, colorDark: '#0B3A42', colorLight: '#ffffff' });
+    else box.textContent = 'QR';
+    box.removeAttribute('title');
+  }
 });
 
 /* ---------- هندسة البرومبت ---------- */
@@ -236,7 +297,7 @@ function toc() {
   $('#railList').innerHTML = v.map(routeItem).join('');
   $('#dots').innerHTML = v.map((p, k) => `<button type="button" class="dot" data-go="${k}" aria-label="${p.dataset.title}"><i></i></button>`).join('');
   $$('[data-role]', book).forEach(b => b.setAttribute('aria-pressed', b.dataset.role === st.role));
-  $$('[data-for]', book).forEach(d => d.hidden = st.role !== 'all' && d.dataset.for !== st.role);
+  $$('[data-for]', book).forEach(d => d.hidden = st.role !== 'all' && !d.dataset.for.split(' ').includes(st.role));
   const label = st.role === 'all' ? 'الكل' : roles[st.role];
   $('#roleNote').textContent = 'الفئة المختارة: ' + label + ' · ' + v.length + (v.length > 10 ? ' صفحة' : ' صفحات');
   const apv = v.filter(p => p.dataset.app !== undefined);
@@ -295,9 +356,9 @@ function miss(q, j) {
   const x = quizOf(q), f = $('.fb', q);
   $$('.opt', q).forEach((o, n) => { o.classList.toggle('is-wrong', n === j); $('.otag', o).textContent = n === j ? 'ليست الأنسب' : ''; });
   f.className = 'fb no';
-  f.innerHTML = `${ico('bulb')}<p><strong>هذه الإجابة ليست الأنسب.</strong> ${x.no} يمكنكِ المحاولة مرة أخرى.</p>`;
+  f.innerHTML = `${ico('bulb')}<p><strong>هذه الإجابة ليست الأنسب.</strong> ${x.no} اختاري إجابة أخرى مباشرة، أو أعيدي السؤال من البداية.</p>`;
   $('[data-reveal]', q).hidden = false;
-  $('[data-retry]', q).hidden = true;
+  $('[data-retry]', q).hidden = false;
 }
 function resetQuiz(q) {
   $$('.opt', q).forEach(o => { o.disabled = false; o.classList.remove('is-right', 'is-wrong'); $('.otag', o).textContent = ''; });
@@ -355,6 +416,7 @@ document.addEventListener('click', e => {
 function selectTab(s, j, focus) {
   $$('[data-tab]', s).forEach((t, n) => { t.setAttribute('aria-selected', n === j); t.tabIndex = n === j ? 0 : -1; if (focus && n === j) t.focus(); });
   $$('[data-panel]', s).forEach(p => p.classList.toggle('on', +p.dataset.panel === j));
+  const t = $$('[data-tab]', s)[j]; if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
 /* ---------- لوحة المفاتيح واللمس ---------- */
@@ -379,7 +441,7 @@ addEventListener('keydown', e => {
 });
 let sx = null, sy = 0;
 book.addEventListener('pointerdown', e => {
-  sx = (e.pointerType === 'mouse' || e.target.closest('button,a,label,input,.tabs,.prompt')) ? null : e.clientX; sy = e.clientY;
+  sx = (e.pointerType === 'mouse' || e.target.closest('button,a,label,input,.tabs,.prompt,summary,.vt-wrap')) ? null : e.clientX; sy = e.clientY;
 });
 book.addEventListener('pointerup', e => {
   if (sx === null) return;
@@ -403,6 +465,8 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .08 });
   rvs.forEach(el => io.observe(el));
 } else rvs.forEach(el => el.classList.add('seen'));
+
+addEventListener('beforeprint', () => $$('details', book).forEach(d => d.open = true));
 
 toc(); show(0, { scroll: false, still: true });
 })();
