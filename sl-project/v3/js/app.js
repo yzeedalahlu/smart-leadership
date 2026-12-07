@@ -1,5 +1,5 @@
-/* القيادة الذكية: منطق الكتيب (V3 · المرحلة الرابعة: هندسة البرومبت والمكتبة الذكية).
-   المحتوى (apps و roles و ready و cover و about و PE و LIB_UI) في content.js،
+/* القيادة الذكية: منطق الكتيب (V3 · المرحلة الخامسة: الإخراج النهائي).
+   المحتوى (apps و roles و ready و cover و about و PE و LIB_UI و REFS_PAGE و closing) في content.js،
    وبيانات المكتبة (LIBRARY) في prompt-library.js مستخرجة حرفيًا من ملف Word.
    التخزين المحلي يحفظ تفضيلات الاستخدام فقط: الفئة المختارة وحجم الخط. */
 (function () {
@@ -13,8 +13,8 @@ const ico = (n, c = '') => `<svg class="ico ${c}" aria-hidden="true" focusable="
 const APP_ICON = ['copilot', 'flow', 'list', 'book', 'board', 'notebook'];
 const ROLE_ICON = { prin: 'star8', admin: 'admin', teach: 'teacher', stud: 'student', all: 'layers' };
 const ROLE_ORDER = ['prin', 'admin', 'teach', 'stud', 'all'];
-const KIND_ICON = { cover: 'star8', about: 'about', role: 'target', guide: 'wand', lib: 'library' };
-const KIND_SUB = { cover: 'Smart Leadership', about: 'About the Initiative', role: 'Choose your role', guide: 'Prompt Engineering', lib: 'Smart Prompt Library' };
+const KIND_ICON = { cover: 'star8', about: 'about', role: 'target', guide: 'wand', lib: 'library', refs: 'book', closing: 'star8' };
+const KIND_SUB = { cover: 'Smart Leadership', about: 'About the Initiative', role: 'Choose your role', guide: 'Prompt Engineering', lib: 'Smart Prompt Library', refs: 'Official references', closing: 'Closing word' };
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- التفضيلات (الفئة فقط؛ حجم الخط بمفتاح مستقل) ---------- */
@@ -179,8 +179,9 @@ function aboutPanel(a) {
    ${a.vis && a.vis.at === 'about' ? visual(a.vis) : ''}
    <h3 class="ph">أهم الخصائص والإمكانات</h3>
    <ul class="fgrid">${ab.feat.map(f => `<li><b>${f.t}</b><span>${f.d}</span></li>`).join('')}</ul>
+   ${a.path ? `<section class="rpath"><h4>${ico('book')}${a.path.title}</h4><p>${a.path.intro}</p><ol>${a.path.steps.map(t => `<li>${t}</li>`).join('')}</ol><p class="rpath-n">${ico('about')}<span>${a.path.note}</span></p></section>` : ''}
    <section class="req"><h4>${ico('about')}المتطلبات والحدود</h4><ul>${ab.req.map(t => `<li>${t}</li>`).join('')}</ul></section>
-   <details class="refs"><summary>${ico('book')}المراجع الرسمية</summary><ul>${a.refs.map(r => `<li><a href="${r.url}" target="_blank" rel="noopener"><bdi>${r.t}</bdi>${ico('ext')}</a></li>`).join('')}</ul><p>تاريخ الاطلاع: ${REFS_DATE}</p></details>`;
+   <details class="refs"><summary>${ico('book')}المراجع الرسمية</summary><ul>${a.refs.map(r => `<li><a href="${r.url}" target="_blank" rel="noopener"><bdi>${r.t}</bdi>${ico('ext')}</a><span class="lang ${r.lang}">${r.lang === 'ar' ? 'بالعربية' : 'بالإنجليزية'}</span></li>`).join('')}</ul><p>تاريخ الاطلاع: ${REFS_DATE}</p></details>`;
 }
 function howPanel(a) {
   return `<h3>كيف أستفيد؟</h3><p class="panel-lead">استخدامات عملية بحسب الفئة، وما يضيفه كل استخدام.</p>
@@ -240,15 +241,16 @@ apps.forEach((a, k) => {
   const box = $('.code', s);
   if (box) {
     if (window.QRCode) new QRCode(box, { text: a.video, width: 120, height: 120, colorDark: '#0B3A42', colorLight: '#ffffff' });
-    else box.textContent = 'QR';
+    else { const q = box.closest('.qrc'); box.remove(); $('.qrc-t p', q).textContent = 'اضغطي الزر لمشاهدة فيديو الشرح.'; }
     box.removeAttribute('title');
   }
 });
 
-/* ---------- هندسة البرومبت (المرحلة الرابعة) ---------- */
+/* ---------- هندسة البرومبت (المرحلة الخامسة: صيغة مركزة في سبعة أقسام) ---------- */
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const PART = Object.fromEntries(PE.parts.map(x => [x.k, x]));
-const PE_SECTIONS = ['ما البرومبت؟', 'ما هندسة البرومبت؟', 'لماذا نهتم بصياغة البرومبت؟', 'مكونات البرومبت الاحترافي', 'خطوات كتابة برومبت فعّال', 'أمثلة قبل التحسين وبعده', 'أخطاء شائعة عند كتابة البرومبت', 'تحسين البرومبت تدريجيًا', 'التحقق من جودة المخرجات', 'الاستخدام الآمن والمسؤول', 'أسئلة معرفية اختيارية', 'الانتقال إلى المكتبة الذكية'];
+const badges = list => `<p class="badges">${list.map((t, n) => `<span class="badge${n === 0 ? ' gold' : ''}">${n === 0 ? ico('star8') : ''}${t}</span>`).join('')}</p>`;
+const PE_SECTIONS = ['البرومبت وهندسته', 'مكونات البرومبت الاحترافي', 'خطوات الكتابة والتحسين', 'أمثلة قبل التحسين وبعده', 'أخطاء شائعة عند كتابة البرومبت', 'التحقق والاستخدام المسؤول', 'اختبري معرفتك'];
 const peSec = (n, en, html, cls = '') => `<section class="pe-sec ${cls}" id="pe-${n}" aria-labelledby="pe-${n}-h">
   <header class="pe-h"><span class="pe-n" aria-hidden="true">${String(n).padStart(2, '0')}</span><h3 id="pe-${n}-h">${PE_SECTIONS[n - 1]}<span class="en">${en}</span></h3></header>${html}</section>`;
 const ptag = k => `<span class="ptag pt-${k}">${PART[k].t}</span>`;
@@ -260,19 +262,20 @@ const examplesByRole = Object.keys(roles).map(r => `<div class="ex-role"${forAtt
      <div class="ex-before"><p class="ex-k">${ico('close')}قبل التحسين</p><p class="ex-p">«${x.before}»</p></div>
      <div class="ex-after"><p class="ex-k">${ico('check')}بعد التحسين</p>${copyBox(x.after)}</div>
     </div>
-    <div class="ex-why"><p class="ex-k2">لماذا هو أفضل؟</p><ul>${x.why.map(t => `<li>${t}</li>`).join('')}</ul>
-     <p class="ex-k2">العناصر المضافة</p><p class="ptags">${x.added.map(ptag).join('')}</p></div>
+    <details class="ex-why"><summary>لماذا هو أفضل؟<span class="ptags">${x.added.map(ptag).join('')}</span></summary><ul>${x.why.map(t => `<li>${t}</li>`).join('')}</ul></details>
    </article>`).join('')}
    ${r === 'stud' ? `<p class="ex-note">${ico('shield')}<span>${PE.studNote}</span></p>` : ''}
    <details class="ex-ready"><summary>${ico('wand')}برومبت جاهز للتجربة</summary>${copyBox(ready[r])}</details>
   </div>`).join('');
 
-const guide = screen(`<header class="sec-head"><h2>${PE.title}<span class="en">${PE.en}</span></h2><p>${PE.lead}</p></header>
+const guide = screen(`<header class="sec-head"><h2>${PE.title}<span class="en">${PE.en}</span></h2>${badges(PE.badges)}<p>${PE.lead}</p></header>
  <nav class="pe-nav" aria-label="أقسام صفحة هندسة البرومبت"><ol>${PE_SECTIONS.map((t, n) => `<li><button type="button" data-jump="pe-${n + 1}"><span aria-hidden="true">${n + 1}</span>${t}</button></li>`).join('')}</ol></nav>
- ${peSec(1, 'What is a prompt?', `<div class="pe-def"><p>${PE.what.def}</p><p class="pe-eg"><span>مثال</span>«${PE.what.ex}»</p></div>`)}
- ${peSec(2, 'Prompt engineering', `<div class="pe-def alt"><p>${PE.eng.def}</p></div><p class="ex-k2">ما الذي يؤثر في جودة النتيجة؟</p><ul class="pe-factors">${PE.eng.factors.map(f => `<li><b>${f.t}</b><span>${f.d}</span></li>`).join('')}</ul>`)}
- ${peSec(3, 'Why it matters', `<ul class="pe-why">${PE.why.points.map(t => `<li>${ico('check')}<span>${t}</span></li>`).join('')}</ul><p class="pe-caution">${ico('about')}<span>${PE.why.caution}</span></p>`)}
- ${peSec(4, 'Six elements', `<figure class="hub" aria-label="العناصر الستة للبرومبت الاحترافي">
+ ${peSec(1, 'Prompts & prompt engineering', `<div class="pe-defs">
+   <div class="pe-def"><p class="pe-dk">ما البرومبت؟</p><p>${PE.what.def}</p><p class="pe-eg"><span>مثال</span>«${PE.what.ex}»</p></div>
+   <div class="pe-def alt"><p class="pe-dk">ما هندسة البرومبت؟</p><p>${PE.eng.def}</p></div></div>
+  <p class="ex-k2">ما الذي يؤثر في جودة النتيجة؟</p><ul class="pe-factors">${PE.eng.factors.map(f => `<li><b>${f.t}</b><span>${f.d}</span></li>`).join('')}</ul>
+  <p class="pe-caution">${ico('about')}<span>${PE.why.caution}</span></p>`)}
+ ${peSec(2, 'Six elements', `<figure class="hub" aria-label="العناصر الستة للبرومبت الاحترافي">
    <div class="hub-core" aria-hidden="true">${ico('star8')}<b>برومبت احترافي</b></div>
    <ol class="hub-items">${PE.parts.map((x, n) => `<li class="pt-${x.k}"><span class="hub-i" aria-hidden="true">${n + 1}</span><b>${x.t}<span class="en">${x.en}</span></b><small>${x.q}</small></li>`).join('')}</ol>
   </figure>
@@ -280,19 +283,21 @@ const guide = screen(`<header class="sec-head"><h2>${PE.title}<span class="en">$
   <div class="anatomy"><p class="ex-k2">مثال: كل لون يمثل عنصرًا من العناصر الستة</p>
    <p class="ana-text">${PE.sample.map(x => `<span class="seg pt-${x.k}"><span class="seg-l">${PART[x.k].t}</span>${x.t}</span>`).join(' ')}</p>
    ${copyBox(PE.sample.map(x => x.t).join(' '))}</div>`)}
- ${peSec(5, 'Writing steps', `<ol class="usage">${PE.steps.map(x => `<li><span class="u-n" aria-hidden="true"></span><div class="u-t"><b>${x.t}</b><span>${x.d}</span></div></li>`).join('')}</ol>
+ ${peSec(3, 'Write & refine', `<ol class="usage pe-steps">${PE.steps.map(x => `<li><span class="u-n" aria-hidden="true"></span><div class="u-t"><b>${x.t}</b><span>${x.d}</span></div></li>`).join('')}</ol>
   <figure class="cycle"><figcaption>${ico('bulb')}<span>${PE.stepsNote}</span></figcaption>
    <ol aria-label="دورة تحسين البرومبت">${PE.cycle.map((t, n) => `<li><span aria-hidden="true">${n + 1}</span>${t}</li>`).join('')}</ol>
-   <p class="cycle-back">${ico('prev')}<span>ثم تبدأ الدورة من جديد حتى تصل النتيجة إلى الهدف.</span></p></figure>`)}
- ${peSec(6, 'Before & after', `<p class="panel-lead">تظهر الأمثلة بحسب الفئة المختارة، وعند اختيار «الكل» تظهر أمثلة الفئات جميعها.</p>${examplesByRole}`)}
- ${peSec(7, 'Common mistakes', `<ul class="mk">${PE.mistakes.map(x => `<li><p class="mk-m">${ico('close')}<span>${x.m}</span></p><p class="mk-f">${ico('check')}<span>${x.fix}</span></p></li>`).join('')}</ul>`)}
- ${peSec(8, 'Iterate', `<p class="panel-lead">${PE.iterate.intro}</p><ol class="iter">${PE.iterate.rounds.map(x => `<li><p class="it-t">${x.t}</p><p class="it-p">«${x.p}»</p><p class="it-r">${ico('next')}<span>${x.r}</span></p></li>`).join('')}</ol>
-  <ul class="fast">${PE.iterate.tips.map(t => `<li>${t}</li>`).join('')}</ul>`)}
- ${peSec(9, 'Check the output', `<ul class="verify">${PE.verify.map(x => `<li>${ico('check')}<div><b>${x.t}</b><span>${x.d}</span></div></li>`).join('')}</ul>`)}
- ${peSec(10, 'Responsible use', `<ul class="pe-safe">${PE.safe.map(x => `<li>${ico(x.i)}<div><b>${x.t}</b><span>${x.d}</span></div></li>`).join('')}</ul>`)}
- ${peSec(11, 'Optional questions', `<p class="panel-lead">${QUIZ_LEAD}</p>${PE.quiz.map((x, n) => quizItem('pe', x, n, PE.quiz.length)).join('')}`, 'pe-quiz')}
- ${peSec(12, 'Smart library', `<div class="pe-lib" data-for="teach">${ico('library')}<div><b>${PE.lib.t}</b><p>${PE.lib.d}</p></div><button type="button" class="btn solid" data-goto="lib"><span>${PE.lib.btn}</span>${ico('next')}</button></div>
-  <p class="pe-note" data-for="prin admin stud">${ico('about')}<span>${PE.libOther}</span></p>`)}`,
+   <p class="cycle-back">${ico('prev')}<span>ثم تبدأ الدورة من جديد حتى تصل النتيجة إلى الهدف.</span></p></figure>
+  <details class="pe-more"><summary>${ico('wand')}مثال على التحسين التدريجي</summary>
+   <p class="panel-lead">${PE.iterate.intro}</p><ol class="iter">${PE.iterate.rounds.map(x => `<li><p class="it-t">${x.t}</p><p class="it-p">«${x.p}»</p><p class="it-r">${ico('next')}<span>${x.r}</span></p></li>`).join('')}</ol>
+   <ul class="fast">${PE.iterate.tips.map(t => `<li>${t}</li>`).join('')}</ul></details>`)}
+ ${peSec(4, 'Before & after', `<p class="panel-lead">تظهر الأمثلة بحسب الفئة المختارة، وعند اختيار «الكل» تظهر أمثلة الفئات جميعها.</p>${examplesByRole}`)}
+ ${peSec(5, 'Common mistakes', `<ul class="mk">${PE.mistakes.map(x => `<li><p class="mk-m">${ico('close')}<span>${x.m}</span></p><p class="mk-f">${ico('check')}<span>${x.fix}</span></p></li>`).join('')}</ul>`)}
+ ${peSec(6, 'Check & use responsibly', `<div class="pe-two">
+   <section class="pe-col"><h4>${ico('check')}قبل الاعتماد على النتيجة</h4><ul class="verify">${PE.verify.map(x => `<li><b>${x.t}</b><span>${x.d}</span></li>`).join('')}</ul></section>
+   <section class="pe-col"><h4>${ico('shield')}الاستخدام الآمن والمسؤول</h4><ul class="pe-safe">${PE.safe.map(x => `<li>${ico(x.i)}<div><b>${x.t}</b><span>${x.d}</span></div></li>`).join('')}</ul></section></div>`)}
+ ${peSec(7, 'Optional questions', `<p class="panel-lead">${QUIZ_LEAD}</p>${PE.quiz.map((x, n) => quizItem('pe', x, n, PE.quiz.length)).join('')}`, 'pe-quiz')}
+ <aside class="pe-lib" data-for="teach" aria-label="${PE.lib.t}"><span class="badge gold">${ico('star8')}${PE.lib.badge}</span>${ico('library')}<div><b>${PE.lib.t}</b><p>${PE.lib.d}</p></div><button type="button" class="btn solid" data-goto="lib"><span>${PE.lib.btn}</span>${ico('next')}</button></aside>
+ <p class="pe-note" data-for="prin admin stud">${ico('about')}<span>${PE.libOther}</span></p>`,
  'guide', { kind: 'guide', title: PE.title, toc: '1' });
 
 /* ---------- مكتبتي الذكية للبرومبتات التعليمية (المرحلة الرابعة) ---------- */
@@ -325,7 +330,7 @@ const nPrompts = c => c.to - c.from + 1;
 const lib = screen(`<header class="lib-head">
   <span class="lib-ic" aria-hidden="true">${ico('library')}</span>
   <div class="lib-tt"><h2>${LM.title1} ${LM.title2}<span class="en">Smart Prompt Library</span></h2>
-   <p class="lib-sub">${LS.prep[1][1]}</p>
+   <p class="lib-sub">${LS.prep[1][1]}</p>${badges(LIB_UI.badges)}
    <p class="lib-by"><span>${LM.presenterLabel}</span><strong>${LM.presenter}</strong></p></div>
   <dl class="lib-stats"><div><dd>${L.prompts.length}</dd><dt>برومبتًا</dt></div><div><dd>${L.cats.length}</dd><dt>تصنيفات</dt></div></dl>
  </header>
@@ -378,12 +383,36 @@ function libApply() {
 $('#libQ').addEventListener('input', e => { libState.q = e.target.value; libApply(); });
 libApply();
 
+/* ---------- المراجع والمصادر الرسمية (المرحلة الخامسة) ---------- */
+const refsPage = screen(`<header class="sec-head"><h2>${REFS_PAGE.title}<span class="en">${REFS_PAGE.en}</span></h2><p>${REFS_PAGE.lead}</p></header>
+ <p class="refs-date">${ico('book')}<span>تاريخ الاطلاع على المراجع: ${REFS_DATE}</span></p>
+ <ul class="refs-grid">${apps.map((a, k) => `<li class="rf">
+   <header><span class="app-badge sm">${ico(APP_ICON[k])}</span><div><h3><bdi>${a.n}</bdi></h3><p>${a.kind}</p></div></header>
+   <ul>${a.refs.map(r => `<li><a href="${r.url}" target="_blank" rel="noopener"><bdi>${r.t}</bdi>${ico('ext')}</a><span class="lang ${r.lang}">${r.lang === 'ar' ? 'بالعربية' : 'بالإنجليزية'}</span></li>`).join('')}</ul>
+   <p class="rf-app"><a href="${a.url}" target="_blank" rel="noopener">${ico('ext')}<span>رابط فتح التطبيق</span></a></p></li>`).join('')}</ul>
+ <p class="pe-note">${ico('book')}<span><strong>${REFS_PAGE.rc.t}:</strong> ${REFS_PAGE.rc.d}</span></p>
+ <p class="pe-caution">${ico('about')}<span>${REFS_PAGE.note}</span></p>`,
+ 'refs', { kind: 'refs', title: 'المراجع الرسمية', toc: '1' });
+
+/* ---------- الصفحة الختامية (المرحلة الخامسة) ---------- */
+const closingPage = screen(`<div class="cl">
+  <div class="cl-top"><img class="moe" src="assets/moe-logo.svg" alt="${cover.logoAlt}" width="541" height="411" decoding="async"><p class="school">${cover.school}</p></div>
+  <span class="cl-orn" aria-hidden="true">${ico('star8')}</span>
+  <h2>${closing.title}<span class="en">${closing.en}</span></h2>
+  ${closing.draft ? `<p class="cl-draft">${ico('about')}${closing.draftLabel}</p>` : ''}
+  <div class="cl-word"><p class="cl-greet">${closing.greeting}</p>${closing.body.map(t => `<p>${t}</p>`).join('')}<p class="cl-thanks">${closing.thanks}</p></div>
+  <p class="cl-motto"><span aria-hidden="true">${ico('star8')}</span>${closing.motto}<span aria-hidden="true">${ico('star8')}</span></p>
+  <div class="name cl-sign"><p class="name-r">${closing.signRole}</p><strong>${closing.signName}</strong></div>
+  <p class="cl-brand"><b>${cover.title}</b><span class="en">${cover.titleEn}</span><small>${cover.tagline}</small></p>
+  <div class="cl-actions"><button type="button" class="btn solid" data-goto="cover">${ico('prev')}<span>العودة إلى الغلاف</span></button><button type="button" class="btn" data-goto="pick">${ico('index')}<span>الفهرس</span></button></div>
+ </div>`, 'closing', { kind: 'closing', title: closing.title });
+
 /* ---------- التصفية بحسب الفئة والتنقل ---------- */
 const prev = $('#prev'), next = $('#next'), home = $('#home'), num = $('#num'), fill = $('#fill'), where = $('#where');
 const visible = () => pages.filter(p => st.role === 'all' || (p.dataset.app !== undefined ? apps[p.dataset.app].r.includes(st.role) : (!p.dataset.roles || p.dataset.roles.split(' ').includes(st.role))));
 let i = 0, cur = null;
 // V3: الانتقال إلى صفحة بعينها مهما تغير ترتيبها أو عدد الصفحات الظاهرة
-const NAMED = { about: aboutPage, pick: pickPage, lib };
+const NAMED = { cover: pages[0], about: aboutPage, pick: pickPage, lib };
 const at = p => Math.max(0, visible().indexOf(p));
 
 function routeItem(p, k) {

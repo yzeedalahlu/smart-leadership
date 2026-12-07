@@ -21,7 +21,7 @@
    quiz         أسئلة: q السؤال، a الخيارات، c رقم الصحيحة، ok التفسير، no التلميح
    refs         مراجع رسمية {t,url}
    ===================================================================== */
-const REFS_DATE = '7 ديسمبر 2026';
+const REFS_DATE = '7 ديسمبر 2026';  // تاريخ الاطلاع على المراجع (مراجعة المرحلتين الثالثة والخامسة)
 const apps=[
 /* ---------------------------------------------------------------- 1 */
 {n:'Copilot Studio',en:'Build your own agent',r:['prin','admin'],
@@ -93,9 +93,9 @@ const apps=[
   {q:'أي ملف مناسب ليكون مصدرًا لوكيل يجيب عن الإجراءات العامة؟',a:['سجل درجات الطالبات','قائمة بأرقام هواتف أولياء الأمور','دليل الإجراءات العامة المعتمد'],c:2,
    ok:'الوثائق العامة المعتمدة الخالية من البيانات الشخصية هي المصادر المناسبة؛ أما بيانات الطالبات وأولياء الأمور فلا تُضاف مصادرَ للمعرفة.',
    no:'فكّري في الملف الذي يخدم المهمة دون أن يكشف بيانات شخصية.'}],
- refs:[{t:'Quickstart: Create and deploy an agent',url:'https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-get-started'},
-  {t:'Copilot Studio licensing and requirements',url:'https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing'},
-  {t:'Agents in Microsoft 365 Copilot Chat',url:'https://learn.microsoft.com/copilot/agents'}]},
+ refs:[{t:'البدء السريع: إنشاء وكيل ونشره',url:'https://learn.microsoft.com/ar-sa/microsoft-copilot-studio/fundamentals-get-started',lang:'ar'},
+  {t:'إنشاء الوكلاء وحذفهم',url:'https://learn.microsoft.com/ar-sa/microsoft-copilot-studio/authoring-first-bot',lang:'ar'},
+  {t:'Purchase and manage agents in Copilot Chat',url:'https://learn.microsoft.com/copilot/agents',lang:'en'}]},
 
 /* ---------------------------------------------------------------- 2 */
 {n:'Power Automate',en:'Automate routine work',r:['prin','admin'],
@@ -169,9 +169,9 @@ const apps=[
   {q:'أنشأتِ تدفقًا لإرسال تذكير للفريق، ما الخطوة الأنسب قبل تفعيله للجميع؟',a:['اختباره بإرسال الرسالة إلى نفسكِ أولًا','حذف سجل التشغيل','تفعيله مباشرة لجميع المنسوبات'],c:0,
    ok:'الاختبار على نطاق محدود يكشف أخطاء النص أو المستلمين أو الموعد قبل أن تصل إلى الجميع، ثم يُراجع سجل التشغيل للتأكد من النجاح.',
    no:'فكّري في الخطوة التي تكشف الأخطاء قبل أن تصل الرسالة إلى الفريق كله.'}],
- refs:[{t:'Overview of cloud flows',url:'https://learn.microsoft.com/power-automate/overview-cloud'},
-  {t:'Get started with triggers',url:'https://learn.microsoft.com/power-automate/triggers-introduction'},
-  {t:'Power Automate glossary',url:'https://learn.microsoft.com/power-automate/glossary'}]},
+ refs:[{t:'نظرة عامة على التدفقات السحابية في Power Automate',url:'https://learn.microsoft.com/ar-sa/power-automate/overview-cloud',lang:'en'},
+  {t:'تحديد مكونات Microsoft Power Automate (وحدة تدريبية)',url:'https://learn.microsoft.com/ar-sa/training/modules/identify-microsoft-power-automate-components/',lang:'ar'},
+  {t:'الأسئلة المتداولة حول ترخيص Power Automate',url:'https://learn.microsoft.com/ar-sa/power-platform/admin/power-automate-licensing/faqs',lang:'ar'}]},
 
 /* ---------------------------------------------------------------- 3 */
 {n:'Lists',en:'Track tasks and assignments',r:['prin','admin'],
@@ -244,9 +244,9 @@ const apps=[
   {q:'تريدين مشاركة قائمة الطلبات مع زميلة تراجعها فقط. ما الصلاحية الأنسب؟',a:['تعديل لكل من يملك الرابط','تحويلها إلى مالكة للقائمة','عرض فقط لهذه الزميلة'],c:2,
    ok:'مبدأ «أقل صلاحية لازمة» يحمي البيانات: من تراجع تحتاج إلى العرض فقط، وتُمنح صلاحية التعديل لمن تحتاجها.',
    no:'فكّري في أقل صلاحية تكفي لأداء المهمة.'}],
- refs:[{t:'Create a list from the Lists app',url:'https://support.microsoft.com/en-gb/sharepoint/lists/create-a-list-from-the-lists-app'},
-  {t:'List templates in Microsoft 365',url:'https://support.microsoft.com/office/list-templates-in-microsoft-365-62f0e4cf-d55d-4f89-906f-4a34e036ded1'},
-  {t:'Create a list from a template',url:'https://support.microsoft.com/office/create-a-list-from-a-template-70b008a2-7a3d-4223-83d8-345e0313974d'}]},
+ refs:[{t:'إنشاء قائمة من تطبيق Lists',url:'https://support.microsoft.com/ar-SA/SharePoint/lists/create-a-list-from-the-lists-app',lang:'ar'},
+  {t:'إنشاء قائمة من قالب',url:'https://support.microsoft.com/ar-sa/sharepoint/lists/data-and-lists/create-a-list-from-a-template',lang:'ar'},
+  {t:'إنشاء قائمة',url:'https://support.microsoft.com/ar-sa/sharepoint/lists/data-and-lists/create-a-list',lang:'ar'}]},
 
 /* ---------------------------------------------------------------- 4 */
 {n:'Reading Coach',en:'AI reading practice',r:['teach','stud'],
@@ -266,10 +266,14 @@ const apps=[
    {t:'القارئ الشامل مدمج',d:'خصائص لدعم القراءة مثل القراءة بصوت مسموع وتعديل العرض.'},
    {t:'خصائص للمعلمة',d:'مشاركة نصوص مخصصة، وتحديد أهداف زمنية، ومتابعة بيانات التدريب، بحسابات مدرسية.'}],
   req:['جهاز بميكروفون، ومكان هادئ.',
-   'اللغة العربية: مدرجة رسميًا ضمن لغات Reading Coach داخل «القارئ الشامل» في OneNote وTeams للتعليم، لكنها لم تكن ضمن قائمة لغات التطبيق المستقل وقت المراجعة. تحققي من اللغة المتاحة قبل الاستخدام.',
+   'اللغة العربية: مدرجة رسميًا ضمن لغات «مدرب القراءة» داخل القارئ الشامل (ومنها العربية في المملكة العربية السعودية)، لكنها غير مدرجة في قائمة لغات التطبيق المستقل coach.microsoft.com عند مراجعة الصفحة الرسمية المحدثة في 20 نوفمبر 2026. تحققي من اللغة المتاحة قبل الاستخدام.',
    'خاصية إنشاء القصص بالذكاء الاصطناعي متاحة بلغات محددة لم تكن العربية من بينها وقت المراجعة.',
    'خصائص المعلمة تتطلب أن تكون حسابات المعلمة والطالبات حسابات مدرسية في الجهة نفسها.',
    'بحسب Microsoft، تُعالج بيانات الصوت على الجهاز لتحديد أخطاء النطق، ولا تُخزن بعد ذلك.']},
+ path:{title:'القراءة باللغة العربية: الطريقة الموثقة رسميًا',
+  intro:'تتم القراءة بالعربية عبر «مدرب القراءة» داخل القارئ الشامل، وهو متاح بحسب Microsoft في Word للويب، وOneNote (للويب وسطح المكتب وMac وiPad)، وواجبات Teams.',
+  steps:['افتحي النص العربي في OneNote أو Word للويب، أو من واجب في Teams.','افتحي القارئ الشامل: من «عرض» اختاري «القارئ الشامل».','اختاري «تفضيلات القراءة»، ثم شغّلي مفتاح «مدرب القراءة».','اضغطي زر الميكروفون، ثم «ابدأ القراءة»، واقرئي بصوت مسموع (حتى 10 دقائق)، ثم «إيقاف».','راجعي التقرير، ثم اختاري «التدرّب على الكلمات» لسماع الكلمة وتقطيعها ورؤية صورتها ثم نطقها.'],
+  note:'التطبيق المستقل coach.microsoft.com يضم خصائص أخرى، مثل مكتبة النصوص وإنشاء القصص وخصائص متابعة المعلمة، لكن لغاته لا تشمل العربية وقت المراجعة. وأسماء الأزرار العربية مترجمة من الصفحة الرسمية وقد تختلف قليلًا في الواجهة.'},
  vis:{at:'about',type:'flow',title:'دورة التدريب على القراءة',steps:[
   {t:'اختاري النص',d:'قصير ومناسب'},{t:'اقرئي',d:'بصوت واضح'},{t:'الملاحظات',d:'اطّلعي على التقرير'},{t:'تدرّبي',d:'على الكلمات المحددة'},{t:'أعيدي القراءة',d:'ولاحظي التحسن'}]},
  how:{
@@ -324,10 +328,11 @@ const apps=[
   {q:'تريد معلمة تدريب طالباتها على نص عربي. ما الإجراء الأنسب؟',a:['تتحقق من توفر العربية في طريقة الوصول المستخدمة قبل توجيه الطالبات','تفترض أن كل خصائص التطبيق تدعم العربية','تستبدل به نصًا إنجليزيًا دائمًا'],c:0,
    ok:'يختلف دعم اللغات بين التطبيق المستقل وReading Coach في القارئ الشامل، ويتغير مع التحديثات؛ لذا تتحقق المعلمة أولًا من توفر العربية.',
    no:'تذكّري أن دعم اللغة قد يختلف من طريقة وصول إلى أخرى.'}],
- refs:[{t:'Use Reading Coach in Immersive Reader',url:'https://support.microsoft.com/topic/use-reading-coach-in-immersive-reader-ead9a4e1-ef79-44ec-b7fe-62294bcfee01'},
-  {t:'Reading Coach language settings',url:'https://support.microsoft.com/education/learning-accelerators/reading-coach-language-settings'},
-  {t:'Reading Coach FAQ',url:'https://support.microsoft.com/education/reading-coach-faq'},
-  {t:'Educator features in Reading Coach',url:'https://support.microsoft.com/education/educator-features-in-reading-coach'}]},
+ refs:[{t:'Use Reading Coach in Immersive Reader',url:'https://support.microsoft.com/en-us/education/learning-accelerators/use-reading-coach-in-immersive-reader',lang:'en'},
+  {t:'Reading Coach language settings',url:'https://support.microsoft.com/education/learning-accelerators/reading-coach-language-settings',lang:'en'},
+  {t:'Educator features in Reading Coach',url:'https://support.microsoft.com/education/educator-features-in-reading-coach',lang:'en'},
+  {t:'استخدام القارئ الشامل في Microsoft Teams',url:'https://support.microsoft.com/ar-sa/education/learning-accelerators/use-immersive-reader-in-microsoft-teams',lang:'ar'},
+  {t:'استخدام القارئ الشامل في Word',url:'https://support.microsoft.com/ar-sa/accessibility/word/use-immersive-reader-in-word',lang:'ar'}]},
 
 /* ---------------------------------------------------------------- 5 */
 {n:'Whiteboard',en:'Collaborative board',r:['teach','stud'],
@@ -404,13 +409,13 @@ const apps=[
   {q:'أنشأت المعلمة سبورة في قناة Teams للصف. من يستطيع تعديلها؟',a:['المعلمة وحدها دائمًا','لا أحد بعد إنشائها','كل من لديها وصول إلى تلك القناة'],c:2,
    ok:'بحسب Microsoft، تكون السبورة المرتبطة بفريق أو قناة في Teams قابلة للتعديل من كل من يصل إلى القناة، لذا تُتفق قواعد المشاركة مسبقًا.',
    no:'فكّري في أعضاء القناة الذين يمكنهم فتح السبورة نفسها.'}],
- refs:[{t:'How to run a lesson with Microsoft Whiteboard',url:'https://support.microsoft.com/whiteboard/how-to-run-a-lesson-with-microsoft-whiteboard'},
-  {t:'Use Whiteboard as a class bulletin board (Teams)',url:'https://support.microsoft.com/article/caa457eb-58ce-4d63-9506-8419319f919d'},
-  {t:'Microsoft Whiteboard',url:'https://www.microsoft.com/microsoft-365/microsoft-whiteboard/digital-whiteboard-app'}]},
+ refs:[{t:'كيفية تشغيل درس باستخدام Microsoft Whiteboard',url:'https://support.microsoft.com/ar-sa/whiteboard/how-to-run-a-lesson-with-microsoft-whiteboard',lang:'ar'},
+  {t:'مشاركة لوح معلومات في Microsoft Teams',url:'https://support.microsoft.com/ar-sa/whiteboard/share-a-whiteboard-in-microsoft-teams',lang:'ar'},
+  {t:'Create ongoing projects, bulletin boards, and calendars with Whiteboard',url:'https://support.microsoft.com/article/caa457eb-58ce-4d63-9506-8419319f919d',lang:'en'}]},
 
 /* ---------------------------------------------------------------- 6 */
 {n:'Class Notebook',en:'OneNote Class Notebook',r:['teach','stud'],
- url:'https://www.onenote.com/classnotebook',video:'',
+ url:'https://aka.ms/classnotebook',video:'',
  kind:'أداة رقمية للتنظيم والتعاون',
  what:'دفتر صف رقمي داخل OneNote، ينظم الدروس وأعمال الطالبات في مكان واحد، بأقسام لكل منها صلاحيات محددة.',
  tip:'استخدمي أسماء أقسام ثابتة طوال الفصل حتى يسهل الوصول إليها.',
@@ -484,10 +489,10 @@ const apps=[
   {q:'تريد المعلمة نشاطًا جماعيًا تكتب فيه الطالبات معًا. أي قسم تستخدم؟',a:['دفتر كل طالبة','قسم المعلمة فقط','مساحة التعاون'],c:2,
    ok:'مساحة التعاون هي القسم الذي يملك فيه أعضاء الصف صلاحية التعديل، ويمكن للمعلمة تقسيمها لمجموعات أو قفلها.',
    no:'فكّري في القسم المشترك الذي تكتب فيه الطالبات معًا.'}],
- refs:[{t:'Use OneNote Class Notebook in Teams',url:'https://support.microsoft.com/topic/ddb78bec-6440-4989-bab2-61c46e28a3af'},
-  {t:'Getting started with OneNote Class Notebook',url:'https://support.microsoft.com/office/28666b8e-b0ae-48fe-b001-1874f5f6db58'},
-  {t:'Give student groups separate permissions in the Collaboration Space',url:'https://support.microsoft.com/education/onenote/give-student-groups-separate-permissions-in-the-collaboration-space'},
-  {t:'OneNote Class Notebook: Build a community of learning',url:'https://learn.microsoft.com/training/modules/build-community-teams-onenote/onenote-class-notebook-build-community-learning'}]}];
+ refs:[{t:'بدء استخدام دفتر ملاحظات للصفوف من OneNote: معاينة للمعلمات',url:'https://support.microsoft.com/ar-sa/education/getting-started-with-the-onenote-class-notebook-a-walkthrough-for-educators',lang:'ar'},
+  {t:'استخدام دفتر ملاحظات للصفوف في Teams',url:'https://support.microsoft.com/ar-sa/education/onenote/use-class-notebook-in-teams',lang:'ar'},
+  {t:'إضافة طلاب إلى دفتر الملاحظات للصفوف في OneNote',url:'https://support.microsoft.com/ar-sa/education/onenote/add-students-to-a-class-notebook-in-onenote',lang:'ar'},
+  {t:'منح أذونات منفصلة في مساحة التعاون لمجموعات الطالبات',url:'https://support.microsoft.com/ar-sa/education/give-student-groups-separate-permissions-in-the-collaboration-space',lang:'ar'}]}];
 const roles={prin:'المديرة',admin:'الإدارية',teach:'المعلمة',stud:'الطالبة'};
 const ready={prin:'أنت مستشار في القيادة المدرسية. اكتب خطة تحسين لرفع مستوى القراءة في مدرسة ابتدائية خلال فصل دراسي، في جدول: الهدف، الإجراء، المسؤولة، الموعد، مؤشر النجاح.',
  admin:'اكتب محضر اجتماع مختصراً من النقاط التالية، مع جدول للتوصيات والمسؤولة والموعد: [اكتبي النقاط]',
@@ -555,7 +560,8 @@ const about={
    مفاتيح العناصر الستة: role الدور، task المهمة، ctx السياق، aud الجمهور، rule الضوابط، fmt شكل المخرجات. */
 const PE = {
  title:'هندسة البرومبت', en:'Prompt Engineering',
- lead:'دليل مبسط لكتابة تعليمات واضحة لأدوات الذكاء الاصطناعي، ومراجعة ما تقدمه قبل الاعتماد عليه.',
+ lead:'كيف تكتبين تعليمات واضحة لأدوات الذكاء الاصطناعي، وتراجعين ما تقدمه قبل الاعتماد عليه.',
+ badges:['محتوى إثرائي','متاح لجميع الفئات'],
  what:{def:'البرومبت هو التعليمات أو الطلب الذي تقدمينه لأداة الذكاء الاصطناعي، للحصول على استجابة أو تنفيذ مهمة معينة.',
   ex:'اقترح ثلاثة عناوين لنشرة مدرسية عن أسبوع القراءة.'},
  eng:{def:'هندسة البرومبت تعني صياغة التعليمات وتنظيمها وتحسينها، للوصول إلى مخرجات أكثر ملاءمة للهدف.',
@@ -565,8 +571,7 @@ const PE = {
    {t:'التفاصيل اللازمة',d:'الزمن والعدد والمادة تقلل الإجابات العامة.'},
    {t:'شكل المخرجات',d:'جدول أو نقاط أو رسالة يوفر وقت التنسيق.'},
    {t:'المراجعة والتحسين',d:'النتيجة الأولى بداية، والتحسين يقرّبها من الهدف.'}]},
- why:{points:['نتائج أقرب إلى ما تحتاجين إليه من المحاولة الأولى.','وقت أقل في التعديل وإعادة الطلب.','مخرجات مناسبة لعمر الطالبات وطبيعة البيئة المدرسية.','تحكم أكبر في اللغة والطول والشكل.'],
-  caution:'البرومبت الجيد يحسّن المخرجات لكنه لا يضمن صحتها؛ فقد تقدم أدوات الذكاء الاصطناعي معلومات غير دقيقة أو ناقصة حتى مع تعليمات جيدة، لذا تبقى المراجعة البشرية ضرورية.'},
+ why:{caution:'البرومبت الجيد يحسّن المخرجات لكنه لا يضمن صحتها؛ فقد تقدم أدوات الذكاء الاصطناعي معلومات غير دقيقة أو ناقصة حتى مع تعليمات جيدة، لذا تبقى المراجعة البشرية ضرورية.'},
  parts:[
   {k:'role',t:'الدور',en:'Role',q:'ما الدور الذي أريد من الذكاء الاصطناعي أن يؤديه؟'},
   {k:'task',t:'المهمة',en:'Task',q:'ما المطلوب تنفيذه؟'},
@@ -645,7 +650,7 @@ const PE = {
   rounds:[{t:'الطلب الأول',p:'اكتب رسالة لأولياء الأمور عن اليوم المفتوح.',r:'رسالة طويلة وعامة.'},
    {t:'التحسين الأول',p:'اجعل الرسالة أقصر، في خمسة أسطر، بأسلوب رسمي وودود.',r:'رسالة أقصر وأوضح.'},
    {t:'التحسين الثاني',p:'أضف موعد اليوم المفتوح [التاريخ والوقت]، واقترح عنوانًا قصيرًا للرسالة.',r:'رسالة مكتملة جاهزة للمراجعة.'}],
-  tips:['اطلبي شيئًا واحدًا في كل مرة عندما تكون المهمة كبيرة.','أعطي الأداة مثالًا على الشكل الذي تريدينه.','حسّني النتيجة بطلب متابعة: اختصر، أو بسّط، أو حوّلها إلى جدول.','اطلبي من الأداة أن تسألكِ قبل أن تبدأ إذا نقصتها معلومة.']},
+  tips:['أعطي الأداة مثالًا على الشكل الذي تريدينه.','اطلبي من الأداة أن تسألكِ قبل أن تبدأ إذا نقصتها معلومة.']},
  verify:[{t:'صحة المعلومات',d:'هل الحقائق والأرقام والتعريفات صحيحة؟'},
   {t:'ملاءمة الفئة المستهدفة',d:'هل تناسب اللغة والأمثلة عمر الطالبات أو طبيعة المنسوبات؟'},
   {t:'اللغة والصياغة',d:'هل النص سليم لغويًا وواضح ومناسب للبيئة المدرسية؟'},
@@ -654,7 +659,6 @@ const PE = {
   {t:'التعديل البشري',d:'ما الذي تحتاج النتيجة إلى تعديله بخبرتكِ قبل استخدامها؟'}],
  safe:[{i:'shield',t:'الخصوصية أولًا',d:'لا تُدخلي أسماء الطالبات أو بياناتهن الشخصية أو درجاتهن في أدوات الذكاء الاصطناعي.'},
   {i:'layers',t:'الأدوات المعتمدة',d:'استخدمي الأدوات التي تعتمدها الجهة التعليمية أو تسمح باستخدامها.'},
-  {i:'check',t:'المراجعة البشرية',d:'كل نتيجة مسودة تحتاج إلى مراجعة قبل نشرها أو استخدامها مع الطالبات.'},
   {i:'book',t:'الأمانة العلمية',d:'لا تُقدَّم أعمال الذكاء الاصطناعي على أنها من إعداد الطالبة أو المعلمة، ويُوضَّح ما استُعين فيه بالأداة عند الحاجة.'},
   {i:'student',t:'الطالبات بإشراف',d:'تستخدم الطالبات هذه الأدوات للفهم والتدرب، بإشراف المعلمة أو ولي الأمر، ووفق شروط العمر في كل أداة.'}],
  quiz:[
@@ -670,14 +674,38 @@ const PE = {
   {q:'أي الطلبات يحمي خصوصية الطالبات؟',a:['«حلل نتائج الطالبات المرفقة بأسمائهن وأرقام هوياتهن.»','«حلل جدول نتائج مجمّعة للصف دون أسماء، واقترح أنشطة علاجية.»','«احفظ درجات كل طالبة لاستخدامها لاحقًا.»'],c:1,
    ok:'البيانات المجمّعة دون أسماء أو بيانات شخصية تحقق الغرض التعليمي وتحمي خصوصية الطالبات.',
    no:'فكّري في الطلب الذي لا يكشف هوية أي طالبة.'}],
- lib:{t:'مكتبتي الذكية للبرومبتات التعليمية',d:'26 برومبتًا تعليميًا جاهزًا لمادة لغتي، الصف الثالث الابتدائي، الفصل الدراسي الثاني، مصنفة في ستة تصنيفات.',btn:'الانتقال إلى المكتبة الذكية'},
+ lib:{badge:'محتوى إثرائي للمعلمات',t:'مكتبتي الذكية للبرومبتات التعليمية',d:'26 برومبتًا تعليميًا جاهزًا لمادة لغتي، الصف الثالث الابتدائي، الفصل الدراسي الثاني، مصنفة في ستة تصنيفات.',btn:'الانتقال إلى المكتبة الذكية'},
  libOther:'المكتبة الذكية للبرومبتات التعليمية مخصصة لمسار المعلمة، وتظهر عند اختيار فئة «المعلمة» أو «الكل».'};
 
 /* ---------- V3 المرحلة الرابعة: نصوص واجهة المكتبة (من إعداد الكتيب، وليست من ملف Word) ---------- */
 const LIB_UI = {
+ badges:['محتوى إثرائي اختياري','مخصص للمعلمات'],
  intro:'تضم المكتبة نماذج برومبتات تعليمية تساعد المعلمة في التخطيط للدرس، وتصميم الأنشطة، وإعداد أدوات التقويم، وتحسين الممارسات التعليمية.',
  facts:['مخصصة للمعلمات.','محتوى إثرائي اختياري.','ليست جزءًا من اختبار أو مسار إلزامي.','ليست بديلًا عن خبرة المعلمة.','لا تمثل منهجًا رسميًا مستقلًا، ولا اعتمادًا رسميًا لمخرجات الذكاء الاصطناعي.','تتطلب مراجعة النتائج قبل استخدامها مع الطالبات.'],
  how:['اختاري التصنيف المناسب.','حددي البرومبت المرتبط بهدفكِ.','انسخي البرومبت.','خصصي الحقول بما يتناسب مع الدرس.','أضيفي المادة المرجعية المسموح باستخدامها عند الحاجة.','استخدمي البرومبت في أداة الذكاء الاصطناعي المناسبة.','راجعي النتائج قبل تطبيقها.'],
  howNote:'البرومبت الذي يشير إلى صفحة من الكتاب أو درس محدد يحتاج غالبًا إلى إرفاق محتوى الصفحة أو المادة المرجعية؛ فأدوات الذكاء الاصطناعي لا تصل إلى الكتب الدراسية أو صفحاتها تلقائيًا.',
  attach:{book:'يتطلب إرفاق نص الصفحات أو صورتها أو المادة المرجعية؛ فالأداة لا تصل إلى الكتاب المدرسي تلقائيًا.',
   data:'يتطلب بيانات نتائج: استخدمي بيانات مجمّعة دون أسماء أو بيانات شخصية، وفي أداة تعتمدها الجهة التعليمية.'}};
+
+
+/* ---------- V3 المرحلة الخامسة: صفحة المراجع والمصادر الرسمية ---------- */
+const REFS_PAGE = {
+ title:'المراجع والمصادر الرسمية', en:'Official references',
+ lead:'مصادر Microsoft الرسمية التي اعتمد عليها محتوى التطبيقات الستة، مع تفضيل الصفحات العربية عند توفرها.',
+ note:'قد تتغير الخصائص والتراخيص واللغات المدعومة مع تحديثات Microsoft، فارجعي إلى المصدر الرسمي قبل الاعتماد على أي معلومة. ولا يتضمن الكتيب ادعاءً بأن هذه التطبيقات مدمجة في منصة مدرستي.',
+ rc:{t:'Reading Coach واللغة العربية',d:'العربية مدعومة في «مدرب القراءة» داخل القارئ الشامل، وغير مدرجة في لغات التطبيق المستقل وقت المراجعة. الطريقة الموثقة مشروحة في صفحة التطبيق، تبويب «عن التطبيق».'}};
+
+/* ---------- V3 المرحلة الخامسة: الصفحة الختامية ----------
+   الكلمة مقترحة، وتعتمدها مديرة المدرسة قبل النشر النهائي.
+   بعد الاعتماد اجعلي draft:false فيختفي وسم «نص مقترح» من الصفحة. */
+const closing = {
+ draft:true,
+ draftLabel:'نص مقترح بانتظار اعتماد مديرة المدرسة',
+ title:'كلمة ختامية', en:'Closing word',
+ greeting:'منسوباتي الكريمات، وطالباتي العزيزات،',
+ body:['جاءت مبادرة «القيادة الذكية» إيمانًا بأن التقنية والذكاء الاصطناعي أدوات تخدم رسالتنا التربوية ولا تحل محلها؛ بها ننظم أعمالنا، ونطوّر ممارساتنا، ونفتح لطالباتنا آفاقًا أوسع للتعلم والإبداع.',
+  'وقد حرصنا أن يكون هذا الكتيب مرجعًا ميسّرًا يجمع بين المعرفة والتطبيق، ويرسّخ قيم الاستخدام الآمن والمسؤول للتقنية.',
+  'أدعوكنّ إلى استكشافه بشغف، وتجربة ما فيه بثقة، ومشاركة ما تتعلمنه مع زميلاتكنّ؛ فالتطوير المستمر مسؤولية نتشاركها، وأثره يبدأ من كل واحدة منا.'],
+ thanks:'شكرًا لكل من أسهمت في إنجاح هذه المبادرة.',
+ motto:'نتعلّم اليوم بذكاء… لنقود الغد بثقة',
+ signRole:'مديرة المدرسة', signName:'هيفاء خالد الثبيتي'};
