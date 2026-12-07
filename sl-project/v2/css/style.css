@@ -1,0 +1,365 @@
+/* القيادة الذكية: هوية بصرية مشرقة. أبيض أساسي، بترولي وتركواز، ذهبي بلمسات محدودة */
+:root{
+  --white:#fff; --bg:#F5FAF9; --bg2:#EAF5F3;
+  --ink:#0F3C44; --ink2:#44656B;
+  --petrol:#14525C; --petrol-d:#0B3A42; --teal:#2A9D95; --teal-d:#1A7B75;
+  --mint:#E4F4F1; --mint2:#CDEAE5;
+  --gold:#C9A45C; --gold-d:#7A5C1E; --gold-l:#FBF4E3;
+  --line:#D9EAE7; --ok:#1D6B45; --no:#9A3B22; --okbg:#E5F4EC; --nobg:#FBECE8;
+  --r:1.25rem; --r-s:.875rem;
+  --shadow:0 1px 2px rgba(15,60,68,.05),0 10px 28px rgba(15,60,68,.07);
+  --topbar:3.6rem;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{font-size:calc(16px*var(--z,1));-webkit-text-size-adjust:100%;scroll-padding-top:5.5rem}
+body{margin:0;font-family:Tajawal,"IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;color:var(--ink);background:#fff;font-size:1.0625rem;line-height:1.9;text-rendering:optimizeLegibility}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+bdi{unicode-bidi:isolate}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;inset-block-start:.5rem;inset-inline-start:.5rem;z-index:100;background:var(--petrol);color:#fff;padding:.5rem 1rem;border-radius:.75rem;transform:translateY(-200%)}
+.skip:focus{transform:none}
+:focus-visible{outline:3px solid var(--teal-d);outline-offset:2px;border-radius:.4rem}
+h1:focus,h2:focus{outline:none}
+.ico{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.en{display:block;direction:ltr;text-align:right;font:500 .8125rem/1.5 Tajawal,sans-serif;letter-spacing:.06em;color:var(--teal-d);text-transform:uppercase;margin-top:.15rem}
+
+/* ---------- الشريط العلوي ---------- */
+.topbar{position:sticky;inset-block-start:0;z-index:30;display:flex;align-items:center;gap:.75rem;min-height:var(--topbar);padding:.4rem max(1rem,env(safe-area-inset-left)) .4rem max(1rem,env(safe-area-inset-right));background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.6rem;border:0;background:none;padding:.25rem;border-radius:.8rem}
+.mark{width:2.2rem;height:2.2rem;flex:none}
+.brand-name{font:700 1.2rem/1 "El Messiri",serif;color:var(--petrol);display:none}
+.where{flex:1;min-width:0;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
+.tools{display:flex;gap:.4rem;margin-inline-start:auto}
+.icon-btn{min-width:2.75rem;min-height:2.75rem;display:grid;place-items:center;border:1px solid var(--line);background:#fff;border-radius:.9rem;font-weight:700;color:var(--petrol);transition:background .2s,border-color .2s,transform .2s}
+.icon-btn:hover:not(:disabled){background:var(--mint);border-color:var(--teal)}
+.icon-btn:disabled{opacity:.4;cursor:default}
+.bar{position:absolute;inset-inline:0;inset-block-end:-1px;height:3px;background:transparent}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--petrol));border-radius:0 3px 3px 0;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+
+/* مؤشرات المواضع (الجوال والتابلت) */
+.dots{display:flex;justify-content:center;gap:.1rem;padding:.35rem 1rem 0;overflow-x:auto;scrollbar-width:none}
+.dots::-webkit-scrollbar{display:none}
+.dot{border:0;background:none;width:1.6rem;height:2rem;display:grid;place-items:center;flex:none;padding:0}
+.dot i{display:block;width:.5rem;height:.5rem;border-radius:1rem;background:var(--mint2);transition:width .3s,background .3s}
+.dot[aria-current]{width:2.4rem}
+.dot[aria-current] i{width:1.6rem;background:var(--petrol)}
+
+/* ---------- الهيكل ---------- */
+.shell{display:grid;grid-template-columns:minmax(0,1fr);max-width:84rem;margin:0 auto;padding:0 max(1rem,env(safe-area-inset-left)) 6.5rem max(1rem,env(safe-area-inset-right))}
+#stage{min-width:0;outline:none;overflow-x:clip}
+.book{position:relative;touch-action:pan-y pinch-zoom}
+.screen{display:none;min-width:0;max-width:62rem;margin-inline:auto;padding-block:1.25rem 2rem}
+.screen.is-current{display:block}
+@keyframes inN{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes inP{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.screen.in-n{animation:inN .42s cubic-bezier(.2,.7,.2,1) both}
+.screen.in-p{animation:inP .42s cubic-bezier(.2,.7,.2,1) both}
+.screen>*+*{margin-top:1.25rem}
+
+/* الفهرس الجانبي */
+.rail{position:fixed;inset-block:0;inset-inline-start:0;z-index:60;width:min(88vw,22rem);background:#fff;border-inline-end:1px solid var(--line);box-shadow:var(--shadow);padding:1rem 1rem 2rem;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+.rail-open .rail{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(11,58,66,.38)}
+.rail-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.rail-title{font:700 1.35rem/1.3 "El Messiri",serif;color:var(--petrol)}
+.compact-only{display:grid}
+
+/* المسار: محطات متصلة بخط */
+.route{position:relative}
+.route li{position:relative}
+.route li+li::before{content:"";position:absolute;inset-inline-start:1.55rem;inset-block-start:-.55rem;height:1.1rem;border-inline-start:2px dashed var(--mint2)}
+.stop{display:flex;align-items:center;gap:.8rem;width:100%;text-align:start;border:0;background:none;padding:.4rem .5rem;border-radius:1rem;transition:background .2s}
+.stop:hover{background:var(--bg2)}
+.stop-t{display:flex;flex-direction:column;line-height:1.45;min-width:0}
+.stop-t b{font-weight:700;color:var(--ink)}
+.stop-t small{direction:ltr;text-align:right;color:var(--ink2);font-size:.78rem}
+.node{position:relative;flex:none;width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:50%;background:var(--mint);color:var(--petrol)}
+.node .ico{width:1.2rem;height:1.2rem}
+.node .ring{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px)}
+.stop[aria-current]{background:var(--mint)}
+.stop[aria-current] .node{background:var(--petrol);color:#fff}
+.stop[aria-current] .stop-t b{color:var(--petrol)}
+.ring{display:block}
+.ring-bg{fill:none;stroke:var(--mint2);stroke-width:2.6}
+.ring-fg{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linecap:round;transition:stroke-dasharray .6s cubic-bezier(.2,.7,.2,1)}
+.full .ring-fg{stroke:var(--petrol)}
+.route.big{display:grid;gap:.25rem;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.75rem;box-shadow:var(--shadow)}
+
+/* ---------- شريط التنقل السفلي ---------- */
+.dock{position:fixed;inset-inline:0;inset-block-end:0;z-index:40;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:.55rem max(1rem,env(safe-area-inset-left)) calc(.55rem + env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-right))}
+.dock-in{max-width:62rem;margin:0 auto;display:flex;align-items:center;gap:.6rem;justify-content:space-between}
+.dock-mid{display:flex;align-items:center;gap:.6rem}
+.num{font-weight:700;color:var(--ink2);font-size:.9rem;min-width:4.2rem;text-align:center;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.9rem;padding:.4rem 1.1rem;border-radius:999px;border:1.5px solid var(--petrol);background:#fff;color:var(--petrol);font-weight:700;font-size:.95rem;text-decoration:none;line-height:1.3;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:none}
+.btn.solid{background:var(--petrol);color:#fff;box-shadow:0 6px 16px rgba(20,82,92,.25)}
+.btn.solid:hover:not(:disabled){background:var(--petrol-d)}
+.btn.ghost{border-color:var(--line)}
+.btn.soft{background:var(--mint);border-color:transparent}
+.btn:disabled{opacity:.38;cursor:default;box-shadow:none}
+.btn.mini{min-height:2.5rem;padding:.2rem .9rem;font-size:.9rem;border-color:var(--teal-d);color:var(--teal-d)}
+.btn.mini:hover:not(:disabled){background:var(--teal-d);color:#fff}
+
+/* ---------- العناوين ---------- */
+h1,h2,h3.cap{font-family:"El Messiri",serif}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.2;color:var(--petrol);font-weight:700}
+h2{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.3;color:var(--petrol);font-weight:700}
+h3{font-size:1.15rem;line-height:1.6;color:var(--ink)}
+.sec-head p{color:var(--ink2);margin-top:.35rem}
+.sec-head h2::before{content:"";display:block;width:2.4rem;height:4px;border-radius:4px;background:var(--gold);margin-bottom:.6rem}
+.sec-head.sub{margin-top:2.2rem}
+.sec-head.sub h3{font:700 1.45rem/1.4 "El Messiri",serif;color:var(--petrol)}
+
+/* ---------- الغلاف ---------- */
+body[data-screen=cover] .rail,body[data-screen=cover] .dots{display:none}
+.screen.cover{max-width:72rem;padding-block:.5rem 1rem}
+.cover-grid{position:relative;overflow:hidden;border-radius:2rem;padding:2rem 1.25rem 2.25rem;display:grid;gap:1.25rem;text-align:center;background:
+  radial-gradient(circle at 92% 8%,rgba(42,157,149,.16),transparent 46%),
+  radial-gradient(circle at 6% 92%,rgba(201,164,92,.14),transparent 42%),#fff;border:1px solid var(--line);box-shadow:var(--shadow);min-height:calc(100dvh - 11rem)}
+.cover-grid::before{content:"";position:absolute;inset:0;opacity:.9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%232A9D95' stroke-opacity='.17'%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3Crect x='16' y='16' width='40' height='40' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(200deg,#000 0,transparent 55%);mask-image:linear-gradient(200deg,#000 0,transparent 55%);pointer-events:none}
+.cover-copy,.cover-art{position:relative}
+.cover-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem}
+.cover-copy .en{text-align:center;font-size:.95rem;letter-spacing:.16em}
+.school{display:inline-block;padding:.15rem 1rem;border:1px dashed var(--teal);border-radius:999px;color:var(--teal-d);font-weight:700;font-size:.95rem}
+.cover-copy h3{font-size:1.2rem;font-weight:500;max-width:30rem;color:var(--ink)}
+.lead{font:600 1.3rem/1.8 "El Messiri",serif;color:var(--petrol);max-width:30rem}
+.name{padding:.55rem 2.4rem;border-block:1px solid var(--gold);color:var(--ink2);line-height:1.7}
+.name strong{display:block;font:700 1.45rem/1.5 "El Messiri",serif;color:var(--petrol)}
+.cta{display:inline-flex;align-items:center;gap:.75rem;border:0;background:var(--petrol);color:#fff;font-weight:700;font-size:1.15rem;min-height:3.4rem;padding:.4rem 2.2rem;border-radius:999px;box-shadow:0 12px 28px rgba(20,82,92,.32);transition:transform .25s,box-shadow .25s,background .25s}
+.cta:hover{background:var(--petrol-d);transform:translateY(-2px);box-shadow:0 16px 34px rgba(20,82,92,.38)}
+.cta .ico{transition:transform .25s}
+.cta:hover .ico{transform:translateX(-4px)}
+.tagline{color:var(--ink2);font-size:.95rem;max-width:28rem}
+.cover-art{width:min(100%,16rem);margin-inline:auto;order:-1}
+.const{display:block;width:100%;height:auto;overflow:visible}
+.const .orbit{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:2 11;stroke-linecap:round;transform-origin:200px 200px;animation:spin 90s linear infinite}
+.const .orbit2{fill:none;stroke:var(--teal);stroke-opacity:.28;stroke-width:1.5;stroke-dasharray:3 8}
+.const .lines line{stroke:var(--teal);stroke-opacity:.32;stroke-width:1.6}
+.const .cn-track{fill:none;stroke:var(--mint2);stroke-width:4}
+.const .cn-bg{fill:#fff;stroke:var(--line);stroke-width:1.5;filter:drop-shadow(0 6px 10px rgba(15,60,68,.12))}
+.const .cn-i{color:var(--petrol);fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.const .core{fill:var(--petrol)}
+.const .core-i{color:var(--gold);fill:none;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round;transform-origin:200px 200px;animation:spin 70s linear infinite reverse}
+.const.cover .cn{transform-box:fill-box;transform-origin:center;animation:float 5.5s ease-in-out infinite;animation-delay:var(--d)}
+.const .arc{fill:none;stroke:var(--teal);stroke-width:4;stroke-linecap:round;transition:stroke-dasharray .7s cubic-bezier(.2,.7,.2,1)}
+.const.ach .cn.off{opacity:.3}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* ---------- الترحيب والفئات ---------- */
+.welcome{position:relative;overflow:hidden;border-radius:var(--r);padding:1.6rem 1.4rem;background:linear-gradient(135deg,var(--petrol) 0,#1B6A74 100%);color:#fff}
+.welcome::after{content:"";position:absolute;inset-block:-30% auto;inset-inline-end:-6%;width:16rem;aspect-ratio:1;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Crect x='20' y='20' width='60' height='60'/%3E%3Crect x='20' y='20' width='60' height='60' transform='rotate(45 50 50)'/%3E%3Ccircle cx='50' cy='50' r='34'/%3E%3C/g%3E%3C/svg%3E");background-size:contain}
+.w-line{font:700 clamp(1.35rem,3.4vw,1.9rem)/1.6 "El Messiri",serif;position:relative;max-width:34rem}
+.w-sub{margin-top:.4rem;color:#CDEAE5;position:relative;font-size:.98rem}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.role{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;text-align:start;padding:1rem;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--shadow);transition:transform .25s,border-color .25s,background .25s}
+.role:hover{transform:translateY(-3px);border-color:var(--teal)}
+.role strong{font:700 1.2rem/1.4 "El Messiri",serif;color:var(--petrol)}
+.role small{color:var(--ink2);font-size:.85rem}
+.role-ic{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:.95rem;background:var(--mint);color:var(--petrol);flex:none;margin-bottom:.35rem}
+.role .tick{position:absolute;inset-block-start:.8rem;inset-inline-end:.8rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--petrol);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:.25s}
+.role .tick .ico{width:1rem;height:1rem;stroke-width:2.4}
+.role[aria-pressed=true]{border-color:var(--petrol);background:linear-gradient(160deg,var(--mint),#fff 70%)}
+.role[aria-pressed=true] .role-ic{background:var(--petrol);color:#fff}
+.role[aria-pressed=true] .tick{opacity:1;transform:none}
+.role-note{color:var(--teal-d);font-weight:700;font-size:.95rem}
+
+/* ---------- صفحات التطبيقات ---------- */
+.app-head{display:flex;align-items:center;gap:1rem}
+.app-badge{display:grid;place-items:center;flex:none;width:4rem;height:4rem;border-radius:1.3rem;background:var(--petrol);color:#fff;box-shadow:0 10px 22px rgba(20,82,92,.28)}
+.app-badge .ico{width:2rem;height:2rem}
+.app-ttl{flex:1;min-width:0}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;font-size:.82rem;font-weight:700;color:var(--teal-d);line-height:1.5}
+.who{display:inline-flex;gap:.3rem;flex-wrap:wrap}
+.who em{font-style:normal;background:var(--mint);color:var(--petrol);border-radius:999px;padding:0 .6rem;font-size:.78rem}
+.app-ttl h2{margin-top:.1rem}
+.app-ring{position:relative;flex:none;width:3.6rem;height:3.6rem;display:grid;place-items:center}
+.app-ring .ring{position:absolute;inset:0;width:100%;height:100%}
+.app-ring b{font-size:.72rem;color:var(--petrol);direction:ltr;font-variant-numeric:tabular-nums}
+.what{font-size:1.1rem;color:var(--ink);max-width:48rem}
+.app-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start}
+.app-main,.app-side{min-width:0}
+.app-side{display:grid;gap:1rem}
+.tabs{display:flex;gap:.5rem;overflow-x:auto;padding:.2rem .1rem .6rem;margin-inline:-.1rem;scrollbar-width:none;scroll-snap-type:x proximity}
+.tabs::-webkit-scrollbar{display:none}
+.tabs [role=tab]{flex:none;scroll-snap-align:center;display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.3rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.95rem;color:var(--ink2);transition:.2s}
+.tabs [role=tab]:hover{border-color:var(--teal);color:var(--petrol)}
+.tabs [role=tab][aria-selected=true]{background:var(--petrol);border-color:var(--petrol);color:#fff;box-shadow:0 6px 14px rgba(20,82,92,.25)}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.25rem;box-shadow:var(--shadow)}
+.panel.on{display:block;animation:inP .35s cubic-bezier(.2,.7,.2,1) both}
+.panel>*+*{margin-top:.9rem}
+.panel h3{font-weight:700}
+
+.feat ul{display:grid;gap:.7rem;counter-reset:f}
+.feat li{counter-increment:f;display:flex;gap:.9rem;align-items:center;padding:.9rem 1rem;border-radius:var(--r-s);background:var(--bg)}
+.feat li::before{content:counter(f);flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--petrol);border:1.5px solid var(--teal);font-weight:700;font-size:.9rem}
+.ben{display:flex;gap:1rem;align-items:flex-start;padding:1rem;border-radius:var(--r-s);background:var(--bg)}
+.ben p{color:var(--ink)}
+.ben h3{color:var(--petrol)}
+
+.steps-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.steps-head p{color:var(--ink2)}
+.chip{flex:none;background:var(--mint);color:var(--petrol);font-weight:700;border-radius:999px;padding:.1rem .8rem;font-size:.85rem;direction:rtl}
+.steps{position:relative;counter-reset:s}
+.steps li{counter-increment:s;position:relative}
+.steps li+li::before{content:"";position:absolute;inset-inline-start:1.25rem;inset-block-start:-.55rem;height:1.1rem;border-inline-start:2px dashed var(--mint2)}
+.steps label{display:flex;align-items:center;gap:.9rem;min-height:3.4rem;padding:.4rem .5rem;border-radius:var(--r-s);cursor:pointer;transition:background .2s}
+.steps label:hover{background:var(--bg)}
+.steps input{position:absolute;opacity:0;width:1px;height:1px}
+.steps .box{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;border:2px solid var(--teal);background:#fff;color:#fff;transition:.25s;position:relative}
+.steps .box::before{content:counter(s);position:absolute;color:var(--petrol);font-weight:700;font-size:.95rem}
+.steps .box .ico{width:1.2rem;height:1.2rem;stroke-width:2.6;opacity:0;transform:scale(.4);transition:.25s}
+.steps input:checked+.box{background:var(--petrol);border-color:var(--petrol)}
+.steps input:checked+.box::before{opacity:0}
+.steps input:checked+.box .ico{opacity:1;transform:none}
+.steps input:checked~.st{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--teal)}
+.steps input:focus-visible+.box{outline:3px solid var(--teal-d);outline-offset:3px}
+
+.prompt{position:relative;display:flex;flex-direction:column;gap:.7rem;align-items:flex-start;border:1.5px dashed var(--teal);border-radius:var(--r-s);background:linear-gradient(160deg,var(--mint),#fff);padding:1rem 1.1rem}
+.prompt .pi{color:var(--teal-d)}
+.ptext{display:block;color:var(--ink);line-height:1.95;word-break:break-word}
+.opts{display:grid;gap:.65rem}
+.opt{display:flex;align-items:center;gap:.85rem;width:100%;min-height:3.4rem;text-align:start;padding:.5rem 1rem;border-radius:var(--r-s);border:1.5px solid var(--line);background:#fff;font-weight:500;transition:border-color .2s,background .2s,transform .2s}
+.opt:hover:not(:disabled){border-color:var(--teal);background:var(--bg)}
+.opt .lt{flex:none;width:2rem;height:2rem;border-radius:.7rem;display:grid;place-items:center;background:var(--mint);color:var(--petrol);font-weight:700}
+.opt .ot{flex:1}
+.opt .oi{display:none;color:var(--ok)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt:disabled:not(.is-right){opacity:.5}
+.opt.is-right{border-color:var(--ok);background:var(--okbg)}
+.opt.is-right .oi{display:block}
+.opt.is-right .lt{background:var(--ok);color:#fff}
+.opt.is-wrong{border-color:var(--no);background:var(--nobg);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(5px)}50%{transform:translateX(-5px)}75%{transform:translateX(3px)}}
+.fb{min-height:1.9em;font-weight:700}
+
+.tip{display:flex;gap:.8rem;align-items:flex-start;padding:1rem 1.1rem;background:var(--gold-l);border-radius:var(--r-s);border-inline-start:4px solid var(--gold)}
+.tip .ico{color:var(--gold-d);margin-top:.3rem}
+.tip strong{color:var(--gold-d)}
+.qrc{display:flex;gap:1rem;align-items:center;padding:1rem;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.qrc .code{flex:none;display:block;width:8.1rem;height:8.1rem;padding:.4rem;background:#fff;border:1px solid var(--gold);border-radius:1rem;font-weight:700;color:var(--ink2);text-align:center;line-height:7.2rem}
+.qrc .code img,.qrc .code canvas{width:100%!important;height:100%!important;display:block}
+.qrc-t{display:grid;gap:.6rem;justify-items:start}
+.qrc-t p{color:var(--ink2);font-size:.95rem;line-height:1.6}
+
+/* ---------- هندسة البرومبت والمنشئ ---------- */
+.blk h3{margin-bottom:.7rem;font:700 1.35rem/1.4 "El Messiri",serif;color:var(--petrol)}
+.five{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));counter-reset:e}
+.five li{counter-increment:e;position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:2.6rem 1rem 1rem;box-shadow:var(--shadow)}
+.five li::before{content:counter(e);position:absolute;inset-block-start:.7rem;inset-inline-start:1rem;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--petrol);color:#fff;font-weight:700;font-size:.9rem}
+.five strong{display:block;color:var(--petrol);font:700 1.2rem/1.4 "El Messiri",serif}
+.five span{color:var(--ink2)}
+.versus{display:grid;gap:.75rem}
+.vs{border-radius:var(--r);padding:1.1rem}
+.vs h3{font:700 1.2rem/1.4 "El Messiri",serif;margin-bottom:.4rem}
+.vs.weak{background:var(--bg);border:1px dashed #B9CFCB;color:var(--ink2)}
+.vs.weak h3{color:var(--no)}
+.vs.strong{background:#fff;border:1.5px solid var(--teal);box-shadow:var(--shadow)}
+.vs.strong h3{color:var(--ok)}
+.vs.strong .prompt{border:0;background:var(--mint);padding:.9rem}
+.fast{display:grid;gap:.5rem}
+.fast li{position:relative;padding:.7rem 1rem;padding-inline-start:2.8rem;background:var(--bg);border-radius:var(--r-s)}
+.fast li::before{content:"";position:absolute;inset-inline-start:1rem;inset-block-start:1.2rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--teal)}
+.note{display:flex;gap:.9rem;padding:1.1rem 1.2rem;border-radius:var(--r);background:var(--mint);border:1px solid var(--mint2)}
+.note .ico{width:1.8rem;height:1.8rem;color:var(--petrol);flex:none;margin-top:.1rem}
+.note strong{color:var(--petrol)}
+.builder{display:grid;gap:1rem;align-items:start}
+.fields{display:grid;gap:.9rem;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.2rem;box-shadow:var(--shadow)}
+.field{display:block;font-weight:700;color:var(--petrol)}
+.field input{display:block;width:100%;min-height:3rem;margin-top:.3rem;padding:.4rem .9rem;font:500 max(16px,1rem) Tajawal,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-s);transition:border-color .2s,background .2s}
+.field input::placeholder{color:#7C979C}
+.field input:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(42,157,149,.16)}
+.preview .prompt{min-height:9rem;background:linear-gradient(160deg,var(--mint),#fff);box-shadow:var(--shadow)}
+.ready{display:grid;gap:.75rem}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1rem;box-shadow:var(--shadow)}
+.rhead{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+.rhead .role-ic{margin:0}
+.rhead strong{font:700 1.2rem/1.4 "El Messiri",serif;color:var(--petrol)}
+.rcard .prompt{border-style:solid;border-width:1px;border-color:var(--mint2)}
+
+/* ---------- الإنجاز ---------- */
+.ach{display:grid;gap:1.25rem;align-items:center}
+.ach-art{width:min(100%,25rem);margin-inline:auto}
+.ach-body{display:grid;gap:.9rem;justify-items:start}
+.pct{font:700 clamp(4rem,14vw,6.5rem)/1 "El Messiri",serif;color:var(--petrol);font-variant-numeric:tabular-nums}
+.sum{color:var(--ink2);font-weight:500}
+.ach-list{display:grid;gap:.5rem;width:100%}
+.ach-list li{display:flex;align-items:center;gap:.8rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:var(--r-s);background:#fff}
+.ach-list .ai{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:.8rem;background:var(--mint);color:var(--petrol);flex:none}
+.am{flex:1;min-width:0;display:grid;gap:.3rem;line-height:1.3}
+.meter{display:block;height:.5rem;border-radius:1rem;background:var(--mint)}
+.meter i{display:block;height:100%;border-radius:1rem;background:linear-gradient(90deg,var(--teal),var(--petrol));transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.ac{font-size:.85rem;font-weight:700;color:var(--ink2);white-space:nowrap}
+.ach-list .full .ai{background:var(--petrol);color:#fff}
+.cert{margin-top:.4rem;padding:.8rem 1rem;background:var(--gold-l);border-inline-start:4px solid var(--gold);border-radius:.75rem;color:var(--ink);width:100%}
+.credit{color:var(--ink2);font-size:.92rem}
+
+/* ---------- تجاوب ---------- */
+@media (min-width:640px){
+  .brand-name{display:block}
+  .cover-art{width:min(100%,22rem)}
+  .tabs{flex-wrap:wrap;overflow:visible}
+  .roles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .versus{grid-template-columns:1fr 1fr}
+  .ready{grid-template-columns:1fr 1fr}
+  .cover-grid{padding:2.5rem 2.5rem}
+}
+@media (min-width:900px){
+  .cover-grid{grid-template-columns:1.05fr .95fr;text-align:start;align-items:center;gap:2rem}
+  .cover-copy{align-items:flex-start}
+  .cover-copy .en{text-align:right}
+  .cover-art{order:0;width:min(100%,31rem)}
+  .roles{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .roles .role{padding:1rem .9rem}
+  .builder{grid-template-columns:1fr 1fr}
+  .preview{position:sticky;inset-block-start:5.5rem}
+  .ach{grid-template-columns:.9fr 1.1fr}
+}
+@media (min-width:1100px){
+  .app-grid{grid-template-columns:minmax(0,1fr) 19.5rem}
+  .app-side{position:sticky;inset-block-start:5.5rem}
+  .qrc{flex-direction:column;text-align:center}
+  .qrc-t{justify-items:center}
+}
+@media (min-width:1024px){
+  .dots{display:none}
+  .compact-only{display:none}
+  .shell{grid-template-columns:19.5rem minmax(0,1fr);gap:2.25rem;padding-bottom:6rem}
+  .rail{position:sticky;inset-block-start:calc(var(--topbar) + 1rem);align-self:start;z-index:1;width:auto;max-height:calc(100dvh - var(--topbar) - 7.5rem);margin-top:1.25rem;transform:none;visibility:visible;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);transition:none}
+  body[data-screen=cover] .shell{grid-template-columns:minmax(0,1fr)}
+  .scrim{display:none}
+}
+@media (max-width:480px){
+  .dock-in{gap:.35rem}.dock-mid{gap:.3rem}
+  #home{padding-inline:.8rem}
+  #home span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+@media (max-width:420px){
+  .app-ring{display:none}
+  .qrc{flex-direction:column;text-align:center}
+  .qrc-t{justify-items:center}
+  .btn{padding-inline:.9rem}
+  .num{min-width:3.4rem;font-size:.82rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ---------- الطباعة: كل الصفحات متتابعة مع رموز QR ---------- */
+@media print{
+  .topbar,.dots,.dock,.rail,.scrim,.skip,.tabs,.cta,[data-copy]{display:none!important}
+  .shell{display:block;padding:0}
+  .screen,.screen.is-current{display:block!important;max-width:none;break-after:page;padding:0 0 1rem;animation:none!important}
+  .screen[hidden]{display:none!important}
+  .panel{display:block!important;box-shadow:none;margin-top:.6rem;break-inside:avoid}
+  .app-grid{display:block}
+  .cover-grid{min-height:0;box-shadow:none}
+  .const .orbit,.const .core-i,.const.cover .cn{animation:none}
+  body{font-size:11pt}
+}
