@@ -1,6 +1,6 @@
-/* القيادة الذكية: منطق الكتيب (V3 · المرحلة الأولى: الغلاف والصفحة التعريفية).
+/* القيادة الذكية: منطق الكتيب (V3 · المرحلة الثانية: كتيب معرفي دون نظام إنجاز).
    المحتوى (apps و roles و ready و cover و about) في content.js.
-   مفتاح التخزين نفسه كالنسخة الأصلية، فيبقى التقدم المحفوظ صالحًا. */
+   التخزين المحلي يحفظ تفضيلات الاستخدام فقط: الفئة المختارة وحجم الخط. */
 (function () {
 'use strict';
 
@@ -12,19 +12,22 @@ const ico = (n, c = '') => `<svg class="ico ${c}" aria-hidden="true" focusable="
 const APP_ICON = ['copilot', 'flow', 'list', 'book', 'board', 'notebook'];
 const ROLE_ICON = { prin: 'star8', admin: 'admin', teach: 'teacher', stud: 'student', all: 'layers' };
 const ROLE_ORDER = ['prin', 'admin', 'teach', 'stud', 'all'];
-const KIND_ICON = { cover: 'star8', about: 'about', role: 'target', guide: 'wand', build: 'spark', progress: 'check' };
-const KIND_SUB = { cover: 'Smart Leadership', about: 'About the Initiative', role: 'Choose your role', guide: 'Prompt Engineering', build: 'Prompt Builder', progress: 'Your progress' };
+const KIND_ICON = { cover: 'star8', about: 'about', role: 'target', guide: 'wand', build: 'spark', };
+const KIND_SUB = { cover: 'Smart Leadership', about: 'About the Initiative', role: 'Choose your role', guide: 'Prompt Engineering', build: 'Prompt Builder' };
 const EMPTY_PROMPT = 'يظهر البرومبت هنا.';
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- الحالة والتخزين (نفس المفتاح والصيغة) ---------- */
+/* ---------- التفضيلات (الفئة فقط؛ حجم الخط بمفتاح مستقل) ---------- */
 const KEY = 'smart-leadership';
-let st = { done: {}, right: {}, role: 'all' };
-try { Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+let st = { role: 'all' };
+try {
+  const old = JSON.parse(localStorage.getItem(KEY)) || {};
+  if (typeof old.role === 'string') st.role = old.role;
+  // تنظيف آمن: حقول الإنجاز القديمة (done و right) تُهمل وتُحذف من مفتاح هذا المشروع وحده
+  if ('done' in old || 'right' in old) localStorage.setItem(KEY, JSON.stringify(st));
+} catch (e) {}
 if (st.role !== 'all' && !roles[st.role]) st.role = 'all';
-if (!st.done || typeof st.done !== 'object') st.done = {};
-if (!st.right || typeof st.right !== 'object') st.right = {};
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ role: st.role })); } catch (e) {} };
 
 /* ---------- عناصر مساعدة ---------- */
 const book = $('#book'), body = document.body;
@@ -37,7 +40,6 @@ function screen(html, cls, props) {
   book.append(s); pages.push(s);
   return s;
 }
-const ring = () => `<svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15" pathLength="100"/><circle class="ring-fg" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 18 18)"/></svg>`;
 const li = x => `<ul>${x.map(t => `<li>${t}</li>`).join('')}</ul>`;
 const copyBox = t => `<div class="prompt">${ico('wand', 'pi')}<span class="ptext">${t}</span><button type="button" class="btn mini" data-copy>${ico('copy')}<span class="lbl">انسخ البرومبت</span></button></div>`;
 
@@ -48,9 +50,8 @@ function art(uid, mode) {
   const lines = pts.map(([x, y]) => `<line x1="200" y1="200" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`).join('');
   const nodes = pts.map(([x, y], k) => {
     const X = x.toFixed(1), Y = y.toFixed(1);
-    return `<g class="cn" data-k="${k}" style="--d:${(k * 0.55).toFixed(2)}s">
+    return `<g class="cn" style="--d:${(k * 0.55).toFixed(2)}s">
       <circle class="cn-track" cx="${X}" cy="${Y}" r="37"/>
-      ${mode === 'ach' ? `<circle class="arc" cx="${X}" cy="${Y}" r="37" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 ${X} ${Y})"/>` : ''}
       <circle class="cn-bg" cx="${X}" cy="${Y}" r="30"/>
       <svg class="cn-i" x="${(x - 15).toFixed(1)}" y="${(y - 15).toFixed(1)}" width="30" height="30" aria-hidden="true"><use href="#i-${APP_ICON[k]}"/></svg>
     </g>`;
@@ -140,8 +141,15 @@ screen(`<div class="welcome">
 const pickPage = pages[pages.length - 1];
 
 /* ---------- صفحات التطبيقات الستة ---------- */
-const TAB_LABELS = ['المميزات', 'وش يفيدني؟', 'الخطوات', 'مثال وبرومبت', 'اختبر نفسك'];
-const TAB_ICONS = ['spark', 'target', 'steps', 'wand', 'quiz'];
+const TAB_LABELS = ['المميزات', 'وش يفيدني؟', 'دليل الاستخدام', 'مثال وبرومبت', 'اختبري معرفتك'];
+const QUIZ_LEAD = 'أسئلة تفاعلية تساعدكِ على تعزيز فهمكِ للتطبيق والتعرف على الاستخدام الصحيح له.';
+const quizItem = (k, x, n, total) => `<div class="qz" data-qz="${k}-${n}">
+     <h4 class="qz-q" id="qz-${k}-${n}">${total > 1 ? `<span class="qz-n">السؤال ${n + 1}</span>` : ''}${x.q}</h4>
+     <div class="opts" role="group" aria-labelledby="qz-${k}-${n}">${x.a.map((t, j) => `<button type="button" class="opt" data-ans="${j}"><span class="lt" aria-hidden="true">${'أبجدهو'[j]}</span><span class="ot">${t}</span><span class="otag" aria-hidden="true"></span><span class="oi" aria-hidden="true">${ico('check', 'oi-ok')}${ico('close', 'oi-no')}</span></button>`).join('')}</div>
+     <div class="fb" role="status" aria-live="polite"></div>
+     <div class="qz-actions"><button type="button" class="btn mini" data-reveal hidden>${ico('bulb')}<span>إظهار الإجابة الصحيحة</span></button><button type="button" class="btn mini ghost" data-retry hidden>${ico('prev')}<span>إعادة المحاولة</span></button></div>
+    </div>`;
+const TAB_ICONS = ['spark', 'target', 'guide', 'wand', 'quiz'];
 apps.forEach((a, k) => {
   const link = a.video || a.url;
   const s = screen(`
@@ -151,7 +159,6 @@ apps.forEach((a, k) => {
     <p class="eyebrow"><span data-eyebrow></span><span class="who">${a.r.map(r => `<em>${roles[r]}</em>`).join('')}</span></p>
     <h2><bdi>${a.n}</bdi><span class="en">${a.en}</span></h2>
    </div>
-   <div class="app-ring" data-ringapp="${k}" title="">${ring()}<b data-ringtxt></b></div>
   </header>
   <p class="what">${a.what}</p>
   <div class="app-grid">
@@ -160,11 +167,11 @@ apps.forEach((a, k) => {
     <div class="panel on" role="tabpanel" id="panel-${k}-0" aria-labelledby="tab-${k}-0" data-panel="0"><div class="feat">${li(a.feat)}</div></div>
     <div class="panel" role="tabpanel" id="panel-${k}-1" aria-labelledby="tab-${k}-1" data-panel="1">${a.r.map(r => `<div class="ben" data-for="${r}"><span class="role-ic">${ico(ROLE_ICON[r])}</span><div><h3>${roles[r]}</h3><p>${a.ben[r]}</p></div></div>`).join('')}</div>
     <div class="panel" role="tabpanel" id="panel-${k}-2" aria-labelledby="tab-${k}-2" data-panel="2">
-     <div class="steps-head"><p>أشر على كل خطوة بعد تطبيقها.</p><span class="chip" data-stepcount="${k}"></span></div>
-     <ol class="steps">${a.steps.map((t, j) => `<li><label><input type="checkbox" data-step="${k}-${j}"><span class="box" aria-hidden="true">${ico('check')}</span><span class="st">${t}</span></label></li>`).join('')}</ol>
+     <h3>دليل الاستخدام</h3><p class="panel-lead">تعرّفي على الخطوات الأساسية لاستخدام التطبيق والاستفادة من إمكاناته.</p>
+     <ol class="usage">${a.steps.map(t => `<li><span class="u-n" aria-hidden="true"></span><span class="u-t">${t}</span></li>`).join('')}</ol>
     </div>
     <div class="panel" role="tabpanel" id="panel-${k}-3" aria-labelledby="tab-${k}-3" data-panel="3"><h3>مثال تطبيقي</h3><p>${a.ex}</p>${copyBox(a.p)}</div>
-    <div class="panel" role="tabpanel" id="panel-${k}-4" aria-labelledby="tab-${k}-4" data-panel="4"><h3>${a.q}</h3><div class="opts">${a.a.map((t, j) => `<button type="button" class="opt" data-ans="${j}"><span class="lt" aria-hidden="true">${'أبج'[j]}</span><span class="ot">${t}</span><span class="oi" aria-hidden="true">${ico('check')}</span></button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>
+    <div class="panel" role="tabpanel" id="panel-${k}-4" aria-labelledby="tab-${k}-4" data-panel="4"><h3>اختبري معرفتك</h3><p class="panel-lead">${QUIZ_LEAD}</p>${a.quiz.map((x, n) => quizItem(k, x, n, a.quiz.length)).join('')}</div>
    </div>
    <aside class="app-side">
     <div class="tip">${ico('bulb')}<p><strong>نصيحة:</strong> ${a.tip}</p></div>
@@ -175,11 +182,6 @@ apps.forEach((a, k) => {
   if (window.QRCode) new QRCode(box, { text: link, width: 120, height: 120, colorDark: '#0B3A42', colorLight: '#ffffff' });
   else box.textContent = 'QR';
   box.removeAttribute('title');
-  $$('input[data-step]', s).forEach(c => {
-    const id = c.dataset.step;
-    c.checked = !!st.done[id];
-    c.onchange = () => { st.done[id] = c.checked; save(); score(); };
-  });
 });
 
 /* ---------- هندسة البرومبت ---------- */
@@ -214,19 +216,6 @@ build.addEventListener('input', () => {
   $('#copyOut').disabled = !txt;
 });
 
-/* ---------- إنجازك ---------- */
-screen(`<header class="sec-head"><h2>إنجازك<span class="en">Your progress</span></h2></header>
- <div class="ach">
-  <div class="ach-art">${art('ach', 'ach')}</div>
-  <div class="ach-body">
-   <p class="pct" id="pct"></p>
-   <p id="sum" class="sum"></p>
-   <ul class="ach-list" id="achList"></ul>
-   <p class="cert">الشهادة تصدر من المنصة التفاعلية بعد القياس البعدي.</p>
-   <p class="credit">${cover.creditLabel}: ${cover.creditRole} ${cover.creditName} · جميع الحقوق محفوظة</p>
-  </div>
- </div>`, 'progress', { kind: 'progress', title: 'إنجازك', toc: '1' });
-
 /* ---------- التصفية بحسب الفئة والتنقل ---------- */
 const prev = $('#prev'), next = $('#next'), home = $('#home'), num = $('#num'), fill = $('#fill'), where = $('#where');
 const visible = () => pages.filter(p => p.dataset.app === undefined || st.role === 'all' || apps[p.dataset.app].r.includes(st.role));
@@ -239,8 +228,7 @@ function routeItem(p, k) {
   const isApp = p.dataset.app !== undefined;
   const icon = isApp ? APP_ICON[p.dataset.app] : KIND_ICON[p.dataset.kind];
   const sub = isApp ? apps[p.dataset.app].en : KIND_SUB[p.dataset.kind];
-  const rg = isApp ? ` data-ringapp="${p.dataset.app}"` : (p.dataset.kind === 'progress' ? ' data-ringall' : '');
-  return `<li><button type="button" class="stop" data-go="${k}"><span class="node"${rg}>${rg ? ring() : ''}${ico(icon)}</span><span class="stop-t"><b><bdi>${p.dataset.title}</bdi></b><small>${sub}</small></span></button></li>`;
+  return `<li><button type="button" class="stop" data-go="${k}"><span class="node">${ico(icon)}</span><span class="stop-t"><b><bdi>${p.dataset.title}</bdi></b><small>${sub}</small></span></button></li>`;
 }
 function toc() {
   const v = visible();
@@ -258,7 +246,6 @@ function toc() {
     $('[data-eyebrow]', p).textContent = n < 0 ? '' : 'تطبيق ' + (n + 1) + ' من ' + apv.length;
   });
   mark();
-  paint();
 }
 function mark() {
   $$('[data-go]').forEach(b => {
@@ -288,45 +275,36 @@ function show(n, o = {}) {
   if (o.focus) { const h = $('h1,h2', nx); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 }
 
-/* ---------- حساب الإنجاز (نفس المعادلة: خطوات + أسئلة صحيحة) ---------- */
-function prog(k) {
-  let steps = 0;
-  apps[k].steps.forEach((t, j) => { if (st.done[k + '-' + j]) steps++; });
-  const total = apps[k].steps.length + 1;
-  return { steps, stepsTotal: apps[k].steps.length, got: steps + (st.right[k] ? 1 : 0), total };
-}
-function paint() { score(); }
-function score() {
-  const mine = apps.map((a, k) => k).filter(k => st.role === 'all' || apps[k].r.includes(st.role));
-  let total = 0, got = 0;
-  mine.forEach(k => { const p = prog(k); total += p.total; got += p.got; });
-  const pc = Math.round(got / total * 100);
-  $('#pct').textContent = pc + '%';
-  $('#sum').textContent = 'أنجزت ' + got + ' من ' + total + ' (خطوات وأسئلة).';
-  const setRing = (el, v) => { const f = $('.ring-fg', el); if (f) { f.setAttribute('stroke-dasharray', v + ' 100'); f.style.opacity = v > 0 ? 1 : 0; } el.classList.toggle('full', v >= 100); };
-  $$('[data-ringapp]').forEach(el => {
-    const k = +el.dataset.ringapp, p = prog(k), v = p.got / p.total * 100;
-    setRing(el, v);
-    const t = $('[data-ringtxt]', el); if (t) t.textContent = p.got + '/' + p.total;
-    if (el.classList.contains('app-ring')) el.title = p.got + ' من ' + p.total;
+/* ---------- اختبري معرفتك: نشاط اختياري بلا درجات ولا حفظ ---------- */
+function quizOf(q) { const [k, n] = q.dataset.qz.split('-').map(Number); return apps[k].quiz[n]; }
+function settle(q, picked, how) {
+  const x = quizOf(q), f = $('.fb', q);
+  $$('.opt', q).forEach((o, j) => {
+    const right = j === x.c;
+    o.disabled = true;
+    o.classList.toggle('is-right', right);
+    o.classList.toggle('is-wrong', !right && j === picked);
+    $('.otag', o).textContent = right ? 'الإجابة الصحيحة' : (j === picked ? 'اختياركِ' : '');
   });
-  $$('[data-ringall]').forEach(el => setRing(el, pc));
-  $$('[data-stepcount]').forEach(el => { const p = prog(+el.dataset.stepcount); el.textContent = p.steps + ' من ' + p.stepsTotal; });
-  $$('.ach-art .cn').forEach(g => {
-    const k = +g.dataset.k, on = mine.includes(k), p = prog(k);
-    g.classList.toggle('off', !on);
-    const av = on ? p.got / p.total * 100 : 0; const ar = $('.arc', g); ar.setAttribute('stroke-dasharray', av + ' 100'); ar.style.opacity = av > 0 ? 1 : 0;
-  });
-  $('#achList').innerHTML = mine.map(k => { const p = prog(k); return `<li class="${p.got === p.total ? 'full' : ''}"><span class="ai">${ico(APP_ICON[k])}</span><div class="am"><b><bdi>${apps[k].n}</bdi></b><span class="meter"><i style="width:${p.got / p.total * 100}%"></i></span></div><span class="ac">${p.got} من ${p.total}</span></li>`; }).join('');
+  f.className = 'fb ok';
+  f.innerHTML = `${ico('check')}<p><strong>${how === 'reveal' ? 'الإجابة الصحيحة: ' + x.a[x.c] + '.' : 'إجابة صحيحة.'}</strong> ${x.ok}</p>`;
+  $('[data-reveal]', q).hidden = true;
+  $('[data-retry]', q).hidden = false;
 }
-
-/* ---------- الاختبار القصير ---------- */
-function lockQuiz(k) {
-  const s = pages.find(p => p.dataset.app == k), c = apps[k].c;
-  $$('.opt', s).forEach((o, j) => { o.disabled = true; o.classList.remove('is-wrong'); o.classList.toggle('is-right', j === c); });
-  const f = $('.fb', s); f.textContent = 'إجابة صحيحة، أحسنت'; f.style.color = 'var(--ok)';
+function miss(q, j) {
+  const x = quizOf(q), f = $('.fb', q);
+  $$('.opt', q).forEach((o, n) => { o.classList.toggle('is-wrong', n === j); $('.otag', o).textContent = n === j ? 'ليست الأنسب' : ''; });
+  f.className = 'fb no';
+  f.innerHTML = `${ico('bulb')}<p><strong>هذه الإجابة ليست الأنسب.</strong> ${x.no} يمكنكِ المحاولة مرة أخرى.</p>`;
+  $('[data-reveal]', q).hidden = false;
+  $('[data-retry]', q).hidden = true;
 }
-apps.forEach((a, k) => { if (st.right[k]) lockQuiz(k); });
+function resetQuiz(q) {
+  $$('.opt', q).forEach(o => { o.disabled = false; o.classList.remove('is-right', 'is-wrong'); $('.otag', o).textContent = ''; });
+  const f = $('.fb', q); f.className = 'fb'; f.textContent = '';
+  $('[data-reveal]', q).hidden = true; $('[data-retry]', q).hidden = true;
+  $('.opt', q).focus();
+}
 
 /* ---------- النقرات ---------- */
 const stage = $('#stage'), dock = $('.dock'), scrim = $('#scrim'), idx = $('#idx');
@@ -368,15 +346,10 @@ document.addEventListener('click', e => {
   }
   if (d.role) { st.role = d.role; save(); toc(); show(at(pickPage), { still: true, scroll: false }); return; }
   if (d.tab !== undefined) { selectTab(s, +d.tab); return; }
-  if (d.ans !== undefined) {
-    const k = +s.dataset.app, j = +d.ans, ok = j === apps[k].c, f = $('.fb', s);
-    if (ok) { st.right[k] = true; save(); lockQuiz(k); score(); }
-    else {
-      $$('.opt', s).forEach(o => o.classList.remove('is-wrong'));
-      b.classList.remove('is-wrong'); void b.offsetWidth; b.classList.add('is-wrong');
-      f.textContent = 'حاول مرة ثانية'; f.style.color = 'var(--no)';
-    }
-  }
+  const q = b.closest('.qz');
+  if (q && d.ans !== undefined) { const j = +d.ans; if (j === quizOf(q).c) settle(q, j, 'pick'); else miss(q, j); return; }
+  if (q && d.reveal !== undefined) { settle(q, -1, 'reveal'); $('[data-retry]', q).focus(); return; }
+  if (q && d.retry !== undefined) { resetQuiz(q); return; }
 });
 
 function selectTab(s, j, focus) {
