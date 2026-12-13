@@ -2,8 +2,8 @@
    منصة قياس الأثر · شهادة الإتمام (نموذج تجريبي غير معتمد)
    صفحة A4 أفقية بقياس 297×210 ملم، تُبنى من بيانات الرحلة:
    الاسم والفئة والمسار وتاريخ الإتمام. لا تُعرض الدرجات على الشهادة.
-   النصوص المعتمدة في content.js (C.cert). الرقم المرجعي والتوقيع
-   موضعان فارغان حتى الإصدار الرسمي، ولا يُختلق توقيع.
+   النصوص المعتمدة في content.js (C.cert). الرقم المرجعي تجريبي حتى
+   الإصدار الرسمي. التوقيع المعتمد يُدمج عبر مكوّن signature() أدناه.
    ===================================================================== */
 (function () {
  'use strict';
@@ -19,6 +19,21 @@
   hijri = hijri.replace(/\s*هـ$/, '').trim();
   const greg = fmt('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
   return { hijri: hijri ? hijri + ' هـ' : '', greg: greg ? greg + 'م' : d.toISOString().slice(0, 10) };
+ }
+
+ /* مكوّن التوقيع الموحد لكل الشهادات.
+    صورة التوقيع الحقيقي لا تُحفظ في المستودع ولا في ملفات الواجهة العامة.
+    تُمرَّر عند الحاجة عبر window.SL_SIGNATURE = { src } :
+    - المرحلة الأولى: حقن محلي للمعاينة والاختبار فقط (dev/e2e_test.py --signature).
+    - المرحلة الثانية: يدمجها الخادم عند إصدار الشهادة الرسمية (انظري التقرير).
+    عند غيابها يظهر موضع التوقيع الفارغ (خط وكلمة «التوقيع»). */
+ const SIG_SRC = /^(data:image\/(png|webp);base64,[A-Za-z0-9+/=]+|blob:[^"'<>\s]+)$/;
+ function signature(C, K) {
+  const s = window.SL_SIGNATURE;
+  if (s && typeof s.src === 'string' && SIG_SRC.test(s.src)) {
+   return `<img class="sig-img" src="${s.src}" alt="توقيع ${esc(C.principal.role)}: ${esc(C.principal.name)}" decoding="sync" draggable="false">`;
+  }
+  return `<span class="sig-line" aria-hidden="true"></span><p class="sig-l">${K.signLabel}</p>`;
  }
 
  /* عمود جانبي بترولي: نقش شبكي ووسام هندسي في المنتصف */
@@ -79,8 +94,7 @@
      <div class="sig">
       <p class="sig-r">${C.principal.role}</p>
       <p class="sig-n">${C.principal.name}</p>
-      <span class="sig-line" aria-hidden="true"></span>
-      <p class="sig-l">${K.signLabel}</p>
+      ${signature(C, K)}
      </div>
      <div class="meta m-ref"><p class="lbl">${K.refLabel}</p><p class="ref-v"><bdi dir="ltr">${K.refValue}</bdi></p><p class="v2">${K.refNote}</p></div>
     </footer>

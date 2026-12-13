@@ -82,7 +82,9 @@
 .sig-n{font:700 13pt/1.3 "El Messiri","Segoe UI",Tahoma,sans-serif;color:#14525C;margin-top:.4mm}
 .sig-line{display:block;width:58mm;height:8.5mm;border-bottom:.3mm dotted #8FA6A9}
 .sig-l{font-size:6.8pt;color:#7A9296;font-weight:700;margin-top:.8mm}
-.cm-tag{margin-top:2.6mm;display:flex;align-items:center;gap:3mm;font-size:6.8pt;color:#7A9296;font-weight:500}
+/* التوقيع المعتمد: أسفل اسم المديرة، بحجم متوازن، دون تمديد */
+.sig-img{display:block;height:16.5mm;width:auto;max-width:30mm;object-fit:contain;margin-top:.6mm;-webkit-user-drag:none;user-select:none}
+.cm-tag{margin-top:3.6mm;display:flex;align-items:center;gap:3mm;font-size:6.8pt;color:#7A9296;font-weight:500}
 .cm-tag::before,.cm-tag::after{content:"";width:14mm;height:.25mm;background:linear-gradient(90deg,transparent,rgba(176,140,69,.7))}
 .cm-tag::after{transform:scaleX(-1)}
 

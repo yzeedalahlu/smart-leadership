@@ -3,6 +3,8 @@
 التشغيل من مجلد sl-project:
     python3 -m http.server 8765
     python3 platform/dev/e2e_test.py [مجلد_اللقطات]
+    معاينة محلية بالتوقيع (لا تُرفع نتائجها):
+    python3 platform/dev/e2e_test.py <مجلد_خارج_المستودع> --signature <مسار_صورة_التوقيع>
 يختبر: المسارات الأربعة حتى الشهادة، دقة الحساب، حالات التحسن والثبات
 والانخفاض، منع التجاوز، العودة من الكتيب وتحديث الصفحة، الأسماء الطويلة،
 حقن HTML، الطباعة في صفحة واحدة، الجوال والكمبيوتر، وأخطاء JavaScript.
@@ -11,7 +13,16 @@ import asyncio, json, os, re, sys
 from playwright.async_api import async_playwright
 
 URL = 'http://localhost:8765/platform/index.html'
-SHOTS = sys.argv[1] if len(sys.argv) > 1 else None
+ARGS = sys.argv[1:]
+SIG = None
+if '--signature' in ARGS:   # معاينة محلية بالتوقيع الحقيقي: مسار الصورة خارج المستودع
+    i = ARGS.index('--signature'); SIG = ARGS[i + 1]; del ARGS[i:i + 2]
+SHOTS = ARGS[0] if ARGS else None
+SIG_JS = None
+if SIG:
+    import base64
+    SIG_JS = "window.SL_SIGNATURE={src:'data:image/png;base64," + base64.b64encode(open(SIG, 'rb').read()).decode() + "'};"
+
 RESULTS, ERRORS = [], []
 DESK = {'width': 1440, 'height': 900}
 MOB = {'width': 390, 'height': 844}
@@ -22,6 +33,7 @@ def check(cond, label):
 
 async def new_page(browser, vp, dpr=1):
     ctx = await browser.new_context(viewport=vp, device_scale_factor=dpr)
+    if SIG_JS: await ctx.add_init_script(SIG_JS)
     pg = await ctx.new_page()
     await ctx.route(re.compile(r'https://(fonts\.googleapis|fonts\.gstatic)\.com/.*'), lambda r: r.abort())
     await ctx.route('https://testhaifa.netlify.app/**', lambda r: r.fulfill(status=200, content_type='text/html', body='<html dir=rtl><body>الكتيب (محاكاة)</body></html>'))
@@ -184,6 +196,19 @@ async def journey(browser, vp, role, name, pre_pat, post_pat, tag, snaps=False):
     check(not any(a in txt for a in ['Copilot', 'Automate', 'Reading Coach', 'Whiteboard', 'Notebook']), f'{tag}: لا تكرار لأسماء التطبيقات على الشهادة')
     check(dt_ok := bool(await pg.evaluate("/هـ/.test(document.querySelector('.m-date').textContent) && /م$/.test(document.querySelector('.m-date .v2').textContent.trim())")), f'{tag}: التاريخ الهجري والميلادي')
     check('SL-0000-0000' in txt, f'{tag}: الرقم المرجعي التجريبي')
+    sg = await pg.evaluate('''(()=>{const s=document.querySelector('.cert'),i=s.querySelector('.sig-img');
+      if(!i) return {img:false,line:!!s.querySelector('.sig-line')};
+      const R=e=>e.getBoundingClientRect(),hit=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+      const r=R(i),S=R(s);
+      return {img:true,loaded:i.complete&&i.naturalWidth>0,ratio:Math.abs(r.width/r.height-i.naturalWidth/i.naturalHeight)<.02,
+        below:r.top>=R(s.querySelector('.sig-n')).bottom-0.5,
+        clear:![s.querySelector('.sig-n'),s.querySelector('.m-date'),s.querySelector('.m-ref'),s.querySelector('.cm-tag'),s.querySelector('.draft')].some(e=>hit(r,R(e))),
+        inside:r.left>=S.left&&r.right<=S.right&&r.bottom<=S.bottom,line:!!s.querySelector('.sig-line,.sig-l'),h:(r.height/96*25.4).toFixed(1)}})()''')
+    if SIG:
+        check(sg['img'] and sg['loaded'] and sg['ratio'] and not sg['line'], f'{tag}: التوقيع المعتمد ظاهر دون تمديد، دون خط أو كلمة «التوقيع» (ارتفاعه {sg.get("h")} ملم)')
+        check(sg['below'] and sg['clear'] and sg['inside'], f'{tag}: التوقيع أسفل اسم المديرة ولا يتداخل مع الاسم أو التاريخ أو الرقم المرجعي')
+    else:
+        check(not sg['img'] and sg['line'], f'{tag}: دون توقيع محقون يبقى موضع التوقيع فارغًا (لا صورة في الواجهة العامة)')
     check(name in txt, f'{tag}: الاسم في الشهادة')
     check('نموذج تجريبي غير معتمد' in txt, f'{tag}: وسم النموذج التجريبي ظاهر')
     check(not re.search(r'\d+\s*%', txt), f'{tag}: لا درجات على الشهادة')
@@ -203,6 +228,8 @@ async def journey(browser, vp, role, name, pre_pat, post_pat, tag, snaps=False):
     mb = re.search(rb'/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)', pdf)
     w, h = (float(mb.group(1)), float(mb.group(2))) if mb else (0, 0)
     check(pages == 1 and abs(w - 841.9) < 3 and abs(h - 595.3) < 3, f'{tag}: الطباعة صفحة واحدة A4 أفقية ({pages} صفحة، {w:.0f}×{h:.0f}pt)')
+    if SIG:
+        check(b'/Subtype /Image' in pdf or b'/Subtype/Image' in pdf, f'{tag}: التوقيع مضمَّن في ملف الطباعة PDF')
     if SHOTS and snaps:
         open(os.path.join(SHOTS, f'{tag}-certificate-print-test.pdf'), 'wb').write(pdf)
     await pg.emulate_media(media='screen')
@@ -263,7 +290,7 @@ async def main():
     fails = [l for ok, l in RESULTS if not ok]
     print(f'\nالنتيجة: {len(RESULTS) - len(fails)}/{len(RESULTS)} ناجح')
     print('أخطاء JavaScript:', ERRORS if ERRORS else 'لا يوجد')
-    if SHOTS: json.dump({'passed': len(RESULTS) - len(fails), 'total': len(RESULTS), 'fails': fails, 'js_errors': ERRORS, 'checks': [[ok, l] for ok, l in RESULTS]}, open(os.path.join(SHOTS, '..', 'test-results.json'), 'w'), ensure_ascii=False, indent=1)
+    if SHOTS and not SIG: json.dump({'passed': len(RESULTS) - len(fails), 'total': len(RESULTS), 'fails': fails, 'js_errors': ERRORS, 'checks': [[ok, l] for ok, l in RESULTS]}, open(os.path.join(SHOTS, '..', 'test-results.json'), 'w'), ensure_ascii=False, indent=1)
     sys.exit(1 if fails or ERRORS else 0)
 
 asyncio.run(main())
