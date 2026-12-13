@@ -1,11 +1,13 @@
 /* =====================================================================
    شهادة الإتمام · A4 أفقي (297×210 ملم)
-   التكوين: شريط جانبي بترولي بنقش ذهبي يحمل هوية المبادرة والمسار
-   والتاريخ والرقم المرجعي، ومساحة عاجية رئيسية بإطار مزدوج وزوايا
-   هندسية، يتوسطها الاسم. تُقاس العناصر بالملليمتر لدقة الطباعة.
+   التكوين المتناظر: عمودان بتروليان بنقش ذهبي على الجانبين، ومساحة
+   عاجية بإطار مزدوج وزوايا هندسية. التسلسل من الأعلى: الشعار، والعنوان
+   المؤسسي، و«شهادة إتمام»، والمبادرة، والاسم، والمسار، ثم التذييل:
+   التاريخ يمينًا، والتوقيع في المنتصف، والرقم المرجعي يسارًا.
+   تُقاس العناصر بالملليمتر لدقة الطباعة.
    ===================================================================== */
 .cert{
-  position:relative;width:297mm;height:210mm;display:grid;grid-template-columns:74mm minmax(0,1fr);
+  position:relative;width:297mm;height:210mm;display:grid;grid-template-columns:17mm minmax(0,1fr) 17mm;
   background:#FFFDF8;overflow:hidden;color:#0F3C44;
   font-family:Tajawal,"IBM Plex Sans Arabic","Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;
   -webkit-print-color-adjust:exact;print-color-adjust:exact;line-height:1.5;text-align:center
@@ -13,68 +15,76 @@
 .cert p{margin:0}
 .cert-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-/* ---------- الشريط الجانبي ---------- */
-.cert-side{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:15mm 8mm 12mm;color:#fff;
-  background:linear-gradient(180deg,#0F4A53 0%,#0B3A42 52%,#072B31 100%);overflow:hidden}
-.cert-side::after{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:1.1mm;background:linear-gradient(180deg,#E3C78A,#B08C45 50%,#E3C78A)}
-.side-pat{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.side-ros{stroke:rgba(216,182,110,.33)}
-.side-top{display:flex;flex-direction:column;align-items:center}
-.side-mark{width:15mm;height:15mm}
-.side-ini{font:700 17pt/1.3 "El Messiri","Segoe UI",Tahoma,sans-serif;margin-top:2.5mm}
-.side-en{direction:ltr;font-size:6.2pt;letter-spacing:.32em;text-transform:uppercase;color:#D8B66E;font-weight:700;margin-top:.8mm}
-.cert-side .lbl{font-size:6.8pt;letter-spacing:.06em;color:#D8B66E;font-weight:700}
-.side-track{display:flex;flex-direction:column;align-items:center;padding:5mm 0;width:100%}
-.side-track::before,.side-track::after{content:"";width:12mm;height:.3mm;background:rgba(216,182,110,.55);margin:0 auto 4mm}
-.side-track::after{margin:4mm auto 0}
-.trk{font:700 13.5pt/1.4 "El Messiri","Segoe UI",Tahoma,sans-serif;margin-top:1mm}
-.side-apps{list-style:none;padding:0;margin:2.5mm 0 0;display:flex;flex-direction:column;gap:.8mm;font-size:7.6pt;color:rgba(255,255,255,.78);font-weight:500}
-.side-meta{width:100%;display:flex;flex-direction:column;gap:4.5mm}
-.sm-date .v{font-size:9.6pt;font-weight:700;margin-top:.8mm}
-.sm-date .v2{font-size:8pt;color:rgba(255,255,255,.72)}
-.sm-ref{border-top:.25mm solid rgba(216,182,110,.4);padding-top:4mm}
-.ref-v{display:inline-block;margin-top:1.2mm;padding:1mm 3mm;border:.25mm dashed rgba(216,182,110,.75);border-radius:1.2mm;font:700 9pt/1.4 "Courier New",monospace;letter-spacing:.12em;color:rgba(255,255,255,.55)}
-.ref-n{font-size:6.4pt;color:rgba(255,255,255,.55);margin-top:1mm}
+/* ---------- العمودان الجانبيان ---------- */
+.spine{position:relative;z-index:1;background:linear-gradient(180deg,#0F4A53 0%,#0B3A42 50%,#072B31 100%)}
+.spine svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sp-ros{stroke:#D8B66E}
+.spine::after{content:"";position:absolute;inset-block:0;width:.9mm;background:linear-gradient(180deg,#E3C78A,#B08C45 50%,#E3C78A)}
+.sp-r::after{left:0}
+.sp-l::after{right:0}
 
 /* ---------- المساحة الرئيسية ---------- */
-.cert-main{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:12mm 17mm 11mm;min-width:0}
-.frame{position:absolute;inset:6mm;border:.35mm solid #B08C45;box-shadow:inset 0 0 0 1.3mm #FFFDF8,inset 0 0 0 1.55mm rgba(20,82,92,.45);pointer-events:none}
-.cc{position:absolute;width:15mm;height:15mm;pointer-events:none}
+.cert-main{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:11.5mm 20mm 8mm;min-width:0}
+.frame{position:absolute;inset:5.5mm 5mm;border:.35mm solid #B08C45;box-shadow:inset 0 0 0 1.3mm #FFFDF8,inset 0 0 0 1.55mm rgba(20,82,92,.45);pointer-events:none}
+.cc{position:absolute;width:14mm;height:14mm;pointer-events:none}
 .cc svg{width:100%;height:100%;display:block}
-.cc.tl{top:3.6mm;left:3.6mm}
-.cc.tr{top:3.6mm;right:3.6mm;transform:scaleX(-1)}
-.cc.bl{bottom:3.6mm;left:3.6mm;transform:scaleY(-1)}
-.cc.br{bottom:3.6mm;right:3.6mm;transform:scale(-1,-1)}
-.cm-water{position:absolute;width:118mm;height:118mm;top:50%;left:50%;transform:translate(-50%,-44%);stroke:#14525C;opacity:.055;pointer-events:none}
-.draft{position:absolute;top:10.5mm;left:11mm;font-size:6.6pt;font-weight:800;color:#9A3B22;border:.3mm solid rgba(154,59,34,.55);background:rgba(255,253,248,.92);border-radius:5mm;padding:.6mm 3mm;letter-spacing:.02em}
-.cm-top{display:flex;flex-direction:column;align-items:center}
-.cm-moe{height:19mm;width:auto}
-.cm-school{font-size:8.4pt;font-weight:700;color:#14525C;margin-top:1.4mm;max-width:150mm}
-.cm-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2mm 0 4mm}
-.cm-title{margin-top:0}
-.cm-title h2{font:700 33pt/1.15 "El Messiri","Segoe UI",Tahoma,sans-serif;color:#0B3A42;margin:0}
-.cm-title .en{direction:ltr;font-size:6.6pt;letter-spacing:.44em;text-transform:uppercase;color:#8A6A2A;font-weight:700;margin-top:1.2mm}
-.cm-lead{font-size:11.5pt;color:#4A6A70;margin-top:6mm}
-.cm-hon{font-size:9.4pt;color:#8A6A2A;font-weight:700;margin-top:1.2mm}
-.cm-name-box{width:170mm;height:24mm;display:flex;align-items:center;justify-content:center;margin-top:.5mm}
-.cm-name{font:700 16mm/1.25 "El Messiri","Segoe UI",Tahoma,sans-serif;color:#0B3A42;white-space:nowrap;max-width:100%;overflow-wrap:normal}
+.cc.tl{top:3mm;left:2.6mm}
+.cc.tr{top:3mm;right:2.6mm;transform:scaleX(-1)}
+.cc.bl{bottom:3mm;left:2.6mm;transform:scaleY(-1)}
+.cc.br{bottom:3mm;right:2.6mm;transform:scale(-1,-1)}
+.cm-water{position:absolute;width:122mm;height:122mm;top:50%;left:50%;transform:translate(-50%,-47%);stroke:#14525C;opacity:.05;pointer-events:none}
+.draft{position:absolute;top:10mm;left:11mm;font-size:6.4pt;font-weight:800;color:#9A3B22;border:.3mm solid rgba(154,59,34,.55);background:rgba(255,253,248,.92);border-radius:5mm;padding:.5mm 2.8mm;letter-spacing:.02em}
+
+/* الرأس: الشعار والعنوان المؤسسي */
+.cm-head{display:flex;flex-direction:column;align-items:center}
+.cm-moe{height:17mm;width:auto}
+.cm-inst{display:flex;align-items:center;gap:3.5mm;margin-top:3mm;font:700 13.5pt/1.45 "El Messiri","Segoe UI",Tahoma,sans-serif;color:#0B3A42;letter-spacing:.005em}
+.cm-inst::before,.cm-inst::after{content:"";flex:none;width:9mm;height:.3mm;background:linear-gradient(90deg,transparent,#B08C45)}
+.cm-inst::after{transform:scaleX(-1)}
+
+/* القلب */
+.cm-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:1mm 0 1.5mm}
+.cm-title h2{font:700 38pt/1.1 "El Messiri","Segoe UI",Tahoma,sans-serif;color:#0B3A42;margin:0}
+.cm-title .en{direction:ltr;font-size:6.2pt;letter-spacing:.46em;text-transform:uppercase;color:#8A6A2A;font-weight:700;margin-top:1mm}
+.cm-ini{margin-top:4.6mm}
+.ini-n{display:inline-flex;align-items:center;gap:2.4mm;font:700 15.5pt/1.35 "El Messiri","Segoe UI",Tahoma,sans-serif;color:#8A6A2A}
+.st-g{width:3.6mm;height:3.6mm;fill:none;stroke:#B08C45;stroke-width:1.4}
+.st-g circle{fill:#B08C45;stroke:none}
+.ini-s{font-size:10.2pt;color:#4A6A70;font-weight:500;margin-top:.3mm}
+.cm-lead{font-size:12pt;color:#4A6A70;margin-top:5mm}
+.cm-lead b{color:#8A6A2A;font-weight:700}
+.cm-name-box{width:200mm;height:21mm;display:flex;align-items:center;justify-content:center}
+.cm-name{font:700 15mm/1.25 "El Messiri","Segoe UI",Tahoma,sans-serif;color:#0B3A42;white-space:nowrap;max-width:100%}
 .cm-name.wrap{white-space:normal;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere}
-.cm-div{width:66mm;height:4mm;margin-top:.6mm}
+.cm-div{width:64mm;height:4mm}
 .cm-div svg{width:100%;height:100%;display:block}
-.cm-body{font-size:11pt;line-height:2;color:#24484E;max-width:178mm;margin-top:4mm;text-wrap:pretty}
-.cm-body bdi{font-weight:700;color:#14525C}
-.cm-sign{margin-top:auto;width:100%;display:grid;grid-template-columns:62mm 1fr 62mm;align-items:end;padding:0 3mm}
+.cm-before{font-size:11.2pt;color:#24484E;margin-top:2.4mm}
+.cm-track{margin-top:2.2mm}
+.cm-track span{position:relative;display:inline-block;padding:1.1mm 10mm 1.3mm;font:700 15pt/1.35 "El Messiri","Segoe UI",Tahoma,sans-serif;color:#0B3A42;
+  background:linear-gradient(90deg,rgba(251,244,227,0),#FBF4E3 18%,#FBF4E3 82%,rgba(251,244,227,0));
+  border-block:.3mm solid transparent;border-image:linear-gradient(90deg,rgba(176,140,69,0),#B08C45 22%,#B08C45 78%,rgba(176,140,69,0)) 1}
+.cm-track span::before,.cm-track span::after{content:"";position:absolute;top:50%;width:1.7mm;height:1.7mm;background:#B08C45;transform:translateY(-50%) rotate(45deg)}
+.cm-track span::before{right:4mm}
+.cm-track span::after{left:4mm}
+.cm-body{font-size:10.8pt;line-height:1.9;color:#24484E;max-width:214mm;margin-top:3.4mm;text-wrap:pretty}
+.cm-wish{font:700 11.2pt/1.6 "El Messiri","Segoe UI",Tahoma,sans-serif;color:#8A6A2A;margin-top:1.6mm}
+
+/* التذييل: التاريخ · التوقيع · الرقم المرجعي */
+.cm-foot{width:100%;display:grid;grid-template-columns:52mm 1fr 52mm;align-items:end;padding:0 2mm}
+.meta{display:flex;flex-direction:column;align-items:center;padding-bottom:1mm}
+.meta .lbl{font-size:6.8pt;letter-spacing:.04em;color:#8A6A2A;font-weight:800;display:flex;align-items:center;gap:1.5mm}
+.meta .lbl::before,.meta .lbl::after{content:"";width:4mm;height:.25mm;background:rgba(176,140,69,.6)}
+.meta .v{font-size:9pt;font-weight:700;color:#14525C;margin-top:.8mm}
+.meta .v2{font-size:7pt;color:#7A9296}
+.ref-v{display:inline-block;margin-top:.8mm;padding:.5mm 2.6mm;border:.25mm dashed rgba(176,140,69,.8);border-radius:1.2mm;font:700 8pt/1.4 "Courier New",monospace;letter-spacing:.12em;color:#8FA6A9}
 .sig{display:flex;flex-direction:column;align-items:center}
-.sig .lbl{font-size:7.8pt;color:#7A9296;font-weight:700}
-.sig .lbl.sm{font-size:6.8pt;margin-top:1mm}
-.sig-n{font:700 12.5pt/1.3 "El Messiri","Segoe UI",Tahoma,sans-serif;color:#14525C;margin-top:.6mm}
-.sig-line{display:block;width:46mm;height:9mm;border-bottom:.3mm dotted #8FA6A9}
-.cm-ini{display:flex;flex-direction:column;align-items:center;padding-bottom:1mm}
-.cm-ini svg{width:8mm;height:8mm}
-.cm-ini p{font-size:6.6pt;color:#7A9296;max-width:58mm;line-height:1.5;margin-top:.8mm}
-.seal{justify-self:center;width:29mm;height:29mm;border-radius:50%;border:.35mm dashed rgba(176,140,69,.75);display:grid;place-items:center;position:relative}
-.seal::before{content:"";position:absolute;inset:2.2mm;border-radius:50%;border:.2mm solid rgba(176,140,69,.35)}
-.seal span{font-size:6.8pt;color:#8A6A2A;font-weight:700;max-width:18mm;line-height:1.45}
+.sig-r{font-size:8pt;color:#7A9296;font-weight:700}
+.sig-n{font:700 13pt/1.3 "El Messiri","Segoe UI",Tahoma,sans-serif;color:#14525C;margin-top:.4mm}
+.sig-line{display:block;width:58mm;height:8.5mm;border-bottom:.3mm dotted #8FA6A9}
+.sig-l{font-size:6.8pt;color:#7A9296;font-weight:700;margin-top:.8mm}
+.cm-tag{margin-top:2.6mm;display:flex;align-items:center;gap:3mm;font-size:6.8pt;color:#7A9296;font-weight:500}
+.cm-tag::before,.cm-tag::after{content:"";width:14mm;height:.25mm;background:linear-gradient(90deg,transparent,rgba(176,140,69,.7))}
+.cm-tag::after{transform:scaleX(-1)}
 
 /* الطباعة التجريبية: صفحة A4 أفقية واحدة بلا هوامش */
 @page{size:A4 landscape;margin:0}

@@ -65,6 +65,9 @@ async def journey(browser, vp, role, name, pre_pat, post_pat, tag, snaps=False):
     sets = await pg.evaluate('window.SL_QUESTIONS.sets')
     content = await pg.evaluate('window.SL_CONTENT')
     pre_qs, post_qs = sets[role]['pre'], sets[role]['post']
+    foot = await pg.text_content('.home-foot')
+    check('مبادرة للتمكين القيادي باستخدام أدوات الذكاء الاصطناعي وتطبيقات منصة مدرستي' in foot and 'التمكين الرقمي وتوظيف' not in await pg.content(), f'{tag}: العبارة التعريفية الجديدة في الهامش السفلي، ولا أثر للقديمة')
+    check(content['school'] in await pg.text_content('.school'), f'{tag}: اسم المدرسة في الواجهة الرئيسية دون تغيير')
     if snaps: await shot(pg, f'{tag}-01-home', full=True)
     await no_hscroll(pg, f'{tag} الرئيسية')
 
@@ -75,6 +78,7 @@ async def journey(browser, vp, role, name, pre_pat, post_pat, tag, snaps=False):
     await pg.fill('#nm', name)
     await pg.click('#start button[type=submit]')
     await pg.wait_for_selector('.intro')
+    check(content['roles'][role]['track'] in await pg.text_content('.intro .kicker'), f'{tag}: اسم المسار المعتمد في شاشة القياس')
     if snaps: await pg.wait_for_timeout(500); await shot(pg, f'{tag}-02-intro')
 
     # القياس القبلي، مع تحديث الصفحة في منتصفه
@@ -163,6 +167,7 @@ async def journey(browser, vp, role, name, pre_pat, post_pat, tag, snaps=False):
     check((str(abs(d)) in msg) if d else ('متساوية' in msg or 'جميع' in msg), f'{tag}: رسالة الأثر متسقة مع النتيجة')
     check(st['completedAt'] == st['post']['submittedAt'], f'{tag}: تاريخ الإتمام = اعتماد البعدي')
     check(abs(st['post']['percentExact'] - sum(post_pat) / 6 * 100) < .01, f'{tag}: النسبة الدقيقة محفوظة ({st["post"]["percentExact"]})')
+    check(r_track := (content['roles'][role]['track'] in await pg.text_content('.rs-role')), f'{tag}: اسم المسار المعتمد في صفحة النتيجة')
     if snaps: await shot(pg, f'{tag}-07-result', full=True)
     await no_hscroll(pg, f'{tag} النتيجة')
 
@@ -171,8 +176,14 @@ async def journey(browser, vp, role, name, pre_pat, post_pat, tag, snaps=False):
     await pg.wait_for_timeout(300)
     r = content['roles'][role]
     txt = await pg.text_content('.cert')
-    check(content['school'] in txt and content['principal']['name'] in txt and r['track'] in txt and 'شهادة إتمام' in txt,
-          f'{tag}: الشهادة تضم المدرسة والمديرة والمسار والعنوان')
+    K = content['cert']
+    check(all(x in txt for x in [K['institution'], K['title'], K['initiative'], K['initiativeSub'], K['before'], K['body'], K['wish'], content['principal']['name'], r['track'], K['lead'] + ' ' + r['honorific']]),
+          f'{tag}: الشهادة تضم النصوص المعتمدة كاملة والمسار «{r["track"]}» والصفة «{r["honorific"]}»')
+    check('ختم' not in txt and await pg.query_selector('.seal') is None and 'ختم' not in await pg.text_content('.draft-note'), f'{tag}: لا خانة ختم ولا إشارة إليه')
+    check(content['initiative']['tagline'] in txt and 'التمكين الرقمي وتوظيف التقنيات' not in txt, f'{tag}: العبارة التعريفية الجديدة على الشهادة')
+    check(not any(a in txt for a in ['Copilot', 'Automate', 'Reading Coach', 'Whiteboard', 'Notebook']), f'{tag}: لا تكرار لأسماء التطبيقات على الشهادة')
+    check(dt_ok := bool(await pg.evaluate("/هـ/.test(document.querySelector('.m-date').textContent) && /م$/.test(document.querySelector('.m-date .v2').textContent.trim())")), f'{tag}: التاريخ الهجري والميلادي')
+    check('SL-0000-0000' in txt, f'{tag}: الرقم المرجعي التجريبي')
     check(name in txt, f'{tag}: الاسم في الشهادة')
     check('نموذج تجريبي غير معتمد' in txt, f'{tag}: وسم النموذج التجريبي ظاهر')
     check(not re.search(r'\d+\s*%', txt), f'{tag}: لا درجات على الشهادة')
