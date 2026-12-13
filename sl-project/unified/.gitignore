@@ -1,0 +1,6 @@
+# حماية التوقيع الحقيقي: لا يُرفع إلى المستودع أبدًا
+private/
+*signature*.png
+*signature*.webp
+*signature*.jpg
+signature.local.*

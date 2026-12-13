@@ -1,0 +1,84 @@
+/* =====================================================================
+   المنصة الموحدة · الأساس: المتغيرات والعناصر المشتركة
+   كل الأصناف الجديدة مسبوقة بـ u- والمتغيرات بـ --sl- لتجنب التعارض
+   مع أنماط الكتيب V3 ومنصة القياس عند دمجها في الخطوة الثانية.
+   الألوان والخطوط نفسها المعتمدة في المشروعين.
+   ===================================================================== */
+:root{
+  --sl-white:#fff; --sl-ivory:#FFFDF8; --sl-bg:#F5FAF9; --sl-bg2:#EEF6F4;
+  --sl-ink:#0F3C44; --sl-ink2:#44656B; --sl-ink3:#7A9296;
+  --sl-petrol:#14525C; --sl-petrol-d:#0B3A42; --sl-petrol-dd:#072B31; --sl-teal:#2A9D95; --sl-teal-d:#1A7B75;
+  --sl-mint:#E4F4F1; --sl-mint2:#CDEAE5;
+  --sl-gold:#C9A45C; --sl-gold-d:#7A5C1E; --sl-gold-2:#D8B66E; --sl-gold-l:#FBF4E3;
+  --sl-line:#D9EAE7; --sl-err:#A23B22; --sl-warnbg:#FDF4E2;
+  --sl-r:1.25rem; --sl-r-s:.875rem;
+  --sl-shadow:0 1px 2px rgba(15,60,68,.05),0 10px 28px rgba(15,60,68,.07);
+  --sl-ease:cubic-bezier(.2,.7,.2,1);
+  --sl-head:"El Messiri","Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;
+  --sl-body:Tajawal,"IBM Plex Sans Arabic","Segoe UI",system-ui,Tahoma,"Noto Sans Arabic",sans-serif;
+  --sl-bar:3.75rem;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--sl-bar) + 1rem)}
+body{margin:0;font-family:var(--sl-body);color:var(--sl-ink);background:var(--sl-white);font-size:1.0625rem;line-height:1.9;text-rendering:optimizeLegibility;overflow-x:hidden}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+bdi{unicode-bidi:isolate}
+[hidden]{display:none!important}
+#u-view{outline:none;min-height:70vh}
+.u-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.u-skip{position:fixed;top:.5rem;inset-inline-start:.5rem;z-index:100;background:var(--sl-petrol);color:#fff;padding:.5rem 1rem;border-radius:.75rem;transform:translateY(-220%);text-decoration:none}
+.u-skip:focus{transform:none}
+:focus-visible{outline:3px solid var(--sl-teal);outline-offset:2px;border-radius:.5rem}
+[data-focus]:focus,.u-about:focus{outline:none}
+.u-ico{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.u-en{display:block;direction:ltr;text-align:right;font:700 .75rem/1.5 var(--sl-body);letter-spacing:.16em;color:var(--sl-teal-d);text-transform:uppercase;margin-top:.2rem}
+.u-noscript{padding:2rem;text-align:center}
+
+/* ---------- الأزرار ---------- */
+.u-btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3rem;padding:.6rem 1.35rem;border-radius:1rem;border:1.5px solid transparent;font-weight:700;font-size:1rem;line-height:1.3;text-decoration:none;background:none;transition:background .2s,border-color .2s,color .2s,transform .2s var(--sl-ease),box-shadow .2s}
+.u-btn:not(:disabled):active{transform:translateY(1px) scale(.99)}
+.u-btn-lg{min-height:3.5rem;padding:.75rem 1.75rem;font-size:1.0625rem;border-radius:1.1rem}
+.u-btn-sm{min-height:2.6rem;padding:.4rem 1.05rem;font-size:.9375rem;border-radius:.85rem}
+.u-btn-primary{background:var(--sl-petrol);color:#fff}
+.u-btn-primary:hover{background:var(--sl-petrol-d);box-shadow:0 8px 22px rgba(11,58,66,.22)}
+.u-btn-gold{background:linear-gradient(135deg,#D9B871,#C9A45C 55%,#B8924A);color:var(--sl-petrol-dd);box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
+.u-btn-gold:hover{box-shadow:0 10px 26px rgba(184,146,74,.35),0 1px 0 rgba(255,255,255,.4) inset}
+.u-btn-ghost{background:#fff;border-color:var(--sl-line);color:var(--sl-petrol)}
+.u-btn-ghost:hover{border-color:var(--sl-teal);background:var(--sl-mint)}
+.u-btn-link{color:var(--sl-teal-d);min-height:2.75rem;padding:.4rem .8rem}
+.u-btn-link:hover{background:var(--sl-mint)}
+.u-btn .u-ico{width:1.2em;height:1.2em}
+
+/* ---------- الشريط العلوي ---------- */
+.u-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--sl-bar);padding:.45rem max(1rem,env(safe-area-inset-right)) .45rem max(1rem,env(safe-area-inset-left));background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--sl-line)}
+.u-brand{display:flex;align-items:center;gap:.6rem;border:0;background:none;padding:.2rem;border-radius:.8rem;text-align:start}
+.u-mark{width:2.2rem;height:2.2rem;flex:none}
+.u-brand-t{display:flex;flex-direction:column;line-height:1.2}
+.u-brand-t b{font-family:var(--sl-head);color:var(--sl-petrol);font-size:1.05rem}
+.u-brand-t small{font-size:.72rem;color:var(--sl-ink3);font-weight:700}
+.u-bar-nav{display:flex;gap:.5rem;visibility:hidden;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s,transform .3s var(--sl-ease)}
+.u-bar.show-cta .u-bar-nav{visibility:visible;opacity:1;transform:none;pointer-events:auto}
+body:not([data-screen=home]) .u-bar-nav{display:none}
+
+/* ---------- شاشات الرحلة ---------- */
+.u-screen{max-width:62rem;margin:0 auto;padding:2.25rem max(1.15rem,env(safe-area-inset-right)) 4rem max(1.15rem,env(safe-area-inset-left))}
+.u-screen-head{text-align:center;max-width:40rem;margin:0 auto}
+.u-screen-head h1{font-family:var(--sl-head);font-weight:700;color:var(--sl-petrol-d);font-size:clamp(1.7rem,1.25rem + 1.8vw,2.35rem);line-height:1.4;margin-top:.4rem}
+.u-kicker{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.875rem;color:var(--sl-teal-d);background:var(--sl-mint);padding:.25rem .85rem;border-radius:2rem}
+.u-kicker .u-ico{width:1.05em;height:1.05em}
+.u-lead2{color:var(--sl-ink2);margin-top:.5rem}
+.u-act{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:2rem}
+.u-hint{font-size:.875rem;color:var(--sl-ink3);line-height:1.6}
+.u-err{font-size:.875rem;color:var(--sl-err);font-weight:700;line-height:1.5}
+.u-err:empty{display:none}
+
+/* ---------- الحركة ---------- */
+@keyframes u-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.u-in{animation:u-in .5s var(--sl-ease) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (min-width:700px){.u-screen{padding-top:3rem}}
