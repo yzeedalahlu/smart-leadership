@@ -53,7 +53,7 @@
       <strong class="u-credit-n">${C.creditName}</strong>
      </div>
      <div class="u-hero-act">
-      <button class="u-btn u-btn-gold u-btn-lg" type="button" data-go="entry"><span>${U.hero.start}</span>${ico('next')}</button>
+      <button class="u-btn u-btn-gold u-btn-lg" type="button" data-u-go="entry"><span>${U.hero.start}</span>${ico('next')}</button>
       <a class="u-btn u-btn-ghost u-btn-lg" href="#u-about" data-scroll="u-about">${ico('about')}<span>${U.hero.about}</span></a>
      </div>
      <p class="u-tagline">${ico('star8', 'u-st8')}<span>${C.tagline}</span></p>
@@ -84,7 +84,7 @@
    <section class="u-blk" aria-labelledby="u-apps-h">
     <header class="u-sec-head sub"><h3 id="u-apps-h">${A.appsTitle}<span class="u-en">Six applications</span></h3></header>
     <ul class="u-apps">${apps.map(a => `<li><span class="u-app-ic">${ico(a.icon)}</span><div><h4><bdi dir="ltr">${a.full}</bdi></h4><p>${a.d}</p><span class="u-who">${rolesOf(a.key)}</span></div></li>`).join('')}</ul>
-    <p class="u-note">${ico('about')}<span>${SL.content.appsNote}</span></p>
+    <p class="u-note">${ico('about')}<span>${A.appsNote}</span></p>
    </section>
 
    <section class="u-blk" aria-labelledby="u-roles-h">
@@ -105,7 +105,7 @@
     <p class="u-band-k">${st8}<span>${C.title}</span>${st8}</p>
     <h2>${U.band.t}</h2>
     <p class="u-band-d">${U.band.d}</p>
-    <button class="u-btn u-btn-gold u-btn-lg" type="button" data-go="entry"><span>${U.hero.start}</span>${ico('next')}</button>
+    <button class="u-btn u-btn-gold u-btn-lg" type="button" data-u-go="entry"><span>${U.hero.start}</span>${ico('next')}</button>
    </div>
   </section>
 

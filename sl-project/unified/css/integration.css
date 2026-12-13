@@ -1,0 +1,83 @@
+/* =====================================================================
+   المنصة الموحدة · أنماط الربط (الخطوة الثانية)
+   الشريط الموحد ومؤشر المراحل وأدوات الكتيب، وعناصر الدمج الجديدة.
+   مؤشر المراحل منقول من تصميم منصة القياس المعتمد (stepper) بأصناف u-،
+   وأدوات الكتيب بتصميم أزرار V3 (icon-btn).
+   ===================================================================== */
+
+/* ---------- الشريط الموحد ---------- */
+.u-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+.u-bar-end{display:flex;align-items:center;gap:.5rem;justify-self:end;min-width:0}
+.u-who{display:flex;align-items:center;gap:.45rem;min-width:0;max-width:16rem;font-size:.8125rem}
+.u-who-n{font-weight:700;color:var(--sl-petrol-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.u-who-r{flex:none;background:var(--sl-gold-l);color:var(--sl-gold-d);font-weight:700;padding:.1rem .6rem;border-radius:2rem;font-size:.75rem}
+.u-tools:empty{display:none}
+.v3-tools{display:flex;gap:.35rem}
+.u-tool{min-width:2.6rem;min-height:2.6rem;display:grid;place-items:center;border:1px solid var(--sl-line);background:#fff;border-radius:.85rem;font-weight:700;color:var(--sl-petrol);transition:background .2s,border-color .2s}
+.u-tool:hover:not(:disabled){background:var(--sl-mint);border-color:var(--sl-teal)}
+.u-tool:disabled{opacity:.4;cursor:default}
+.u-tool .u-ico{width:1.2rem;height:1.2rem}
+@media (min-width:1024px){.v3-idx{display:none}}
+
+/* ---------- مؤشر مراحل الرحلة: يوضح المرحلة الحالية فقط ---------- */
+.u-stepper{display:flex;align-items:flex-start;justify-content:space-between;position:relative;width:100%;max-width:38rem;justify-self:center;padding:0 .5rem;margin:0}
+.u-stepper[hidden]{display:none}
+.u-stepper::before{content:"";position:absolute;top:.9rem;inset-inline:1.4rem;height:2px;background:var(--sl-line)}
+.u-stepper li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;flex:1;min-width:0}
+.u-sp-node{position:relative;width:1.8rem;height:1.8rem;display:grid;place-items:center}
+.u-sp-node>svg{position:absolute;inset:0;width:100%;height:100%;fill:#fff;stroke:var(--sl-mint2);stroke-width:1.4}
+.u-sp-node em{position:relative;font-style:normal;font-weight:800;font-size:.75rem;color:var(--sl-ink3);display:grid;place-items:center}
+.u-sp-node .u-ico{width:.85rem;height:.85rem;stroke-width:2.6}
+.u-stepper .done .u-sp-node>svg{fill:var(--sl-teal);stroke:var(--sl-teal)}
+.u-stepper .done em{color:#fff}
+.u-stepper .now .u-sp-node>svg{fill:var(--sl-petrol);stroke:var(--sl-gold);stroke-width:1.8}
+.u-stepper .now em{color:#fff}
+.u-sp-t{font-size:.6875rem;font-weight:700;color:var(--sl-ink3);margin-top:.15rem;white-space:nowrap;line-height:1.3}
+.u-stepper .now .u-sp-t{color:var(--sl-petrol-d)}
+.u-stepper .done .u-sp-t{color:var(--sl-teal-d)}
+/* الجوال: المؤشر في سطر الشريط نفسه، عُقد صغيرة بلا عناوين، حتى لا ينقص من مساحة القراءة */
+@media (max-width:899px){
+  .u-bar.is-journey .u-brand-t{display:none}
+  .u-bar.is-journey .u-who{display:none}
+  .u-stepper{padding:0 .25rem}
+  .u-sp-t{display:none}
+  .u-sp-node{width:1.45rem;height:1.45rem}
+  .u-sp-node em{font-size:.66rem}
+  .u-stepper::before{top:.72rem;inset-inline:.9rem}
+}
+@media (max-width:420px){.u-bar{gap:.5rem;padding-inline:.6rem}.u-tool{min-width:2.4rem;min-height:2.4rem}}
+
+/* ---------- الكتيب داخل المنصة ---------- */
+.v3{--topbar:var(--sl-bar);background:#fff;min-height:calc(100vh - var(--sl-bar))}
+.u-dlg{min-height:0!important;display:contents}
+.v3 .u-locked{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin-top:1.1rem;padding:.9rem 1.1rem;border-radius:1.1rem;background:var(--sl-bg);border:1px solid var(--sl-line)}
+.v3 .u-locked-ic{width:2.6rem;height:2.6rem;border-radius:.85rem;display:grid;place-items:center;background:var(--sl-petrol);color:var(--sl-gold-2)}
+.v3 .u-locked>span:nth-child(2){display:flex;flex-direction:column;line-height:1.35}
+.v3 .u-locked small{font-size:.8rem;color:var(--sl-ink3);font-weight:700}
+.v3 .u-locked b{font-family:"El Messiri","Segoe UI",Tahoma,sans-serif;font-size:1.15rem;color:var(--sl-petrol-d)}
+.v3 .u-locked em{font-style:normal;display:inline-flex;align-items:center;gap:.35rem;margin-inline-start:auto;font-size:.8rem;font-weight:700;color:var(--sl-teal-d);background:var(--sl-mint);padding:.15rem .7rem;border-radius:2rem}
+.v3 .u-locked em .ico{width:1em;height:1em}
+
+/* صفحة «قياس الأثر» بعد كلمة المديرة: بهوية الصفحة الختامية */
+.v3 .u-measure .u-measure-t{max-width:38rem;margin:1rem auto 0;color:var(--ink2);line-height:2;font-size:1.0625rem}
+.v3 .u-ack{display:flex;gap:.75rem;align-items:center;max-width:34rem;margin:1.6rem auto 0;padding:1rem 1.15rem;border-radius:1.1rem;background:var(--bg);border:1px dashed var(--mint2);text-align:start;cursor:pointer;font-weight:700;line-height:1.7}
+.v3 .u-ack input{position:absolute;opacity:0;width:1px;height:1px}
+.v3 .u-ack-c{flex:none;width:1.6rem;height:1.6rem;border-radius:.5rem;border:2px solid var(--teal);display:grid;place-items:center;color:transparent;background:#fff;transition:background .2s,color .2s}
+.v3 .u-ack-c .ico{width:1rem;height:1rem;stroke-width:2.6}
+.v3 .u-ack input:checked+.u-ack-c{background:var(--teal);color:#fff}
+.v3 .u-ack input:focus-visible+.u-ack-c{outline:3px solid var(--teal);outline-offset:2px}
+.v3 .u-ack-note{display:flex;justify-content:center;gap:.4rem;margin-top:.6rem;font-size:.85rem;color:var(--ink2)}
+.v3 .u-ack-note .ico{width:1.1em;height:1.1em;margin-top:.2rem}
+.v3 .u-measure .btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- القياس والنتيجة والشهادة داخل المنصة ---------- */
+.u-measure-root{min-height:calc(100vh - var(--sl-bar))}
+
+/* ---------- الطباعة: الشريط الموحد لا يُطبع ---------- */
+@media print{.u-bar,.u-skip{display:none!important}}
+
+/* ---------- الدخول: رحلة قائمة ---------- */
+.u-resume{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1rem;margin-top:1rem;padding:.7rem 1rem;border-radius:1rem;background:var(--sl-bg);border:1px solid var(--sl-line);font-size:.9rem;color:var(--sl-ink2)}
+.u-resume-who{display:flex;align-items:center;gap:.45rem;min-width:0}
+.u-resume-who b{color:var(--sl-petrol-d);overflow-wrap:anywhere}
+.u-resume .u-btn-link{min-height:2.6rem;font-size:.9rem}

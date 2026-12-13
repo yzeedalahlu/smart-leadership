@@ -14,6 +14,9 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/journey.css">
+<link rel="stylesheet" href="css/booklet.scoped.css">
+<link rel="stylesheet" href="css/measure.scoped.css">
+<link rel="stylesheet" href="css/integration.css">
 </head>
 <body>
 
@@ -60,37 +63,79 @@
   <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.8-.9 1.4-1.9-.5-1.1.2-2.3 1.4-2.3h2.1a3.6 3.6 0 0 0 3.6-3.6c0-5-3.8-9.2-8.5-9.2z"/><circle cx="7.6" cy="11.5" r="1"/><circle cx="10" cy="7.6" r="1"/><circle cx="14.6" cy="7.8" r="1"/></symbol>
   <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.6"/><path d="M10.2 9.4v5.2l4.4-2.6z"/></symbol>
   <symbol id="i-type" viewBox="0 0 24 24"><path d="M3.5 7V5h10v2M8.5 5v14M6.5 19h4M14.5 12.5v-1.5h6v1.5M17.5 11v8M16 19h3"/></symbol>
+  <!-- أيقونات منصة القياس غير الموجودة في الكتيب -->
+  <symbol id="i-prin" viewBox="0 0 24 24"><path d="M5.5 21V3.8M5.5 4h12l-2.6 4 2.6 4h-12"/><path d="M3.5 21h5"/></symbol>
+  <symbol id="i-teach" viewBox="0 0 24 24"><path d="M3 4.5h18M5 4.5V14h14V4.5M12 14v4M8.5 20.5l3.5-2.5 3.5 2.5M9 9.5l2 2 4-4"/></symbol>
+  <symbol id="i-stud" viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14zM6.5 11.8V16c0 1.3 2.5 2.5 5.5 2.5s5.5-1.2 5.5-2.5v-4.2M21.5 9.5V15"/></symbol>
+  <symbol id="i-automate" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6h3a4 4 0 0 1 4 4v1M7 18h3a4 4 0 0 0 4-4v-1M14 12h3"/></symbol>
+  <symbol id="i-lists" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M7.5 9h.01M7.5 12.5h.01M7.5 16h.01M11 9h5.5M11 12.5h5.5M11 16h3"/></symbol>
+  <symbol id="i-reading" viewBox="0 0 24 24"><path d="M12 6.6C10 5 7 4.5 3.5 5v12.2c3.5-.4 6.5.1 8.5 1.6 2-1.5 5-2 8.5-1.6V5C17 4.5 14 5 12 6.6zM12 6.6v12.2"/></symbol>
+  <symbol id="i-whiteboard" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.2"/><path d="M8 20.5l1.8-4M16 20.5l-1.8-4M12 16.5v4M7.5 8.2h3.5v3H7.5zM14 9h3M14 12h2"/></symbol>
+  <symbol id="i-one" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8 9.5h8M8 13h5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12S6 5.5 12 5.5 21.2 12 21.2 12 18 18.5 12 18.5 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 20L20 4"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><path d="M9 5.5h10M9 12h10M9 18.5h10"/><path d="M3.8 5.6l1.2 1.2 2-2.2M3.8 12.1l1.2 1.2 2-2.2M3.8 18.6l1.2 1.2 2-2.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2M4 4l16 16"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="7.5" rx="2"/><path d="M7 14h10v6.5H7z"/><path d="M17 11.8h.01"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4L7 21l5-2.6 5 2.6-1.6-7.6"/><path d="M12 6.6l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3z"/></symbol>
  </defs>
 </svg>
 
 <a class="u-skip" href="#u-view">انتقلي إلى المحتوى</a>
 
 <header class="u-bar is-home" id="u-bar">
- <button class="u-brand" type="button" data-go="home" aria-label="الرئيسية">
+ <button class="u-brand" type="button" data-u-go="home" aria-label="الرئيسية">
   <svg class="u-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#14525C"/><g fill="none" stroke="#C9A45C" stroke-width="1.7"><rect x="9" y="9" width="14" height="14"/><rect x="9" y="9" width="14" height="14" transform="rotate(45 16 16)"/></g><circle cx="16" cy="16" r="2.2" fill="#fff"/></svg>
   <span class="u-brand-t"><b>القيادة الذكية</b><small>المنصة التفاعلية</small></span>
  </button>
+ <ol class="u-stepper" id="u-stepper" hidden></ol>
+ <div class="u-bar-end">
+  <p class="u-who" id="u-who" hidden></p>
+  <div class="u-tools" id="u-tools"></div>
  <nav class="u-bar-nav" aria-label="روابط سريعة">
-  <button class="u-btn u-btn-gold u-btn-sm" type="button" data-go="entry">ابدئي الآن</button>
+  <button class="u-btn u-btn-gold u-btn-sm" type="button" data-u-go="entry">ابدئي الآن</button>
  </nav>
+ </div>
 </header>
 
 <main id="u-view" tabindex="-1"></main>
 
+<!-- نافذة التأكيد: نافذة منصة القياس المعتمدة (داخل نطاق .pm) -->
+<div class="pm u-dlg">
+<dialog class="modal" id="modal" aria-labelledby="modal-t">
+ <form method="dialog">
+  <h2 id="modal-t"></h2>
+  <p id="modal-d"></p>
+  <div class="modal-act">
+   <button class="btn btn-primary" value="yes" id="modal-yes"></button>
+   <button class="btn btn-ghost" value="no" id="modal-no"></button>
+  </div>
+ </form>
+</dialog>
+</div>
+
 <noscript><p class="u-noscript">تحتاج المنصة إلى تفعيل JavaScript في المتصفح.</p></noscript>
 
-<!-- المحتوى (بيانات فقط) -->
-<script src="js/content/initiative.js"></script>
+<!-- المحتوى (بيانات فقط). ملفات source/ نسخ مطابقة بالبايت للمصادر المعتمدة -->
+<script src="js/content/source/v3-content.js"></script>
+<script src="js/content/source/v3-prompt-library.js"></script>
+<script src="js/content/source/questions.js"></script>
 <script src="js/content/apps.js"></script>
 <script src="js/content/tracks.js"></script>
 <script src="js/content/ui.js"></script>
+<script src="js/content/measure.js"></script>
 <!-- النواة -->
 <script src="js/core/text.js"></script>
 <script src="js/core/geo.js"></script>
 <script src="js/core/store.js"></script>
+<script src="js/content/bridge.js"></script>
+<script src="js/core/certificate.js"></script>
 <!-- الواجهات -->
 <script src="js/views/home.js"></script>
 <script src="js/views/journey.js"></script>
+<script src="js/views/booklet.js"></script>
+<script src="js/views/measure.js"></script>
 <!-- التشغيل -->
 <script src="js/app.js"></script>
 </body>

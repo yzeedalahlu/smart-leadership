@@ -1,125 +1,224 @@
 /* =====================================================================
-   المنصة الموحدة · التشغيل والتنقل والحراسة (الخطوة الأولى)
-   الشاشات:  home ← entry ← setup ← (pre | booklet)
-   pre وbooklet نقطتا انتقال تُستكمل في الخطوة الثانية.
-   الرابط يعكس الشاشة (#/entry …) فيعمل زر الرجوع في المتصفح، والحراسة
-   تمنع الوصول إلى أي شاشة قبل استيفاء شروطها.
+   المنصة الموحدة · التشغيل والتنقل والحراسة
+   الرحلة المعرفية: home ← entry ← setup ← pre ← booklet ← post ← result ← cert
+   التصفح الحر:     home ← entry ← setup ← read
+   لكل شاشة رابط (#/pre …) فيعمل الرجوع والتقدم والتحديث، والحراسة allowed()
+   تعيد أي محاولة تجاوز إلى المرحلة المسموحة، وتمنع إعادة فتح قياس معتمد.
+   الحالة المحفوظة هي المرجع دائمًا (تُعاد قراءتها عند الرجوع والتقدم).
    ===================================================================== */
 (function (SL) {
  'use strict';
  const { cleanName, nameError } = SL.text;
  const $ = (s, r = document) => r.querySelector(s);
- const view = $('#u-view'), bar = $('#u-bar');
+ const view = $('#u-view'), bar = $('#u-bar'), stepper = $('#u-stepper'), tools = $('#u-tools'), who = $('#u-who');
  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const JOURNEY = ['pre', 'booklet', 'post', 'result', 'cert'];
+ const STEP = { setup: 0, pre: 1, booklet: 2, post: 3, result: 4, cert: 5 };
  let S = SL.store.load();
  const save = () => SL.store.save(S);
+ const J = () => S.journey;
+
+ /* ---------- نافذة التأكيد (نافذة منصة القياس المعتمدة) ---------- */
+ const modal = $('#modal');
+ function confirmBox(o) {
+  $('#modal-t').textContent = o.title; $('#modal-d').textContent = o.text;
+  $('#modal-yes').textContent = o.yes; $('#modal-no').textContent = o.no;
+  if (typeof modal.showModal !== 'function') return Promise.resolve(window.confirm(o.title + '\n' + o.text));
+  return new Promise(res => {
+   modal.returnValue = '';
+   modal.addEventListener('close', () => res(modal.returnValue === 'yes'), { once: true });
+   modal.showModal();
+   $('#modal-no').focus();
+  });
+ }
 
  /* ---------- الحراسة ---------- */
+ const nameOk = j => j && typeof j.name === 'string' && !nameError(j.name);
+ function journeyPoint(j) {           // موضع استئناف الرحلة
+  if (!j || !nameOk(j)) return 'setup';
+  if (!j.pre.submittedAt) return 'pre';
+  if (!j.post.submittedAt) return j.booklet.ackAt && j.last === 'post' ? 'post' : 'booklet';
+  return j.last === 'cert' ? 'cert' : 'result';
+ }
  function allowed(screen) {
+  const j = J();
   if (screen === 'home' || screen === 'entry') return screen;
-  if (!S.mode) return 'entry';
-  if (screen === 'setup') return 'setup';
-  const trackOk = S.track && (S.track !== 'all' || S.mode === 'browse');
-  if (screen === 'pre') return S.mode === 'journey' && trackOk && S.name && !nameError(S.name) ? 'pre' : 'setup';
-  if (screen === 'booklet') return S.mode === 'browse' && trackOk ? 'booklet' : 'setup';
-  return 'home';
+  if (screen === 'read') return S.browse.track ? 'read' : (S.mode === 'browse' ? 'setup' : 'entry');
+  if (screen === 'setup') {
+   if (!S.mode) return 'entry';
+   if (S.mode === 'journey' && j && j.pre.submittedAt) return journeyPoint(j);   // لا تغيير للمسار بعد اعتماد القبلي
+   return 'setup';
+  }
+  // شاشات الرحلة المعرفية
+  if (!j || !nameOk(j)) return S.mode ? 'setup' : 'entry';
+  if (screen === 'pre') return j.pre.submittedAt ? 'booklet' : 'pre';           // القبلي المعتمد لا يُعاد فتحه
+  if (!j.pre.submittedAt) return 'pre';
+  if (screen === 'booklet') return 'booklet';
+  if (screen === 'post') return j.post.submittedAt ? 'result' : (j.booklet.ackAt ? 'post' : 'booklet');
+  if (!j.post.submittedAt) return j.booklet.ackAt ? 'post' : 'booklet';
+  return screen;                                                                // result | cert
  }
  const fromHash = () => { const h = (location.hash.match(/^#\/([a-z]+)$/) || [])[1]; return SL.store.SCREENS.includes(h) ? h : null; };
+ const urlOf = t => t === 'home' ? location.pathname + location.search : '#/' + t;
 
  /* ---------- التنقل ---------- */
- const urlOf = t => t === 'home' ? location.pathname + location.search : '#/' + t;
+ function settle(target) {
+  if (JOURNEY.includes(target)) { S.mode = 'journey'; J().last = target; }
+  if (target === 'read') S.mode = 'browse';
+  S.screen = target; save();
+ }
  function go(screen, opts = {}) {
   const target = allowed(screen);
-  S.screen = target; save();
+  settle(target);
   history[opts.replace ? 'replaceState' : 'pushState']({ s: target }, '', urlOf(target));
   render(opts);
  }
- // زر الرجوع والتقدم في المتصفح: يعرض الشاشة المطلوبة بعد الحراسة
  window.addEventListener('popstate', () => {
-  S = SL.store.load();                    // المصدر الموثوق هو الحالة المحفوظة
-  const t = allowed(fromHash() || 'home');
-  if (t !== (fromHash() || 'home')) history.replaceState({ s: t }, '', urlOf(t));
-  S.screen = t; save(); render({});
+  S = SL.store.load();
+  const want = fromHash() || 'home';
+  if (JOURNEY.includes(want)) S.mode = 'journey';
+  if (want === 'read') S.mode = 'browse';
+  const t = allowed(want);
+  if (t !== want) history.replaceState({ s: t }, '', urlOf(t));
+  settle(t); render({});
  });
 
- /* ---------- العرض ---------- */
- function render(opts = {}) {
-  const sc = S.screen;
-  document.body.dataset.screen = sc;
+ /* ---------- مؤشر مراحل الرحلة (للعرض فقط، لا يُستخدم للتنقل) ---------- */
+ function renderBar(sc) {
+  const inJourney = S.mode === 'journey' && sc in STEP;
+  bar.classList.toggle('is-journey', inJourney);
   bar.classList.toggle('is-home', sc === 'home');
-  const V = SL.views;
-  view.innerHTML = sc === 'home' ? V.home.render() : sc === 'entry' ? V.entry.render(S) : sc === 'setup' ? V.setup.render(S) : V.pending.render(S, sc);
-  const root = view.firstElementChild;
-  if (!reduce) root.classList.add('u-in');
-  const nm = view.querySelector('.u-sum-name'); if (nm) nm.textContent = S.name;   // الاسم نصًا آمنًا
-  bind(root, sc);
-  watchHero(root);
-  if (opts.scroll !== false) window.scrollTo(0, 0);
-  const h = view.querySelector('[data-focus]'); if (h && opts.focus !== false) h.focus({ preventScroll: true });
+  stepper.hidden = !inJourney; who.hidden = !(inJourney && J());
+  if (inJourney) {
+   const i = STEP[sc], st = SL.content.measure.stages;
+   stepper.innerHTML = st.map((s, n) => `<li class="${n < i ? 'done' : n === i ? 'now' : ''}"${n === i ? ' aria-current="step"' : ''}>
+     <span class="u-sp-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${SL.geo.octagon(12, 12, 10.5)}"/></svg><em>${n < i ? '<svg class="u-ico"><use href="#i-check"/></svg>' : n + 1}</em></span>
+     <span class="u-sp-t">${s.t}</span></li>`).join('');
+   stepper.setAttribute('aria-label', `مراحل الرحلة: المرحلة ${i + 1} من ${st.length} · ${st[i].t}`);
+  }
+  if (inJourney && J()) {
+   const t = SL.content.tracks.byId[J().track];
+   who.innerHTML = `<span class="u-who-n"></span><span class="u-who-r">${t.role}</span>`;
+   who.querySelector('.u-who-n').textContent = J().name;          // الاسم نصًا آمنًا
+  }
  }
 
- /* زر «ابدئي الآن» في الشريط يظهر فقط بعد تجاوز الغلاف، تجنبًا لتكرار الزر نفسه */
+ /* ---------- العرض ---------- */
+ const measureHost = {
+  save, confirm: confirmBox,
+  render(o = {}) {                       // القياس يضع j.stage عند الاعتماد أو الانتقال بين المراحل
+   const j = J();
+   if (j && j.stage) { const t = j.stage; delete j.stage; save(); go(t); return; }
+   render(o);
+  },
+  restart() { S.journey = null; S.mode = 'journey'; save(); go('setup'); },
+  bar() { renderBar(S.screen); }
+ };
+
+ function render(opts = {}) {
+  const sc = S.screen;
+  SL.booklet.unmount();
+  document.body.dataset.screen = sc;
+  renderBar(sc);
+  const V = SL.views;
+  if (sc === 'booklet' || sc === 'read') {
+   view.innerHTML = '<div class="v3" id="sl-booklet"></div>';
+   mountBooklet(sc);
+  } else if (['pre', 'post', 'result', 'cert'].includes(sc)) {
+   view.innerHTML = '<div class="pm u-measure-root"></div>';
+   const root = view.firstElementChild;
+   root.innerHTML = SL.measure.view(sc, J(), measureHost, view);
+   SL.measure.bind(sc);
+  } else {
+   view.innerHTML = sc === 'home' ? V.home.render() : sc === 'entry' ? V.entry.render(S) : V.setup.render(S);
+   const nm = view.querySelector('.u-resume-name'); if (nm && J()) nm.textContent = J().name;
+   bind(view.firstElementChild, sc);
+  }
+  watchHero(view.firstElementChild);
+  const root = view.firstElementChild;
+  if (!reduce && !opts.still && root && sc !== 'booklet' && sc !== 'read') (sc in STEP && sc !== 'setup' ? root.firstElementChild || root : root).classList.add(sc in STEP && sc !== 'setup' ? 'v-in' : 'u-in');
+  if (!opts.keepScroll) window.scrollTo(0, 0);
+  const h = view.querySelector('[data-focus]');
+  if (h && opts.focus !== false) h.focus({ preventScroll: true });
+ }
+
+ function mountBooklet(sc) {
+  const root = $('#sl-booklet'), j = J(), journey = sc === 'booklet';
+  SL.booklet.mount(root, {
+   mode: journey ? 'journey' : 'browse',
+   role: journey ? j.track : S.browse.track,
+   trackName: journey ? SL.content.tracks.byId[j.track].track : '',
+   toolsSlot: tools,
+   page: journey ? j.booklet.page : S.browse.page,
+   acked: journey && !!j.booklet.ackAt,
+   onPage: key => { if (journey) J().booklet.page = key; else S.browse.page = key; save(); },
+   onRole: role => { S.browse.track = role; save(); },                       // التصفح الحر فقط
+   onAck: on => { J().booklet.ackAt = on ? new Date().toISOString() : null; save(); },
+   onPost: () => go('post'),
+   onHome: () => go('home')
+  });
+ }
+
+ /* زر «ابدئي الآن» في الشريط يظهر فقط بعد تجاوز الغلاف */
  let io = null;
  function watchHero(root) {
   if (io) { io.disconnect(); io = null; }
   bar.classList.remove('show-cta');
-  const hero = root.querySelector('.u-hero');
+  const hero = root && root.querySelector('.u-hero');
   if (!hero || !('IntersectionObserver' in window)) return;
   io = new IntersectionObserver(([en]) => bar.classList.toggle('show-cta', !en.isIntersecting), { rootMargin: '-80px 0px 0px 0px' });
   io.observe(hero);
  }
 
  function bind(root, sc) {
-  root.addEventListener('click', e => {
-   const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); return; }
+  root.addEventListener('click', async e => {
+   const g = e.target.closest('[data-u-go]'); if (g) { e.preventDefault(); go(g.dataset.uGo); return; }
    const sc2 = e.target.closest('[data-scroll]');
    if (sc2) { e.preventDefault(); const t = document.getElementById(sc2.dataset.scroll); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); t.focus({ preventScroll: true }); return; }
    const m = e.target.closest('button[data-mode]');
-   if (m) { setMode(m.dataset.mode); go('setup'); }
+   if (m) { S.mode = m.dataset.mode; save(); go(S.mode === 'journey' && J() ? journeyPoint(J()) : 'setup'); return; }
+   if (e.target.closest('[data-act=new-journey]')) {
+    const R = SL.content.ui.resume;
+    if (await confirmBox({ title: R.title, text: R.text, yes: R.yes, no: R.no })) { S.journey = null; S.mode = 'journey'; save(); go('setup'); }
+   }
   });
   if (sc === 'setup') bindSetup(root);
  }
 
- /* تغيير طريقة الدخول قبل بدء القياس: لا يبقى اسم في التصفح الحر */
- function setMode(mode) {
-  if (S.mode !== mode) {
-   S.mode = mode;
-   if (mode === 'browse') S.name = null;
-   if (mode === 'journey' && S.track === 'all') S.track = null;
-  }
-  save();
- }
-
  function bindSetup(root) {
   const form = $('#u-setup', root), name = $('#u-name', root);
-  form.addEventListener('change', e => {
-   if (e.target.name === 'u-track') { S.track = e.target.value; save(); $('#u-track-err', root).textContent = ''; }
-  });
+  form.addEventListener('change', e => { if (e.target.name === 'u-track') $('#u-track-err', root).textContent = ''; });
   if (name) name.addEventListener('input', () => { $('#u-name-err', root).textContent = ''; name.removeAttribute('aria-invalid'); });
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
    e.preventDefault();
    const t = form.querySelector('input[name=u-track]:checked');
    $('#u-track-err', root).textContent = t ? '' : SL.content.ui.setup.errTrack;
-   let err = '';
-   if (name) {
-    const n = cleanName(name.value); err = nameError(n);
-    $('#u-name-err', root).textContent = err;
-    if (err) name.setAttribute('aria-invalid', 'true'); else S.name = n;
-   }
+   let n = null, err = '';
+   if (name) { n = cleanName(name.value); err = nameError(n); $('#u-name-err', root).textContent = err; if (err) name.setAttribute('aria-invalid', 'true'); }
    if (!t) { form.querySelector('input[name=u-track]').focus(); return; }
    if (err) { name.focus(); return; }
-   S.track = t.value;
-   if (S.mode === 'journey') S.startedAt = S.startedAt || new Date().toISOString();
-   save();
-   go(S.mode === 'journey' ? 'pre' : 'booklet');
+   if (S.mode === 'browse') { if (S.browse.track !== t.value) S.browse.page = null; S.browse.track = t.value; save(); go('read'); return; }
+   // الرحلة المعرفية: إنشاء السجل أو تحديثه قبل اعتماد القبلي فقط
+   let j = J();
+   if (j && j.pre.submittedAt) { go(journeyPoint(j)); return; }
+   if (j && j.track !== t.value && j.pre.answers.some(a => a !== null)) {
+    const R = SL.content.ui.resume.trackChange;
+    if (!(await confirmBox({ title: R.title, text: R.text, yes: R.yes, no: R.no }))) return;
+    j.pre = SL.store.phase();
+   }
+   if (!j) j = S.journey = SL.store.newJourney(t.value, n);
+   j.track = t.value; j.name = n; j.startedAt = j.startedAt || new Date().toISOString();
+   save(); go('pre');
   });
  }
 
  /* ---------- البدء ---------- */
- // الرابط المباشر بلا مسار يفتح الغلاف دائمًا، والتحديث يعيد الشاشة نفسها؛ والاختيارات محفوظة في الحالتين
- const start = allowed(fromHash() || 'home');
- S.screen = start; save();
+ const want = fromHash() || 'home';
+ if (JOURNEY.includes(want)) S.mode = 'journey';
+ if (want === 'read') S.mode = 'browse';
+ const start = allowed(want);
+ settle(start);
  history.replaceState({ s: start }, '', urlOf(start));
  render({ focus: false });
- bar.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); } });
+ bar.addEventListener('click', e => { const g = e.target.closest('[data-u-go]'); if (g) { e.preventDefault(); go(g.dataset.uGo); } });
 })(window.SL = window.SL || {});
