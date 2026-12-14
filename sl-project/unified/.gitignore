@@ -4,3 +4,12 @@ private/
 *signature*.webp
 *signature*.jpg
 signature.local.*
+
+# نسخة النشر المولّدة (tools/build-public.py) لا تُرفع؛ تُبنى عند النشر
+dist/
+# أي إعدادات اتصال محلية إضافية أو متغيرات بيئة
+.env
+.env.*
+
+# ملفات بايثون المؤقتة
+__pycache__/

@@ -13,6 +13,8 @@
 """
 import asyncio, hashlib, json, os, re, sys, zipfile, tempfile, shutil
 from playwright.async_api import async_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sltest   # [المرحلة 4] الرحلة متصلة بخادم المحاكاة المحلي، والمفتاح من SQL
 
 BASE = 'http://localhost:8765/'
 U = BASE + 'unified/index.html'
@@ -36,12 +38,13 @@ def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 
 async def newctx(b, w=1280, h=860, **kw):
     ctx = await b.new_context(viewport={'width': w, 'height': h}, **kw)
+    await sltest.use_mock(ctx)
     def on_req(r):
         u = r.url
         try:
             if '/v3/' in r.frame.url: return          # صفحة V3 الأصلية للمقارنة فقط (تحمّل خطوطها من الشبكة)
         except Exception: pass
-        if not (u.startswith(BASE) or u.startswith('data:') or u.startswith('blob:') or u.startswith('file:') or u.startswith('about:')): EXT.append(u)
+        if not (u.startswith(BASE) or u.startswith(sltest.API) or u.startswith('data:') or u.startswith('blob:') or u.startswith('file:') or u.startswith('about:')): EXT.append(u)
     ctx.on('request', on_req)
     return ctx
 
@@ -79,13 +82,8 @@ async def rail(pg, text):
     await pg.evaluate(f"document.querySelectorAll('#railList .stop')[{n}].click()"); await pg.wait_for_timeout(250)
 
 async def seed(pg, role, stage):
-    """حالة جاهزة لاختبار مرحلة بعينها (للاختبارات الجانبية فقط)."""
-    await pg.goto(U); await pg.wait_for_selector('#u-view > *')
-    await pg.evaluate("""([role,nm,stage])=>{const s=SL.store.blank();const j=SL.store.newJourney(role,nm);const t=new Date().toISOString();j.startedAt=t;
-      const done=p=>{p.answers=[0,1,2,0,1,2];p.submittedAt=t;p.correct=2;p.percent=33;p.percentExact=33.33};
-      if(stage!=='pre')done(j.pre); if(['result','cert'].includes(stage)){j.booklet.ackAt=t;done(j.post);j.post.correct=4;j.post.percent=67;j.post.percentExact=66.67;j.completedAt=t}
-      j.last=stage;s.journey=j;s.mode='journey';s.screen=stage;SL.store.save(s)}""", [role, NAMES[role], stage])
-    await pg.goto(U + '#/' + stage); await pg.reload(); await pg.wait_for_timeout(300)
+    """[المرحلة 4] رحلة حقيقية في القاعدة المحلية حتى المرحلة المطلوبة، تُفتح برمزها فقط."""
+    await sltest.seed(pg, U, role, NAMES[role], stage)
 
 # ======================================================================= 1) فحوص ثابتة
 def static_checks():
@@ -108,6 +106,7 @@ def static_checks():
 
 # ======================================================================= البرنامج
 async def main():
+    sltest.mock('purge'); sltest.mock('reset')
     if SHOTS: os.makedirs(SHOTS, exist_ok=True)
     static_checks()
     async with async_playwright() as p:
@@ -204,7 +203,7 @@ async def main():
         allq = []
         for role, (prep, postp, kind) in plans.items():
             ctx = await newctx(b, 390 if role in ('teach', 'stud') else 1280, 844); pg = await page(ctx, role)
-            await pg.goto(U); qs = (await pg.evaluate('SL.content.questions.sets'))[role]
+            await pg.goto(U); qs = (sltest.withkey(await pg.evaluate('SL.content.questions.sets')))[role]
             await pg.reload(); await pg.wait_for_timeout(150); check(await H(pg) == '', f'{role}: التحديث في الغلاف')
             await pg.goto(U + '#/entry'); await pg.reload(); await pg.wait_for_selector('.u-entry'); check(await H(pg) == '#/entry', f'{role}: التحديث في طريقة الدخول')
             await pg.click('[data-mode=journey]'); await pg.reload(); await pg.wait_for_selector('.u-setup')
@@ -238,7 +237,7 @@ async def main():
         # ------------------------------------------------- 5) الرجوع والتقدم عبر الرحلة كاملة
         ctx = await newctx(b); pg = await page(ctx, 'history')
         await pg.goto(U); await start_journey(pg, 'admin', NAMES['admin'])
-        qs = (await pg.evaluate('SL.content.questions.sets'))['admin']
+        qs = (sltest.withkey(await pg.evaluate('SL.content.questions.sets')))['admin']
         await answer_all(pg, qs['pre'], [T] * 6); await submit(pg); await pg.wait_for_selector('#sl-booklet .screen.is-current')
         seen = []
         for _ in range(8):
@@ -268,7 +267,7 @@ async def main():
 
         # ------------------------------------------------- 6) أكثر من تبويب
         ctx = await newctx(b); a = await page(ctx, 'tabA'); await start_journey(a, 'prin', NAMES['prin'])
-        qs = (await a.evaluate('SL.content.questions.sets'))['prin']
+        qs = sltest.withkey(await a.evaluate('SL.content.questions.sets'))['prin']
         await answer_all(a, qs['pre'], [T] * 6); await submit(a); await a.wait_for_selector('#sl-booklet .screen.is-current')
         sa = await st(a)
         bpg = await page(ctx, 'tabB'); await bpg.goto(U + '#/booklet'); await bpg.wait_for_timeout(300)
@@ -280,9 +279,13 @@ async def main():
         # تبويب مكرر (ينسخ المتصفح بيانات الجلسة عند التكرار)
         dup = await page(ctx, 'tabDup'); await dup.goto(U); await dup.evaluate(f"sessionStorage.setItem('{KEY}', {json.dumps(json.dumps(sa))})")
         await dup.goto(U + '#/booklet'); await dup.reload(); await dup.wait_for_selector('#sl-booklet .screen.is-current')
+        # [المرحلة 4] التبويب المكرر يحمل رمز الرحلة نفسه، فيعمل على الرحلة نفسها في الخادم: ما يعتمده أحدهما يراه الآخر
         await rail(dup, 'قياس الأثر'); await dup.click('.u-ack-c')
         await a.reload(); await a.wait_for_selector('#sl-booklet .screen.is-current')
-        check((await st(a))['journey']['booklet']['ackAt'] is None, 'تبويب مكرر: يتابع نسخة مستقلة، ولا يتداخل مع الأصل')
+        check((await st(a))['journey']['booklet']['ackAt'] is None, 'تبويب مكرر: اختيار الإقرار دون اعتماده لا يُحفظ في الخادم')
+        await dup.click('#slToPost'); await dup.wait_for_selector('.pm .intro')
+        await a.reload(); await a.wait_for_selector('#sl-booklet .screen.is-current')
+        check((await st(a))['journey']['booklet']['ackAt'] is not None, 'تبويب مكرر: الإقرار المعتمد في أحد التبويبين يظهر في الآخر بعد التحديث (الحالة من الخادم)')
         await ctx.close()
 
         # ------------------------------------------------- 7) لوحة المفاتيح والتركيز وتقليل الحركة
@@ -362,9 +365,8 @@ async def main():
         # الأسماء الطويلة حتى الحد الأقصى (60 حرفًا)
         for nm in ['عبدالرحمنة بنت محمد بن عبدالعزيز بن سليمان بن ناصر آل الشيخ', 'ريم ' * 14 + 'سعد']:
             nm = nm.strip()[:60]
-            ctx = await newctx(b); pg = await page(ctx, 'long'); await pg.goto(U)
-            await pg.evaluate("""(nm)=>{const s=SL.store.blank();const j=SL.store.newJourney('admin',nm);const t=new Date().toISOString();j.startedAt=t;[j.pre,j.post].forEach(p=>{p.answers=[0,0,0,0,0,0];p.submittedAt=t;p.correct=3;p.percent=50});j.booklet.ackAt=t;j.completedAt=t;j.last='cert';s.journey=j;s.mode='journey';s.screen='cert';SL.store.save(s)}""", nm)
-            await pg.goto(U + '#/cert'); await pg.reload(); await pg.wait_for_selector('.pm .cert'); await pg.wait_for_timeout(300)
+            ctx = await newctx(b); pg = await page(ctx, 'long')
+            await sltest.seed(pg, U, 'admin', nm, 'cert'); await pg.wait_for_selector('.pm .cert'); await pg.wait_for_timeout(300)
             fit = await pg.evaluate("(()=>{const s=document.querySelector('.pm .cert'),n=s.querySelector('.cm-name'),b=s.querySelector('.cm-name-box'),S=s.getBoundingClientRect();return n.scrollWidth<=b.clientWidth+1&&(()=>{const a=n.getBoundingClientRect(),c=b.getBoundingClientRect();return a.top>=c.top-1&&a.bottom<=c.bottom+1})()&&[...s.querySelectorAll('.cert-main p,.cert-main h2')].every(e=>{const r=e.getBoundingClientRect();return r.left>=S.left-1&&r.right<=S.right+1&&r.bottom<=S.bottom+1})})()")
             await pg.emulate_media(media='print'); pdf = await pg.pdf(prefer_css_page_size=True)
             check(fit and len(re.findall(rb'/Type\s*/Page[^s]', pdf)) == 1, f'اسم طويل ({len(nm)} حرفًا): داخل حدود الشهادة وصفحة طباعة واحدة')
@@ -455,14 +457,15 @@ async def main():
             idx = next(os.path.join(dp, 'index.html') for dp, dn, fn in os.walk(tmp) if 'index.html' in fn and os.path.exists(os.path.join(dp, 'js/app.js')))
             FU = 'file://' + idx
             names = zipfile.ZipFile(ZIP).namelist()
-            check(not [n for n in names if re.search(r'(^|/)(dev|docs)/|REPORT|BACKEND|signature.*\.(png|jpe?g|webp)$|\.pdf$', n, re.I)], f'ZIP: نسخة نشر نظيفة دون أدوات التطوير والتقارير واللقطات والتوقيع ({len(names)} ملفًا)')
+            check(not [n for n in names if re.search(r'(^|/)(dev|docs|tools|supabase)/|\.md$|\.sql$|REPORT|BACKEND|signature.*\.(png|jpe?g|webp)$|\.pdf$', n, re.I)], f'ZIP: نسخة نشر نظيفة دون أدوات التطوير والتقارير واللقطات والتوقيع ({len(names)} ملفًا)')
             ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); ext2 = []
-            ctx.on('request', lambda r: ext2.append(r.url) if not r.url.startswith(('file:', 'data:', 'blob:', 'about:')) else None)
+            await sltest.use_mock(ctx)      # [المرحلة 4] نسخة النشر تتصل بقاعدة البيانات؛ في الاختبار بخادم المحاكاة المحلي
+            ctx.on('request', lambda r: ext2.append(r.url) if not r.url.startswith(('file:', 'data:', 'blob:', 'about:', sltest.API)) else None)
             pg = await page(ctx, 'zip')
             await pg.goto(FU); await pg.wait_for_timeout(600)
             fs = await pg.evaluate("document.fonts.ready.then(()=>[...document.fonts].filter(f=>f.status==='loaded').length)")
             await start_journey(pg, 'stud', NAMES['stud'], base=FU)
-            qs = (await pg.evaluate('SL.content.questions.sets'))['stud']
+            qs = (sltest.withkey(await pg.evaluate('SL.content.questions.sets')))['stud']
             await answer_all(pg, qs['pre'], [T, F, T, T, F, T]); await submit(pg); await pg.wait_for_selector('#sl-booklet .screen.is-current')
             await rail(pg, 'قياس الأثر'); await pg.click('.u-ack-c'); await pg.click('#slToPost'); await pg.wait_for_selector('.pm .intro')
             await answer_all(pg, qs['post'], [T] * 6); await submit(pg); await pg.wait_for_selector('.pm .result')

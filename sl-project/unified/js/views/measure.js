@@ -9,6 +9,10 @@
      (نسخة مطابقة بالبايت) بمكوّن التوقيع نفسه.
    - العرض داخل .pm لعزل الأنماط، ومعرّفات الشهادة pmStage/pmScale.
    الحساب والتقريب والرسائل والحالات الأربع دون أي تغيير.
+   [ربط] التصحيح والحساب صارا في قاعدة البيانات: الاعتماد يرسل الاختيارات
+   فقط (host.commit)، والنتيجة تُعرض من أرقام الخادم (النسبتان والفرق
+   والحالة والمقارنة حسب التطبيق) بالقواعد والتقريب أنفسهما. ملف الأسئلة
+   العام لم يعد يحتوي مفاتيح الإجابات.
    ===================================================================== */
 (function (SL) {
  'use strict';
@@ -162,16 +166,24 @@
   const P = S[ph]; const R = C.review;
   if (!P.answers.every(a => a !== null) || P.submittedAt) return;
   const ok = await confirmBox({ title: R.confirmTitle, text: R.confirmText, yes: R.confirmYes, no: R.confirmNo });
-  if (!ok) return;
-  const qs = set(ph);
-  P.correct = P.answers.reduce((n, a, i) => n + (a === qs[i].answer ? 1 : 0), 0);
-  P.percent = pct(P.correct);
-  P.percentExact = +(P.correct / 6 * 100).toFixed(2);
-  P.submittedAt = new Date().toISOString();
-  P.reviewing = false;
+  if (!ok || submitting) return;
+  // [ربط] الاعتماد في الخادم: لا انتقال ولا رسالة نجاح قبل تأكيد الحفظ
+  const btn = view.querySelector('[data-act=submit]');
+  submitting = true; setBusy(btn, true);
+  const r = await host.commit(ph);
+  submitting = false;
+  if (r === 'moved') return;
+  if (r !== 'ok') { if (btn.isConnected) setBusy(btn, false); return; }
   if (ph === 'pre') S.stage = 'booklet';                                // [دمج] إلى الكتيب داخل المنصة
-  else { S.stage = 'result'; S.completedAt = P.submittedAt; }
+  else S.stage = 'result';
   save(); render();
+ }
+ let submitting = false;
+ function setBusy(btn, on) {
+  if (!btn) return;
+  const t = btn.querySelector('span');
+  if (on) { btn.dataset.label = t.textContent; t.textContent = SL.content.ui.net.submitting; btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.classList.add('is-busy'); }
+  else { t.textContent = btn.dataset.label; btn.disabled = false; btn.removeAttribute('aria-busy'); btn.classList.remove('is-busy'); }
  }
 
  /* ============================ نتيجة الأثر ============================ */
@@ -190,13 +202,12 @@
  }
  function resultView() {
   const R = C.result, pre = S.pre.percent, post = S.post.percent;
-  // الفرق يُحسب من عدد الإجابات الصحيحة مباشرة، لا من النسبتين المقرّبتين
-  const d = diffPoints(S.pre.correct, S.post.correct);
-  const kind = d > 0 ? 'up' : d < 0 ? 'down' : S.pre.correct === 6 ? 'fullSame' : 'same';
+  // [ربط] الأرقام من الخادم: الفرق محسوب هناك من عدد الإجابات الصحيحة مباشرة، والحالة الأربع كذلك
+  const d = S.result.diff;
+  const kind = S.result.kind;
   const m = R.msg[kind];
   const byApp = role().apps.map((a, k) => {
-   const c = ph => [0, 1].reduce((n, j) => n + (S[ph].answers[k * 2 + j] === set(ph)[k * 2 + j].answer ? 1 : 0), 0);
-   const b = c('pre'), f = c('post');
+   const b = S.pre.byApp[k], f = S.post.byApp[k];
    return `<li><span class="ba-n">${ico(a)}${ltr(Q.apps[a])}</span>
      <span class="ba-bars"><i class="pre" style="--w:${b * 50}%"></i><i class="post" style="--w:${f * 50}%"></i></span>
      <span class="ba-v">${ltr(b + '/2')} ← ${ltr(f + '/2')}</span></li>`;
@@ -272,12 +283,19 @@
     if (await confirmBox({ title: K.restartTitle, text: K.restartText, yes: K.restartYes, no: 'إلغاء' })) host.restart();   // [دمج] مسح الرحلة عبر المنصة
    }
   });
-  $('#ed').addEventListener('submit', e => {
+  $('#ed').addEventListener('submit', async e => {
    e.preventDefault();
+   const btn = $('#ed button[type=submit]'); if (btn.disabled) return;
    const n = cleanName($('#ed-n').value), err = nameError(n);
    $('#ed-err').textContent = err; if (err) return;
-   S.name = n; save();
-   CERT.setName(sheet, n); refit(); host.bar();
+   if (n !== S.name) {                                      // [ربط] الاسم يُحفظ في الخادم أولًا
+    btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+    const r = await host.rename(n);
+    if (r.moved) return;
+    btn.disabled = false; btn.removeAttribute('aria-busy');
+    if (!r.ok) { $('#ed-err').textContent = r.msg; return; }
+   }
+   CERT.setName(sheet, S.name); refit(); host.bar();
    $('#ed').hidden = true; view.querySelector('[data-act=edit]').setAttribute('aria-expanded', 'false');
   });
  }

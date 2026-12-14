@@ -6,8 +6,10 @@
 يقارن المحتوى بالمصادر المعتمدة (v3 و platform) ويختبر الرحلة والكتيب
 والتصفح الحر والعروض. بأسماء افتراضية فقط.
 """
-import asyncio, hashlib, json, os, re, sys, base64
+import asyncio, hashlib, json, os, re, sys, base64, subprocess
 from playwright.async_api import async_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sltest   # [المرحلة 4] الاتصال بخادم المحاكاة المحلي، ومفتاح الإجابات من SQL لا من الواجهة
 
 BASE = 'http://localhost:8765/'
 U = BASE + 'unified/index.html'
@@ -31,6 +33,7 @@ def sha(p): return hashlib.sha256(open(os.path.join(ROOT, p), 'rb').read()).hexd
 
 async def ctxpage(b, w=1440, h=900, dpr=1, sig=False, grant=False):
     ctx = await b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=dpr)
+    await sltest.use_mock(ctx)
     if grant: await ctx.grant_permissions(['clipboard-read', 'clipboard-write'], origin=BASE.rstrip('/'))
     if sig and SIG_JS: await ctx.add_init_script(SIG_JS)
     await ctx.route(re.compile(r'https://(fonts\.(googleapis|gstatic)\.com|cdnjs\.cloudflare\.com)/.*'), lambda r: r.abort())
@@ -75,9 +78,13 @@ async def goto_measure_page(pg):
 # ---------------------------------------------------------------- 1) المطابقة الثابتة للملفات
 def static_checks():
     pairs = [('v3/js/content.js', 'unified/js/content/source/v3-content.js'), ('v3/js/prompt-library.js', 'unified/js/content/source/v3-prompt-library.js'),
-             ('platform/js/questions.js', 'unified/js/content/source/questions.js'), ('platform/js/certificate.js', 'unified/js/core/certificate.js'),
+             ('platform/js/certificate.js', 'unified/js/core/certificate.js'),
              ('v3/assets/moe-logo.svg', 'unified/assets/moe-logo.svg')]
     for a, b in pairs: check(sha(a) == sha(b), f'مطابقة بالبايت: {b.split("/")[-1]} = {a}')
+    # [المرحلة 4] بنك الأسئلة العام = المصدر المعتمد بعد حذف answer و basis فقط (تتحقق الأداة من كل حقل باقٍ)
+    r = subprocess.run(['node', os.path.join(ROOT, 'unified/tools/strip-answer-keys.js'), '--check'], capture_output=True, text=True)
+    check(r.returncode == 0 and 'answer' not in open(os.path.join(ROOT, 'unified/js/content/source/questions.js')).read().split('window.SL_QUESTIONS')[1],
+          'questions.js العام = platform/js/questions.js دون مفاتيح الإجابات، وبقية الحقول مطابقة')
     # الأنماط المعزولة مولّدة من المصدر نفسه وتحوي كل قواعده
     for src, out, scope in [('v3/css/style.css', 'unified/css/booklet.scoped.css', '.v3'), ('platform/css/platform.css', 'unified/css/measure.scoped.css', '.pm')]:
         s = re.sub(r'/\*.*?\*/', '', open(os.path.join(ROOT, src)).read(), flags=re.S)
@@ -93,6 +100,7 @@ def static_checks():
     check(not big, 'لا صورة مضمّنة (base64) في ملفات JavaScript')
 
 async def main():
+    sltest.mock('purge'); sltest.mock('reset')
     if SHOTS: os.makedirs(SHOTS, exist_ok=True)
     static_checks()
     async with async_playwright() as p:
@@ -188,7 +196,7 @@ async def main():
             snaps = role in ('prin', 'teach')
             ctx, pg = await ctxpage(b, w, h, sig=True)
             await pg.goto(U);
-            src = await pg.evaluate('SL.content.questions.sets')
+            src = sltest.withkey(await pg.evaluate('SL.content.questions.sets'))
             qs_pre, qs_post = src[role]['pre'], src[role]['post']
             if snaps: await shot(pg, f'{tag}-01-cover')
             await start_journey(pg, role, NAMES[role])
@@ -253,7 +261,7 @@ async def main():
             stats = await pg.eval_on_selector_all('.pm .st b', 'e=>e.map(x=>x.textContent.trim())')
             sign = '+' if d > 0 else '−' if d < 0 else ''
             check(stats == [f'{pre_p}%', f'{post_p}%', f'{sign}{abs(d)}'] and await pg.get_attribute('.pm .result', 'data-kind') == kind, f'{role}: النتيجة {stats} والحالة «{kind}» مطابقة لحساب منصة القياس')
-            check(j['completedAt'] == j['post']['submittedAt'] and abs(j['post']['percentExact'] - sum(postp) / 6 * 100) < .01, f'{role}: تاريخ الإتمام والنسبة الدقيقة محفوظان')
+            check(j['completedAt'] == j['post']['submittedAt'] and j['post']['percent'] == post_p and j['post']['correct'] == sum(postp), f'{role}: تاريخ الإتمام والنتيجة المعتمدة من الخادم محفوظان')
             check(await pg.evaluate("document.querySelectorAll('.pm .ba li').length") == 3, f'{role}: المقارنة بحسب التطبيقات الثلاثة')
             if snaps: await shot(pg, f'{tag}-10-result', full=True)
             for target in ['pre', 'post', 'booklet']:
@@ -280,6 +288,7 @@ async def main():
             await pg.emulate_media(media='screen')
             # تصحيح الاسم دون تغيير المسار أو النتائج
             await pg.click('[data-act=edit]'); await pg.fill('#ed-n', NAMES[role] + ' الأحمد'); await pg.click('#ed button[type=submit]')
+            await pg.wait_for_selector('#ed', state='hidden')                         # [المرحلة 4] الحفظ في الخادم أولًا
             s2 = await st(pg)
             check(s2['journey']['name'].endswith('الأحمد') and s2['journey']['track'] == role and s2['journey']['pre'] == j['pre'] and s2['journey']['post'] == j['post'], f'{role}: تصحيح الاسم لا يغيّر المسار أو النتائج')
             await pg.reload(); await pg.wait_for_selector('.pm .cert')
@@ -293,7 +302,7 @@ async def main():
         ctx, pg = await ctxpage(b, 1440, 900, sig=True)
         long = 'عبدالرحمنة بنت محمد بن عبدالعزيز بن سليمان بن ناصر آل الشيخ'
         await start_journey(pg, 'teach', long)
-        await answer(pg, (await pg.evaluate('SL.content.questions.sets'))['teach']['pre'], [T] * 6)
+        await answer(pg, (sltest.withkey(await pg.evaluate('SL.content.questions.sets')))['teach']['pre'], [T] * 6)
         await submit(pg); await pg.wait_for_selector('#sl-booklet .screen.is-current')
         before = (await st(pg))['journey']
         # التصفح الحر أثناء رحلة قائمة
@@ -316,7 +325,7 @@ async def main():
         await pg.goto(U + '#/entry'); await pg.click('[data-mode=journey]'); await pg.wait_for_selector('#sl-booklet .u-locked')
         check(TRACKS['teach'] in await pg.text_content('.u-locked'), 'العودة إلى الرحلة: المسار والمرحلة كما هما')
         await goto_measure_page(pg); await pg.click('.u-ack-c'); await pg.click('#slToPost'); await pg.wait_for_selector('.pm .intro')
-        await answer(pg, (await pg.evaluate('SL.content.questions.sets'))['teach']['post'], [T] * 6)
+        await answer(pg, (sltest.withkey(await pg.evaluate('SL.content.questions.sets')))['teach']['post'], [T] * 6)
         await submit(pg); await pg.wait_for_selector('.pm .result'); await pg.click('[data-act=cert]'); await pg.wait_for_selector('.pm .cert'); await pg.wait_for_timeout(300)
         size = await pg.evaluate("document.querySelector('.pm .cert').dataset.nameSize")
         fit = await pg.evaluate("(()=>{const n=document.querySelector('.pm .cm-name'),b=document.querySelector('.pm .cm-name-box');return n.scrollWidth<=b.clientWidth+1&&(()=>{const a=n.getBoundingClientRect(),c=b.getBoundingClientRect();return a.top>=c.top-1&&a.bottom<=c.bottom+1})()})()")
@@ -332,7 +341,7 @@ async def main():
             ctx, pg = await ctxpage(b, w, 860)
             await pg.goto(U); await pg.wait_for_timeout(300); await hscroll(pg, f'الغلاف {w}px')
             await start_journey(pg, 'admin', 'ريم سعد العتيبي'); await hscroll(pg, f'القياس {w}px')
-            await answer(pg, (await pg.evaluate('SL.content.questions.sets'))['admin']['pre'], [T] * 6); await hscroll(pg, f'المراجعة {w}px')
+            await answer(pg, (sltest.withkey(await pg.evaluate('SL.content.questions.sets')))['admin']['pre'], [T] * 6); await hscroll(pg, f'المراجعة {w}px')
             await submit(pg); await pg.wait_for_selector('#sl-booklet .screen.is-current'); await hscroll(pg, f'الكتيب {w}px')
             bar_ok = await pg.evaluate("(()=>{const b=document.querySelector('.u-bar').getBoundingClientRect();return b.height<=90&&[...document.querySelectorAll('.u-bar > *, .u-bar-end > *')].every(e=>{const r=e.getBoundingClientRect();return !r.width||(r.left>=-1&&r.right<=innerWidth+1)})})()")
             check(bar_ok, f'الشريط ومؤشر المراحل وأدوات الكتيب ضمن الشاشة {w}px')
@@ -344,11 +353,8 @@ async def main():
         if SHOTS:
             for role in TRACKS:
                 ctx, pg = await ctxpage(b, 1200, 900, dpr=2, sig=bool(SIG))
-                await pg.goto(U)
-                await pg.evaluate("""([role,nm])=>{const s=SL.store.blank();const j=SL.store.newJourney(role,nm);const t=new Date().toISOString();
-                  j.pre.answers=[0,0,0,0,0,0];j.post.answers=[0,0,0,0,0,0];j.pre.submittedAt=t;j.post.submittedAt=t;j.pre.correct=2;j.pre.percent=33;j.post.correct=4;j.post.percent=67;
-                  j.booklet.ackAt=t;j.completedAt=t;j.last='cert';s.journey=j;s.mode='journey';s.screen='cert';SL.store.save(s)}""", [role, NAMES[role]])
-                await pg.goto(U + '#/cert'); await pg.reload(); await pg.wait_for_selector('.pm .cert'); await pg.wait_for_timeout(300)
+                await sltest.seed(pg, U, role, NAMES[role], 'cert')       # رحلة حقيقية مكتملة في القاعدة المحلية
+                await pg.wait_for_selector('.pm .cert'); await pg.wait_for_timeout(300)
                 await pg.evaluate("document.querySelector('#pmScale').style.transform='none';document.querySelector('#pmStage').style.height='auto';document.querySelector('#pmStage').style.overflow='visible'")
                 el = await pg.query_selector('.pm .cert'); await el.screenshot(path=os.path.join(SHOTS, f'certificate-{role}.png'))
                 await ctx.close()

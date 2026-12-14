@@ -417,7 +417,15 @@ if (journey) {
    <div class="cl-actions"><button type="button" class="btn solid" id="slToPost"${acked ? '' : ' disabled'}><span>${BU.measure.go}</span>${ico('next')}</button></div>
   </div>`, 'closing measure', { kind: 'measure', title: BU.measure.toc, toc: '1' });
   $('#slAck', measurePage).addEventListener('change', e => { opts.onAck(e.target.checked); $('#slToPost', measurePage).disabled = !e.target.checked; });
-  $('#slToPost', measurePage).addEventListener('click', () => { if ($('#slAck', measurePage).checked) opts.onPost(); });
+  // [ربط] الإقرار يُحفظ في الخادم عبر opts.onPost، والزر في حالة انتظار حتى يتأكد الحفظ
+  $('#slToPost', measurePage).addEventListener('click', async e => {
+   const b = e.currentTarget, ack = $('#slAck', measurePage);
+   if (!ack.checked || b.getAttribute('aria-busy') === 'true') return;
+   const t = b.querySelector('span'), label = t.textContent;
+   b.disabled = true; ack.disabled = true; b.setAttribute('aria-busy', 'true'); b.classList.add('is-busy'); t.textContent = SL.content.ui.net.ackSaving;
+   const ok = await opts.onPost();
+   if (!ok && b.isConnected) { b.disabled = false; ack.disabled = false; b.removeAttribute('aria-busy'); b.classList.remove('is-busy'); t.textContent = label; }
+  }, { signal });
 }
 
 /* ---------- التصفية بحسب الفئة والتنقل ---------- */

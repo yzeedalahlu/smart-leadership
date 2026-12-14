@@ -7,6 +7,8 @@
 """
 import asyncio, json, os, re, sys
 from playwright.async_api import async_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sltest   # [المرحلة 4] بدء الرحلة يمر بخادم المحاكاة المحلي (dev/mock_supabase.py)
 
 URL = 'http://localhost:8765/unified/index.html'
 SHOTS = sys.argv[1] if len(sys.argv) > 1 else None
@@ -23,6 +25,7 @@ def check(cond, label):
 
 async def page(b, w, h=900):
     ctx = await b.new_context(viewport={'width': w, 'height': h})
+    await sltest.use_mock(ctx)
     await ctx.route(re.compile(r'https://fonts\.(googleapis|gstatic)\.com/.*'), lambda r: r.abort())
     pg = await ctx.new_page()
     pg.on('pageerror', lambda e: ERRORS.append(f'{w}: {e}'))
@@ -44,6 +47,7 @@ async def overlap(pg, sel, label):
     check(n == 0, f'{label}: لا تداخل بين العناصر ({sel})')
 
 async def main():
+    sltest.mock('purge'); sltest.mock('reset')
     if SHOTS: os.makedirs(SHOTS, exist_ok=True)
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome')
@@ -144,7 +148,8 @@ async def main():
         await pg.goto(URL + '#/entry'); await pg.click('[data-mode=journey]'); await pg.wait_for_selector('.u-setup')
         check(await pg.query_selector('input[value=all]') is None, 'في الرحلة المعرفية تظهر المسارات الأربعة فقط')
         # حقن عبر التخزين: يُعرض نصًا
-        await pg.evaluate("""()=>{const s=SL.store.blank();s.mode='journey';s.screen='setup';s.journey=SL.store.newJourney('teach','<img src=x onerror="window.__x=1"> سارة');SL.store.save(s)}""")
+        # [المرحلة 4] تعديل الاسم في التخزين المحلي لرحلة قائمة (الخادم يرفض مثل هذا الاسم أصلًا)
+        await pg.evaluate("""()=>{const s=SL.store.load();s.mode='journey';s.screen='setup';s.journey.name='<img src=x onerror="window.__x=1"> سارة';SL.store.save(s)}""")
         await pg.goto(URL + '#/setup'); await pg.wait_for_selector('.u-setup')
         check(await pg.evaluate("document.querySelectorAll('#u-view img:not(.u-moe)').length") == 0 and await pg.evaluate('window.__x') is None, 'الاسم يُعرض نصًا آمنًا حتى لو عُدّل التخزين')
         await pg.evaluate(f"sessionStorage.setItem('{KEY}','{{broken')"); await pg.goto(URL); await pg.wait_for_timeout(300)

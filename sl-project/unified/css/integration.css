@@ -107,3 +107,26 @@
 
 /* الطباعة: صفحة «قياس الأثر» خطوة تفاعلية في الرحلة وليست من محتوى الكتيب */
 @media print{.v3 .u-measure,.v3 .u-locked em{display:none!important}}
+
+/* =====================================================================
+   [ربط] حالات الاتصال بقاعدة البيانات (المرحلة الرابعة) — بألوان الهوية
+   ===================================================================== */
+.u-note{position:sticky;top:var(--sl-bar);z-index:40;display:flex;align-items:flex-start;gap:.6rem;margin:0;padding:.75rem 1rem;
+  border-bottom:1px solid var(--sl-line);background:var(--sl-warnbg);color:var(--sl-ink);font-size:.95rem;line-height:1.6;box-shadow:var(--sl-shadow)}
+.u-note[hidden]{display:none}
+.u-note.is-info{background:var(--sl-mint)}
+.u-note::before{content:"";flex:none;width:.6rem;height:.6rem;margin-top:.5rem;border-radius:50%;background:var(--sl-gold)}
+.u-note.is-info::before{background:var(--sl-teal)}
+.u-note-t{flex:1;margin:0;max-width:60rem;font-weight:500}
+.u-note-x{flex:none;min-width:2.5rem;min-height:2.5rem;margin:-.4rem -.4rem -.4rem 0;border:0;border-radius:.75rem;background:none;color:var(--sl-ink2);font-size:1.4rem;line-height:1;cursor:pointer}
+.u-note-x:hover{background:rgba(15,60,68,.06)}
+.u-sync{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;min-height:55vh;padding:3rem 1.25rem;text-align:center}
+.u-sync h1{margin:0;font-family:var(--sl-head);font-size:1.6rem;color:var(--sl-ink)}
+.u-sync p{margin:0;max-width:34rem;color:var(--sl-ink2);font-size:1.05rem;line-height:1.8}
+.u-sync .u-act{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+.u-spin{width:2.4rem;height:2.4rem;border-radius:50%;border:3px solid var(--sl-mint2);border-top-color:var(--sl-petrol);animation:u-spin 1s linear infinite}
+@keyframes u-spin{to{transform:rotate(360deg)}}
+.is-busy{cursor:progress}
+.is-busy::after{content:"";width:1rem;height:1rem;flex:none;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:u-spin .8s linear infinite}
+@media (prefers-reduced-motion:reduce){.u-spin,.is-busy::after{animation-duration:3s}}
+@media print{.u-note,.u-sync{display:none!important}}
