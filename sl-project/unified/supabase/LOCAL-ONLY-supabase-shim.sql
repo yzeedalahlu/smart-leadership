@@ -66,3 +66,10 @@ grant execute on function auth.uid(), auth.role(), auth.jwt() to postgres, anon,
 alter default privileges for role postgres in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges for role postgres in schema public grant all on sequences to anon, authenticated, service_role;
 alter default privileges for role postgres in schema public grant all on functions to anon, authenticated, service_role;
+
+-- دالة يضيفها Supabase في public وليست من المبادرة (ظهرت في البيئة السحابية بإعداد
+-- search_path=pg_catalog). تُحاكى هنا بالتوقيع والإعداد نفسيهما فقط، حتى يثبت الاختبار P.5
+-- أن نطاقه محصور في دوال المبادرة. جسمها هنا فارغ ولا يمثل سلوك الدالة الأصلية.
+create function public.rls_auto_enable() returns void
+language plpgsql security definer set search_path = pg_catalog
+as $$ begin null; end $$;

@@ -403,10 +403,21 @@ select pg_temp.chk('P.3 لا سياسات كتابة (INSERT/UPDATE/DELETE/ALL)'
 select pg_temp.chk('P.4 anon لا يملك أي صلاحية على الجداول والعروض',
   not exists (select 1 from information_schema.role_table_grants where grantee in ('anon', 'PUBLIC')
                and table_schema = 'public' and table_name in ('participations', 'certificates', 'sl_admin_participations', 'sl_admin_impact_summary', 'sl_admin_impact_by_app')));
-select pg_temp.chk('P.5 كل دوال SECURITY DEFINER بمسار بحث ثابت فارغ',
-  not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-               where n.nspname in ('public', 'sl_private') and p.prosecdef
-                 and not ('search_path=""' = any(coalesce(p.proconfig, '{}')))));
+-- P.5 النطاق: دوال المبادرة فقط = كل دوال sl_private، ودوال public التي تبدأ بـ sl_.
+-- دوال يضيفها Supabase نفسه في public (مثل rls_auto_enable بإعداد search_path=pg_catalog)
+-- ليست من المبادرة ولا تدخل في الفحص. الشرط لدوال المبادرة لم يُخفَّف: search_path فارغ تمامًا.
+-- ويُشترط وجود دوال SECURITY DEFINER للمبادرة فعلًا (12 دالة)، حتى لا ينجح الفحص على نطاق فارغ.
+select pg_temp.chk('P.5 كل دوال SECURITY DEFINER للمبادرة (sl_private و public.sl_*) بمسار بحث ثابت فارغ',
+  (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where p.prosecdef and (n.nspname = 'sl_private' or (n.nspname = 'public' and p.proname like 'sl\_%'))) = 12
+  and not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+               where p.prosecdef
+                 and (n.nspname = 'sl_private' or (n.nspname = 'public' and p.proname like 'sl\_%'))
+                 and not ('search_path=""' = any(coalesce(p.proconfig, '{}')))),
+  (select string_agg(n.nspname || '.' || p.proname || ' ' || coalesce(array_to_string(p.proconfig, ','), '-'), '; ')
+     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where p.prosecdef and (n.nspname = 'sl_private' or (n.nspname = 'public' and p.proname like 'sl\_%'))
+      and not ('search_path=""' = any(coalesce(p.proconfig, '{}')))));
 select pg_temp.chk('P.6 anon لا ينفذ أي دالة في sl_private',
   not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
                where n.nspname = 'sl_private' and has_function_privilege('anon', p.oid, 'execute')));
