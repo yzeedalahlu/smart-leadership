@@ -72,9 +72,9 @@
 
 - **`sl_issue_certificate` لا تُستدعى إطلاقًا**، وتحقق الاختبار من ذلك. الإتمام منفصل عن الإصدار الرسمي، ومعاينة الشهادة تبقى تجريبية بالرقم `SL-0000-0000`.
 - **شكل الطلب:** `POST <URL>/rest/v1/rpc/<fn>`، والمفتاح في ترويسة `apikey`.
-  - **المفتاح المنشور (`sb_publishable_`)** يُرسل في `apikey` وحدها. تشير وثائق Supabase إلى أنه <cite index="26-1">Send publishable and secret keys on the `apikey` header only.</cite>
+  - **المفتاح المنشور (`sb_publishable_`)** يُرسل في `apikey` وحدها، وفق وثائق Supabase التي تنص على إرسال المفتاحين المنشور والسري في ترويسة `apikey` فقط ([Migrating to publishable and secret API keys](https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys)).
   - **المفتاح القديم `anon`** يُرسل أيضًا في `Authorization`.
-- **المفتاح المنشور آمن في المتصفح.** تصفه Supabase بأنه <cite index="35-1">safe to use in a browser if you have enabled Row Level Security (RLS) for your tables and configured policies.</cite>
+- **المفتاح المنشور آمن في المتصفح.** تصفه Supabase بأنه آمن للاستخدام في المتصفح ما دام RLS مفعّلًا وسياساته مضبوطة ([API keys](https://supabase.com/docs/guides/api/api-keys)).
 - **رفض المفاتيح السرية:** المنصة ترفض أي مفتاح سري (`sb_secret_` أو JWT بدور غير `anon`) ولا ترسله، وتكتفي بتنبيه في Console لا يتضمن المفتاح.
 
 ---
