@@ -47,7 +47,7 @@
 .u-track-t{grid-area:t;font-family:var(--sl-head);font-weight:700;font-size:1.2rem;color:var(--sl-petrol-d);line-height:1.35;align-self:start}
 .u-track-d{grid-area:d;font-size:.9rem;color:var(--sl-ink2);line-height:1.7;margin-top:.6rem}
 .u-track-apps{grid-area:a;display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.6rem}
-.u-track-apps bdi{font-size:.72rem;font-weight:700;color:var(--sl-petrol);background:var(--sl-bg);border:1px solid var(--sl-line);padding:.05rem .55rem;border-radius:2rem;white-space:nowrap}
+.u-track-apps bdi{font-size:.75rem;font-weight:700;color:var(--sl-petrol);background:var(--sl-bg);border:1px solid var(--sl-line);padding:.05rem .55rem;border-radius:2rem;white-space:nowrap}
 .u-tick{position:absolute;top:.75rem;inset-inline-end:.75rem;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;background:var(--sl-petrol);color:#fff;transform:scale(0);transition:transform .3s var(--sl-ease)}
 .u-tick .u-ico{width:.95rem;height:.95rem;stroke-width:2.6}
 .u-track:hover .u-track-box{border-color:var(--sl-teal)}

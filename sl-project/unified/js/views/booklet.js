@@ -211,7 +211,7 @@ function safePanel(a) {
    <div class="mist">${f.mistakes.map(x => `<details><summary>${x.m}</summary><p>${ico('check')}<span>${x.fix}</span></p></details>`).join('')}</div>`;
 }
 function sidePanel(a) {
-  const vid = a.video ? `<div class="qrc"><a class="code" href="${a.video}" target="_blank" rel="noopener" aria-label="شاهدي فيديو شرح ${a.n}"></a><div class="qrc-t"><p>امسحي الرمز أو اضغطي الزر لمشاهدة الشرح</p><a class="btn solid" href="${a.video}" target="_blank" rel="noopener"><span>مشاهدة فيديو الشرح</span>${ico('ext')}</a></div></div>`
+  const vid = SL.qr.valid(a.video) ? `<div class="qrc"><a class="code" href="${a.video}" target="_blank" rel="noopener" aria-label="شاهدي فيديو شرح ${a.n}"></a><div class="qrc-t"><p>امسحي الرمز أو اضغطي الزر لمشاهدة الشرح</p><a class="btn solid" href="${a.video}" target="_blank" rel="noopener"><span>مشاهدة فيديو الشرح</span>${ico('ext')}</a></div></div>`
     : `<div class="vid-soon">${ico('video')}<p>سيُضاف فيديو الشرح قريبًا</p></div>`;
   return `<div class="open-app"><a class="btn solid" href="${a.url}" target="_blank" rel="noopener"><span>فتح التطبيق</span>${ico('ext')}</a><small>يفتح الموقع الرسمي للتطبيق في نافذة جديدة</small></div>
     <section class="vid" aria-labelledby="vid-h-${a.n.replace(/\W/g, '')}"><h3 id="vid-h-${a.n.replace(/\W/g, '')}">${ico('video')}شرح التطبيق بالفيديو</h3>${vid}</section>
@@ -238,10 +238,8 @@ apps.forEach((a, k) => {
    <aside class="app-side" aria-label="روابط ${a.n}">${sidePanel(a)}</aside>
   </div>`, 'app', { kind: 'app', app: k, title: a.n, toc: '1' });
   const box = $('.code', s);
-  if (box) {
-    if (window.QRCode) new QRCode(box, { text: a.video, width: 120, height: 120, colorDark: '#0B3A42', colorLight: '#ffffff' });
-    else { const q = box.closest('.qrc'); box.remove(); $('.qrc-t p', q).textContent = 'اضغطي الزر لمشاهدة فيديو الشرح.'; }
-    box.removeAttribute('title');
+  if (box) {   // [خطوة 3] توليد محلي عند الحاجة بدل مكتبة CDN (js/core/qr.js)
+    SL.qr.draw(box, a.video, () => { const q = box.closest('.qrc'); box.remove(); $('.qrc-t p', q).textContent = 'اضغطي الزر لمشاهدة فيديو الشرح.'; });
   }
 });
 

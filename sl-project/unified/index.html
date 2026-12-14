@@ -8,9 +8,8 @@
 <meta name="theme-color" content="#14525C">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314525C'/%3E%3Cg fill='none' stroke='%23C9A45C' stroke-width='1.8'%3E%3Crect x='9' y='9' width='14' height='14'/%3E%3Crect x='9' y='9' width='14' height='14' transform='rotate(45 16 16)'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<!-- الخطوط مستضافة محليًا (css/fonts.css) دون أي مصدر خارجي -->
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/journey.css">
@@ -103,7 +102,7 @@
 
 <!-- نافذة التأكيد: نافذة منصة القياس المعتمدة (داخل نطاق .pm) -->
 <div class="pm u-dlg">
-<dialog class="modal" id="modal" aria-labelledby="modal-t">
+<dialog class="modal" id="modal" aria-labelledby="modal-t" aria-describedby="modal-d">
  <form method="dialog">
   <h2 id="modal-t"></h2>
   <p id="modal-d"></p>
@@ -131,6 +130,7 @@
 <script src="js/core/store.js"></script>
 <script src="js/content/bridge.js"></script>
 <script src="js/core/certificate.js"></script>
+<script src="js/core/qr.js"></script>
 <!-- الواجهات -->
 <script src="js/views/home.js"></script>
 <script src="js/views/journey.js"></script>

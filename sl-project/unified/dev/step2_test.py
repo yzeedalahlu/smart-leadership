@@ -88,7 +88,8 @@ def static_checks():
     # لا توقيع حقيقي في المجلد
     found = [f for dp, dn, fn in os.walk(os.path.join(ROOT, 'unified')) for f in fn if re.search(r'signature.*\.(png|jpe?g|webp)$', f, re.I)]
     check(not found, 'لا ملف توقيع في مجلد المنصة الموحدة')
-    big = [f for dp, dn, fn in os.walk(os.path.join(ROOT, 'unified')) for f in fn if f.endswith('.js') and 'iVBORw0KGgo' in open(os.path.join(dp, f), errors='ignore').read()]
+    # [خطوة 3] تُستثنى مكتبة QR المحلية (js/vendor): فيها صورة اختبار 5×5 بكسل لفحص دعم المتصفح، وليست توقيعًا
+    big = [f for dp, dn, fn in os.walk(os.path.join(ROOT, 'unified')) for f in fn if f.endswith('.js') and 'vendor' not in dp and 'iVBORw0KGgo' in open(os.path.join(dp, f), errors='ignore').read()]
     check(not big, 'لا صورة مضمّنة (base64) في ملفات JavaScript')
 
 async def main():
@@ -126,6 +127,7 @@ async def main():
             check(v['hid'] == u['hid'], f'الكتيب: المحتوى الخاص بفئة «{role}» يطابق إظهار V3 ({sum(1 for x in u["hid"] if not x)} عنصرًا ظاهرًا)')
             check(v['vis'] == u['vis'], f'الكتيب: صفحات فئة «{role}» تطابق V3: {u["vis"]}')
         await ctx.close()
+        # [خطوة 3] حدود الاسم تُقاس بموضعه المرئي داخل إطاره؛ مقاييس El Messiri الفعلية تجعل scrollHeight أكبر من الحبر المرئي
         # المكتبة الذكية والأسئلة التفاعلية والبحث والنسخ والتنقل
         check(await pg.evaluate("document.querySelectorAll('#sl-booklet .pl').length") == 26 and await pg.evaluate("document.querySelectorAll('#sl-booklet .lib-cats .lc').length") == 6, 'المكتبة: 26 برومبتًا و6 تصنيفات')
         await pg.click('#sl-booklet [data-role=all]') if await pg.query_selector('#sl-booklet .screen.is-current [data-role=all]') else None
@@ -266,7 +268,7 @@ async def main():
             sg = await pg.evaluate("!!document.querySelector('.pm .cert .sig-img')")
             check(sg == bool(SIG), f'{role}: مكوّن التوقيع: {"التوقيع المعتمد (محليًا)" if SIG else "الموضع الفارغ دون صورة"}')
             fit = await pg.evaluate("""(()=>{const s=document.querySelector('.pm .cert'),n=s.querySelector('.cm-name'),b=s.querySelector('.cm-name-box');const S=s.getBoundingClientRect();
-              return n.scrollWidth<=b.clientWidth+1&&n.scrollHeight<=b.clientHeight+1&&[...s.querySelectorAll('.cert-main p,.cert-main h2')].every(e=>{const r=e.getBoundingClientRect();return r.left>=S.left-1&&r.right<=S.right+1&&r.bottom<=S.bottom+1})})()""")
+              return n.scrollWidth<=b.clientWidth+1&&(()=>{const a=n.getBoundingClientRect(),c=b.getBoundingClientRect();return a.top>=c.top-1&&a.bottom<=c.bottom+1})()&&[...s.querySelectorAll('.cert-main p,.cert-main h2')].every(e=>{const r=e.getBoundingClientRect();return r.left>=S.left-1&&r.right<=S.right+1&&r.bottom<=S.bottom+1})})()""")
             check(fit, f'{role}: النصوص داخل حدود الشهادة')
             if snaps: await shot(pg, f'{tag}-11-certificate-page', full=True)
             await hscroll(pg, f'{role} الشهادة {w}px')
@@ -317,7 +319,7 @@ async def main():
         await answer(pg, (await pg.evaluate('SL.content.questions.sets'))['teach']['post'], [T] * 6)
         await submit(pg); await pg.wait_for_selector('.pm .result'); await pg.click('[data-act=cert]'); await pg.wait_for_selector('.pm .cert'); await pg.wait_for_timeout(300)
         size = await pg.evaluate("document.querySelector('.pm .cert').dataset.nameSize")
-        fit = await pg.evaluate("(()=>{const n=document.querySelector('.pm .cm-name'),b=document.querySelector('.pm .cm-name-box');return n.scrollWidth<=b.clientWidth+1&&n.scrollHeight<=b.clientHeight+1})()")
+        fit = await pg.evaluate("(()=>{const n=document.querySelector('.pm .cm-name'),b=document.querySelector('.pm .cm-name-box');return n.scrollWidth<=b.clientWidth+1&&(()=>{const a=n.getBoundingClientRect(),c=b.getBoundingClientRect();return a.top>=c.top-1&&a.bottom<=c.bottom+1})()})()")
         check(fit, f'الاسم الطويل (59 حرفًا) داخل حدود الشهادة بحجم {size} ملم')
         # الرحلة الجديدة تمسح الرحلة فقط بعد التأكيد
         await pg.click('[data-act=restart]'); await pg.click('#modal-yes'); await pg.wait_for_selector('.u-setup')

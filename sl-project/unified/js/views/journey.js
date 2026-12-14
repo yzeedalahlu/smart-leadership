@@ -61,7 +61,7 @@
     <span class="u-track-box"><span class="u-track-ic">${ico('layers')}</span><span class="u-track-t">${P.allApps.t}</span><span class="u-track-d">${P.allApps.d}</span><span class="u-tick" aria-hidden="true">${ico('check')}</span></span></label>`;
   const name = journey ? `<div class="u-field">
      <label for="u-name">${P.nameLabel}</label>
-     <input id="u-name" type="text" maxlength="60" autocomplete="name" spellcheck="false" placeholder="${P.namePlaceholder}" value="${esc(nameVal)}" aria-describedby="u-name-hint u-name-err">
+     <input id="u-name" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="${P.namePlaceholder}" value="${esc(nameVal)}" aria-describedby="u-name-hint u-name-err">
      <p class="u-hint" id="u-name-hint">${P.nameHint}</p>
      <p class="u-err" id="u-name-err" role="alert"></p>
     </div>

@@ -1,0 +1,18 @@
+/* =====================================================================
+   المنصة الموحدة · الخطوط المستضافة محليًا (الخطوة الثالثة)
+   El Messiri و Tajawal من المستودع الرسمي لخطوط Google (google/fonts)،
+   برخصة SIL Open Font License 1.1 (assets/fonts/OFL-*.txt)، ولا تعلن
+   الرخصتان «اسم خط محجوزًا»، فيجوز توزيع نسخة مجتزأة بالاسم نفسه.
+   الاجتزاء: الحروف العربية واللاتينية الأساسية وعلامات الترقيم فقط
+   (أداة pyftsubset مع الإبقاء على كل خصائص التشكيل العربي)، بصيغة WOFF.
+   الأوزان: Tajawal ‏400/500/700/800 · El Messiri متغير 400–700.
+   font-display:swap: يظهر النص فورًا ثم يُستبدل الخط خلال لحظات لأنه من
+   الموقع نفسه. لم يُستخدم التحميل المسبق (preload) لأنه يفشل عند فتح
+   الملف مباشرة (file://) بسبب سياسة CORS في المتصفح، ولا يعطي فرقًا يُذكر
+   مع ملفات صغيرة من النطاق نفسه.
+   ===================================================================== */
+@font-face{font-family:Tajawal;font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/Tajawal-Regular.woff) format("woff")}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/Tajawal-Medium.woff) format("woff")}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/Tajawal-Bold.woff) format("woff")}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:800 900;font-display:swap;src:url(../assets/fonts/Tajawal-ExtraBold.woff) format("woff")}
+@font-face{font-family:"El Messiri";font-style:normal;font-weight:400 700;font-display:swap;src:url(../assets/fonts/ElMessiri-Variable.woff) format("woff")}

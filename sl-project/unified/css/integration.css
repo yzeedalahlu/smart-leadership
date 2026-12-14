@@ -81,3 +81,29 @@
 .u-resume-who{display:flex;align-items:center;gap:.45rem;min-width:0}
 .u-resume-who b{color:var(--sl-petrol-d);overflow-wrap:anywhere}
 .u-resume .u-btn-link{min-height:2.6rem;font-size:.9rem}
+
+/* =====================================================================
+   الخطوة الثالثة · تحسينات دقيقة دون تغيير التصميم المعتمد
+   ===================================================================== */
+/* تباين النصوص الثانوية: درجة أعمق قليلًا من اللونين نفسيهما لبلوغ 4.5:1
+   (WCAG AA) على الأبيض والخلفيات الفاتحة. المتغيرات --sl-* معدلة في base.css */
+.v3{--teal-d:#17716B}
+.pm{--ink3:#5C7478;--teal-d:#17716B}
+
+/* الجوال: أهداف لمس لا تقل عن 40 بكسل في الشريط، وأرقام المراحل مقروءة */
+@media (max-width:420px){
+  .u-bar{gap:.4rem}
+  .v3-tools{gap:.3rem}
+  .u-tool{min-width:2.5rem;min-height:2.5rem}
+}
+@media (max-width:899px){.u-sp-node em{font-size:.75rem}}
+/* الحد الأدنى لحجم النص 12 بكسل: وسوم اللغة والتسميات الإنجليزية الصغيرة في الكتيب، وعناوين مؤشر المراحل */
+.v3 .lang,.v3 .seg-l,.v3 .terms dt .en,.v3 .vs-grid h5 .en{font-size:.75rem}
+.v3 .hub-items b .en{font-size:.75rem;opacity:1}
+.u-sp-t{font-size:.75rem}
+/* أزرار التنقل بين أسئلة القياس: منطقة لمس 40 بكسل مع الشكل المرئي نفسه */
+.pm .qbar button{position:relative}
+.pm .qbar button::after{content:"";position:absolute;inset:-.45rem 0}
+
+/* الطباعة: صفحة «قياس الأثر» خطوة تفاعلية في الرحلة وليست من محتوى الكتيب */
+@media print{.v3 .u-measure,.v3 .u-locked em{display:none!important}}

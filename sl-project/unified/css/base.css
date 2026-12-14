@@ -6,8 +6,8 @@
    ===================================================================== */
 :root{
   --sl-white:#fff; --sl-ivory:#FFFDF8; --sl-bg:#F5FAF9; --sl-bg2:#EEF6F4;
-  --sl-ink:#0F3C44; --sl-ink2:#44656B; --sl-ink3:#7A9296;
-  --sl-petrol:#14525C; --sl-petrol-d:#0B3A42; --sl-petrol-dd:#072B31; --sl-teal:#2A9D95; --sl-teal-d:#1A7B75;
+  --sl-ink:#0F3C44; --sl-ink2:#44656B; --sl-ink3:#5C7478;
+  --sl-petrol:#14525C; --sl-petrol-d:#0B3A42; --sl-petrol-dd:#072B31; --sl-teal:#2A9D95; --sl-teal-d:#17716B;
   --sl-mint:#E4F4F1; --sl-mint2:#CDEAE5;
   --sl-gold:#C9A45C; --sl-gold-d:#7A5C1E; --sl-gold-2:#D8B66E; --sl-gold-l:#FBF4E3;
   --sl-line:#D9EAE7; --sl-err:#A23B22; --sl-warnbg:#FDF4E2;
@@ -60,7 +60,7 @@ bdi{unicode-bidi:isolate}
 .u-mark{width:2.2rem;height:2.2rem;flex:none}
 .u-brand-t{display:flex;flex-direction:column;line-height:1.2}
 .u-brand-t b{font-family:var(--sl-head);color:var(--sl-petrol);font-size:1.05rem}
-.u-brand-t small{font-size:.72rem;color:var(--sl-ink3);font-weight:700}
+.u-brand-t small{font-size:.75rem;color:var(--sl-ink3);font-weight:700}
 .u-bar-nav{display:flex;gap:.5rem;visibility:hidden;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s,transform .3s var(--sl-ease)}
 .u-bar.show-cta .u-bar-nav{visibility:visible;opacity:1;transform:none;pointer-events:auto}
 body:not([data-screen=home]) .u-bar-nav{display:none}
