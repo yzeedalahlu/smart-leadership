@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!-- مشاهد الحركة — فيديو Microsoft Power Automate (للمديرة والإدارية). المحتوى من الكتيب الإلكتروني فقط.
+     كل مشهد قسم مستقل يُعرض بـ ?s=<id>، ويُقاد زمنه إطارًا بإطار عبر setT(ثوانٍ). -->
+<style>
+@font-face{font-family:T;src:url(fonts/Tajawal-Medium.woff);font-weight:500}
+@font-face{font-family:T;src:url(fonts/Tajawal-Bold.woff);font-weight:700}
+@font-face{font-family:T;src:url(fonts/Tajawal-ExtraBold.woff);font-weight:800}
+@font-face{font-family:M;src:url(fonts/ElMessiri-Variable.woff);font-weight:400 700}
+:root{--ivory:#F7F3EB;--paper:#FFFDF8;--petrol:#0E4A52;--petrol-d:#082F36;--teal:#1F8A86;--teal-l:#5FD0C4;--mint:#DCF1ED;--gold:#C9A45C;--gold-l:#F2E2BA;--sand:#F0E4CA;--coral:#E07A5F;--ink:#12343A;--muted:#5B7479}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;font-family:T;color:var(--ink);background:#000}
+section{position:absolute;inset:0;display:none;overflow:hidden}
+section.on{display:block}
+.abs{position:absolute}
+.lat{font-family:T;direction:ltr;unicode-bidi:isolate}
+.M{font-family:M}
+/* ---------- حركات ---------- */
+@keyframes fu{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes fd{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes out{to{opacity:0}}
+@keyframes outU{to{opacity:0;transform:translateY(-40px)}}
+@keyframes sc{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes wipeL{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipeR{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipeU{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinR{to{transform:rotate(-360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+@keyframes slideR{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@keyframes under{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes shimmer{from{background-position:0 0}to{background-position:-400px 0}}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+/* ---------- خلفيات ---------- */
+.bg-dark{position:absolute;inset:0;background:radial-gradient(900px 700px at 25% 45%,rgba(31,138,134,.45),transparent 70%),radial-gradient(800px 600px at 90% 100%,rgba(201,164,92,.18),transparent 70%),linear-gradient(140deg,#06262C,#0C4049 55%,#072B32)}
+.bg-light{position:absolute;inset:0;background:linear-gradient(160deg,#FBF8F1,#F4EEE2)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px)}
+.grain{position:absolute;inset:0;opacity:.07;background-image:radial-gradient(rgba(14,74,82,.9) 1px,transparent 1.2px);background-size:22px 22px}
+.stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#F2E2BA;animation:twinkle 2.6s ease-in-out infinite}
+/* ---------- عناصر مشتركة ---------- */
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8FF0E4,#25A59D 45%,#0E5F66 80%);box-shadow:0 0 0 14px rgba(95,208,196,.12),0 0 90px rgba(95,208,196,.55),inset 0 -14px 40px rgba(0,0,0,.25)}
+.halo{position:absolute;border-radius:50%;border:3px solid rgba(95,208,196,.6)}
+.eyebrow{font-weight:800;font-size:30px;color:var(--teal);letter-spacing:.3px}
+.dark .eyebrow{color:var(--gold-l)}
+.card{background:#fff;border-radius:30px;box-shadow:0 30px 70px rgba(14,74,82,.14),0 2px 0 rgba(255,255,255,.8) inset;border:1px solid rgba(14,74,82,.08)}
+.icon{display:grid;place-items:center;border-radius:24px}
+svg{overflow:visible}
+</style></head>
+<style>
+.node{position:absolute;width:420px;padding:30px 34px;border-radius:30px;background:#fff;box-shadow:0 26px 60px rgba(14,74,82,.16);border:1px solid rgba(14,74,82,.08);text-align:center}
+.node .ic{width:96px;height:96px;margin:0 auto 18px;border-radius:28px;display:grid;place-items:center}
+.node b{display:block;font-family:M;font-size:44px;font-weight:700}
+.node small{display:block;margin-top:10px;font-size:28px;font-weight:700;color:var(--muted);line-height:1.4}
+.tag{position:absolute;padding:10px 24px;border-radius:24px;color:#fff;font-size:28px;font-weight:800;white-space:nowrap;box-shadow:0 12px 26px rgba(0,0,0,.18)}
+.arrow{position:absolute;height:8px;border-radius:4px;background:linear-gradient(270deg,#1F8A86,#5FD0C4);transform-origin:right}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:24px;background:#fff;border:2px solid rgba(14,74,82,.14);font-size:28px;font-weight:800;box-shadow:0 10px 24px rgba(14,74,82,.1)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes travel{0%{transform:translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(var(--d));opacity:0}}
+</style>
+<body>
+
+<!-- =========================================================== المقدمة (12.2 ث) -->
+<section id="intro" class="dark">
+  <div class="bg-dark"></div><div class="stars" id="stars"></div>
+  <div class="abs" style="inset:0;animation:out .45s ease 1.5s both">
+    <svg class="abs" style="left:885px;top:250px" width="150" height="150" viewBox="0 0 150 150">
+      <circle cx="75" cy="75" r="66" fill="none" stroke="#C9A45C" stroke-width="7" stroke-dasharray="415" stroke-dashoffset="415" style="animation:draw .9s ease .05s both" transform="rotate(-90 75 75)"/>
+      <circle cx="75" cy="75" r="40" fill="none" stroke="#F2E2BA" stroke-width="10" style="animation:pop .5s ease .5s both;transform-origin:75px 75px"/>
+      <circle cx="75" cy="75" r="18" fill="#C9A45C" style="animation:pop .5s ease .7s both;transform-origin:75px 75px"/>
+    </svg>
+    <div class="abs M" style="top:440px;left:0;right:0;text-align:center;font-size:96px;font-weight:700;color:#fff;animation:wipeL .8s cubic-bezier(.2,.8,.2,1) .3s both">مبادرة القيادة الذكية</div>
+    <div class="abs" style="top:600px;left:0;right:0;text-align:center;font-size:44px;font-weight:700;color:var(--gold-l);animation:fu .6s ease .75s both">إعداد المبادرة وتنفيذها: مديرة المدرسة <b style="color:#fff;font-weight:800">أ. هيفاء خالد الثبيتي</b></div>
+  </div>
+  <div class="abs" style="left:760px;top:0;right:0;bottom:0;background:linear-gradient(160deg,#FFFDF8,#F1F6F3);clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);animation:wipeL .75s cubic-bezier(.7,0,.2,1) 1.5s both;box-shadow:-30px 0 80px rgba(0,0,0,.35)">
+    <div class="blob" style="width:520px;height:520px;right:-120px;top:-100px;background:#CFE0F7;opacity:.9"></div>
+    <div class="blob" style="width:460px;height:420px;left:160px;bottom:-160px;background:#FBE3B4;opacity:.85"></div>
+    <div class="grain"></div>
+    <div class="abs" style="right:100px;top:140px;width:1020px;text-align:right">
+      <div class="eyebrow" style="color:var(--teal);animation:fu .5s ease 1.95s both">للمديرة والإدارية</div>
+      <div class="lat" style="margin-top:14px;font-size:46px;font-weight:700;color:#5B7479;text-align:right;animation:fu .5s ease 1.4s both">Microsoft</div>
+      <div class="lat" style="font-size:118px;font-weight:800;line-height:1.05;white-space:nowrap;text-align:right;background:linear-gradient(90deg,#0E4A52,#1F8A86 50%,#2F6FBF);-webkit-background-clip:text;color:transparent;animation:wipeR .9s cubic-bezier(.2,.8,.2,1) 2.1s both">Power Automate</div>
+      <div class="M" style="margin-top:30px;font-size:66px;font-weight:700;line-height:1.3;color:var(--ink)">
+        <span style="display:inline-block;animation:fu .5s ease 3.4s both">المهام</span> <span style="display:inline-block;animation:fu .5s ease 4.3s both">المتكررة</span>
+        <span style="display:inline-block;position:relative;animation:fu .5s ease 5.4s both">تلقائيًا<i class="abs" style="left:0;right:0;bottom:6px;height:16px;background:rgba(95,208,196,.55);border-radius:8px;z-index:-1;transform-origin:right;animation:under .6s ease 5.8s both"></i></span>
+      </div>
+      <div class="abs" style="right:0;top:600px;width:980px;display:flex;align-items:center;gap:26px;padding:26px 34px;border-radius:28px;background:#fff;border:2.5px solid var(--gold);box-shadow:0 24px 60px rgba(14,74,82,.16);animation:pop .7s ease 8.3s both">
+        <div class="icon" style="flex:none;width:84px;height:84px;background:linear-gradient(145deg,#C9A45C,#E6CB8C)"><svg width="50" height="50" viewBox="0 0 50 50"><path d="M25 6 3 17l22 11 22-11z" fill="#fff"/><path d="M11 23v11c0 4 6.5 8 14 8s14-4 14-8V23L25 30z" fill="#fff" opacity=".9"/><path d="M45 17v14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+        <div style="font-size:38px;font-weight:800;line-height:1.4">تطبيقات رقمية يمكن توظيفها في<br><span style="color:var(--teal)">البيئة التعليمية لمنصة مدرستي</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- الجانب الداكن: تدفق مصغّر حيّ -->
+  <div class="abs" style="left:0;top:0;width:760px;height:1080px;animation:fi .5s ease 1.9s both">
+    <div class="abs" style="left:90px;top:190px;width:560px;height:460px;border-radius:30px;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.4);background-image:radial-gradient(#D6DEE0 1.5px,transparent 1.6px);background-size:26px 26px;animation:sc .6s ease 2.0s both;overflow:hidden">
+      <div class="mn" style="top:40px;animation:pop .45s ease 2.5s both"><i style="background:#2F6FBF">⏰</i>كل أحد 7:00</div>
+      <div class="abs" style="left:276px;top:128px;width:8px;height:56px;background:#9FB3B5;border-radius:4px;transform-origin:top;animation:wipeU .3s ease 2.9s both"></div>
+      <div class="mn" style="top:190px;animation:pop .45s ease 3.1s both"><i style="background:#1F8A86">✉</i>رسالة تذكير</div>
+      <div class="abs" style="left:276px;top:278px;width:8px;height:56px;background:#9FB3B5;border-radius:4px;animation:wipeU .3s ease 3.5s both"></div>
+      <div class="mn" style="top:340px;animation:pop .45s ease 3.7s both"><i style="background:#C9A45C">✓</i>وصل في موعده</div>
+    </div>
+    <div class="abs" style="left:40px;width:680px;top:790px;text-align:center;animation:fu .6s ease 2.6s both">
+      <div class="M" style="font-size:54px;font-weight:700;color:#fff">مبادرة القيادة الذكية</div>
+      <div style="margin-top:10px;font-size:30px;font-weight:700;color:var(--gold-l);line-height:1.45">إعداد المبادرة وتنفيذها<br><span style="color:#fff;font-size:34px">مديرة المدرسة أ. هيفاء خالد الثبيتي</span></div>
+    </div>
+  </div>
+  <div class="abs" style="inset:0;background:linear-gradient(160deg,#FBF8F1,#EEF5F3);animation:wipeL .5s cubic-bezier(.7,0,.2,1) 11.7s both"></div>
+  <style>#intro .mn{position:absolute;left:60px;width:440px;height:88px;border-radius:22px;background:#fff;border:2px solid #DCE5E6;box-shadow:0 10px 22px rgba(0,0,0,.1);display:flex;align-items:center;gap:18px;padding:0 22px;font-size:32px;font-weight:800;color:#12343A}
+  #intro .mn i{font-style:normal;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:30px}</style>
+</section>
+
+<!-- =========================================================== كيف يعمل (9.4 ث) -->
+<section id="how">
+  <div class="bg-light"></div>
+  <div class="blob" style="width:700px;height:520px;left:-120px;top:-120px;background:#DCEBF7;opacity:.9"></div>
+  <div class="blob" style="width:600px;height:460px;right:-100px;bottom:-140px;background:#DDF0EC;opacity:.95"></div>
+  <div class="grain"></div>
+  <div class="abs" style="top:120px;left:0;right:0;text-align:center;animation:fd .5s ease .05s both">
+    <div class="eyebrow">كيف يعمل؟</div>
+    <div class="M" style="font-size:58px;font-weight:700">تحدّدين <span style="color:var(--teal)">مرة واحدة</span>… ويتولى التنفيذ في كل مرة</div>
+  </div>
+  <div class="node" style="right:150px;top:340px;animation:fu .5s ease 1.3s both"><div class="ic" style="background:#E3EEFB"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="30" r="20" fill="none" stroke="#2F6FBF" stroke-width="5"/><path d="M28 18v12l8 6" stroke="#2F6FBF" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div><b>حدث أو موعد</b><small>كل يوم أحد 7:00 صباحًا</small></div>
+  <div class="arrow" style="right:590px;top:520px;width:150px;animation:grow .35s ease 2.9s both"></div>
+  <div class="node" style="right:750px;top:340px;animation:fu .5s ease 3.1s both"><div class="ic" style="background:#DCF1ED"><svg width="56" height="56" viewBox="0 0 56 56"><rect x="6" y="12" width="44" height="32" rx="6" fill="none" stroke="#1F8A86" stroke-width="5"/><path d="M8 15l20 15 20-15" fill="none" stroke="#1F8A86" stroke-width="5"/></svg></div><b>إجراء تلقائي</b><small>إرسال رسالة تذكير إلى الفريق</small></div>
+  <div class="arrow" style="right:1190px;top:520px;width:150px;animation:grow .35s ease 4.3s both"></div>
+  <div class="node" style="right:1350px;top:340px;width:420px;animation:fu .5s ease 4.5s both"><div class="ic" style="background:#F5ECD8"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="none" stroke="#A9823A" stroke-width="5"/><path d="M17 29l8 8 15-17" fill="none" stroke="#A9823A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>نتيجة</b><small>يصل التذكير إلى الجميع في موعده</small></div>
+  <div class="tag" style="right:255px;top:290px;background:#2F6FBF;animation:pop .45s ease 5.0s both">المشغّل <span class="lat">Trigger</span></div>
+  <div class="tag" style="right:860px;top:290px;background:#1F8A86;animation:pop .45s ease 6.4s both">الإجراء <span class="lat">Action</span></div>
+  <div class="abs" style="left:140px;right:140px;top:700px;height:90px;border:4px dashed rgba(14,74,82,.35);border-top:0;border-radius:0 0 40px 40px;animation:fi .4s ease 6.9s both"></div>
+  <div class="abs" style="left:0;right:0;text-align:center;top:766px;animation:pop .45s ease 7.0s both"><span class="tag" style="position:static;display:inline-block;background:#0E4A52">التدفق <span class="lat">Flow</span>: مشغّل يتبعه إجراء</span></div>
+  <div class="abs" style="left:0;right:0;top:905px;text-align:center;animation:fu .5s ease 7.4s both"><span class="chip">⏱ توفير الوقت</span>&nbsp;&nbsp;&nbsp;<span class="chip">🔔 تقليل النسيان والأخطاء اليدوية</span></div>
+</section>
+
+<!-- =========================================================== المزايا (13.4 ث) -->
+<section id="feat">
+  <div class="bg-light"></div>
+  <div class="blob" style="width:700px;height:600px;left:200px;top:200px;background:#DCEBF7;opacity:.9"></div>
+  <div class="blob" style="width:500px;height:400px;right:-100px;top:-100px;background:#FBE6BE;opacity:.8"></div>
+  <div class="grain"></div>
+  <div class="abs" style="right:110px;top:112px;animation:fd .5s ease .05s both;text-align:right">
+    <div class="eyebrow">المزايا كما وردت في الكتيب</div>
+    <div class="M" style="font-size:52px;font-weight:700">ست مزايا</div>
+  </div>
+  <div class="abs" id="flist" style="right:90px;top:250px;width:560px"></div>
+  <div class="card abs" style="left:90px;top:150px;width:1100px;height:640px;overflow:hidden;animation:sc .6s ease .1s both"><div class="abs" id="fstage" style="inset:0"></div></div>
+  <div class="abs" id="fcap" style="left:90px;top:822px;width:1100px;height:130px"></div>
+</section>
+
+<!-- =========================================================== لكل دور فائدته (7.6 ث) -->
+<section id="roles">
+  <div class="bg-light"></div>
+  <div class="blob" style="width:640px;height:520px;right:-120px;top:-100px;background:#F3E2BC;opacity:.85"></div>
+  <div class="blob" style="width:640px;height:520px;left:-120px;bottom:-140px;background:#DDF0EC;opacity:.95"></div>
+  <div class="grain"></div>
+  <div class="abs" style="top:120px;left:0;right:0;text-align:center;animation:fd .5s ease .05s both">
+    <div class="eyebrow">مثالان من الكتيب</div>
+    <div class="M" style="font-size:60px;font-weight:700">لكل دور <span style="color:var(--teal)">أتمتته</span></div>
+  </div>
+  <div class="rc abs" style="right:150px;animation:fu .6s cubic-bezier(.2,.8,.2,1) .7s both">
+    <span class="k" style="background:#C9A45C">المديرة</span>
+    <div class="row"><div class="ri" style="background:#F5ECD8"><svg width="60" height="60" viewBox="0 0 60 60"><rect x="8" y="12" width="44" height="40" rx="6" fill="none" stroke="#A9823A" stroke-width="5"/><path d="M8 24h44M20 6v12M40 6v12" stroke="#A9823A" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="38" r="5" fill="#A9823A"/></svg></div>
+    <p>تذكير دوري بمواعيد<br>تسليم تقارير الأقسام</p></div>
+    <div class="ben" style="animation:pop .45s ease 2.2s both">✓ لا يتأخر موعد بسبب النسيان</div>
+  </div>
+  <div class="rc abs" style="left:150px;animation:fu .6s cubic-bezier(.2,.8,.2,1) 4.4s both">
+    <span class="k" style="background:#1F8A86">الإدارية</span>
+    <div class="row"><div class="ri" style="background:#DCF1ED"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M30 8c-9 0-15 6-15 15v10l-5 7h40l-5-7V23c0-9-6-15-15-15z" fill="none" stroke="#1F8A86" stroke-width="5" stroke-linejoin="round"/><path d="M24 46a6 6 0 0 0 12 0" fill="none" stroke="#1F8A86" stroke-width="5"/></svg></div>
+    <p>إشعار المسؤولة عند<br>وصول طلب إداري جديد</p></div>
+    <div class="ben" style="animation:pop .45s ease 5.8s both">✓ استجابة أسرع للطلبات</div>
+  </div>
+  <style>
+   #roles .rc{top:300px;width:760px;height:520px;border-radius:40px;background:#fff;box-shadow:0 30px 70px rgba(14,74,82,.14);border:1px solid rgba(14,74,82,.08);padding:44px 50px}
+   #roles .k{display:inline-block;padding:10px 34px;border-radius:30px;color:#fff;font-size:34px;font-weight:800}
+   #roles .row{display:flex;align-items:center;gap:30px;margin-top:44px;white-space:nowrap}
+   #roles .ri{flex:none;width:130px;height:130px;border-radius:34px;display:grid;place-items:center}
+   #roles p{font-family:M;font-size:42px;font-weight:700;line-height:1.45}
+   #roles .ben{position:absolute;left:50px;right:50px;bottom:44px;padding:20px 28px;border-radius:24px;background:#F4F8F7;font-size:32px;font-weight:800;color:#1F6E6A}
+  </style>
+</section>
+
+<!-- =========================================================== الاختبار وسجل التشغيل (4.6 ث) -->
+<section id="test">
+  <div class="bg-light"></div>
+  <div class="blob" style="width:640px;height:520px;right:-120px;bottom:-140px;background:#DCEBF7;opacity:.9"></div>
+  <div class="grain"></div>
+  <div class="abs" style="top:120px;left:0;right:0;text-align:center;animation:fd .5s ease .05s both">
+    <div class="eyebrow">قبل التفعيل للفريق</div>
+    <div class="M" style="font-size:58px;font-weight:700">اختبري على نفسكِ، ثم راجعي <span style="color:var(--teal)">سجل التشغيل</span></div>
+  </div>
+  <div class="tc abs" style="right:150px;animation:fu .5s ease .2s both">
+    <div class="ht">① تجربة: الرسالة تصل إليكِ أولًا</div>
+    <div class="msg" style="animation:slideL .45s ease .7s both"><i>✉</i><div><b>تذكير أسبوعي بالتكليفات</b><small>المستلم: أنتِ فقط</small></div></div>
+  </div>
+  <div class="tc abs" style="left:150px;animation:fu .5s ease 1.4s both">
+    <div class="ht">② سجل التشغيل</div>
+    <div class="run" style="animation:slideR .35s ease 1.9s both"><i style="background:#2FA37A">✓</i>نجح التشغيل</div>
+    <div class="run" style="animation:slideR .35s ease 2.3s both"><i style="background:#D6453D">!</i>تعثّر: افتحي الخطوة، وتحققي من الاتصال أو المستلم أو الصلاحية</div>
+  </div>
+  <div class="abs" style="left:0;right:0;top:880px;text-align:center;font-size:26px;font-weight:700;color:var(--muted);animation:fi .4s ease .6s both">رسم توضيحي للفكرة، وليس واجهة التطبيق</div>
+  <style>
+   #test .tc{top:300px;width:760px;height:520px;border-radius:40px;background:#fff;box-shadow:0 30px 70px rgba(14,74,82,.14);border:1px solid rgba(14,74,82,.08);padding:44px 46px}
+   #test .ht{font-family:M;font-size:40px;font-weight:700;margin-bottom:34px}
+   #test .msg{display:flex;align-items:center;gap:24px;padding:26px;border-radius:26px;background:#F4F8F7;border:2px solid #CFE3DF}
+   #test .msg i{font-style:normal;width:90px;height:90px;border-radius:24px;background:#1F8A86;color:#fff;display:grid;place-items:center;font-size:46px}
+   #test .msg b{display:block;font-size:36px;font-weight:800}#test .msg small{display:block;font-size:28px;font-weight:700;color:var(--muted);margin-top:6px}
+   #test .run{display:flex;align-items:center;gap:20px;padding:20px 22px;border-radius:22px;background:#F7F9F9;margin-bottom:18px;font-size:29px;font-weight:800;line-height:1.35}
+   #test .run i{flex:none;font-style:normal;width:56px;height:56px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:30px}
+  </style>
+</section>
+
+<!-- =========================================================== الحالة التطبيقية (8.0 ث) -->
+<section id="case">
+  <div class="bg-dark"></div><div class="stars" id="stars3"></div>
+  <div class="abs" style="top:110px;left:0;right:0;text-align:center;animation:fd .5s ease .05s both">
+    <div class="eyebrow">الحالة التطبيقية · للمديرة والإدارية</div>
+    <div class="M" style="font-size:66px;font-weight:700;color:#fff">تذكير أسبوعي بالتكليفات</div>
+  </div>
+  <div class="abs" style="left:0;right:0;top:300px;display:flex;justify-content:center;gap:34px;direction:rtl">
+    <div class="wk" style="animation:fu .45s ease .5s both"><b>الأحد</b><span>7:00</span><i style="animation:pop .4s ease 1.3s both">✉</i></div>
+    <div class="wk" style="animation:fu .45s ease .65s both"><b>الأحد</b><span>7:00</span><i style="animation:pop .4s ease 2.0s both">✉</i></div>
+    <div class="wk" style="animation:fu .45s ease .8s both"><b>الأحد</b><span>7:00</span><i style="animation:pop .4s ease 2.7s both">✉</i></div>
+    <div class="wk" style="animation:fu .45s ease .95s both"><b>الأحد</b><span>7:00</span><i style="animation:pop .4s ease 3.4s both">✉</i></div>
+  </div>
+  <div class="abs" style="left:0;right:0;top:600px;display:flex;justify-content:center;gap:22px;animation:fu .5s ease 1.6s both">
+    <span class="cs">تدفق مجدول: كل أحد 7:00 صباحًا</span><span class="cs">إجراء: رسالة في <span class="lat">Teams</span> أو بريد</span><span class="cs">تجربة على نفسكِ، ثم تفعيله للفريق</span>
+  </div>
+  <div class="abs" style="left:460px;right:460px;top:760px;padding:28px 40px;border-radius:30px;background:linear-gradient(150deg,#C9A45C,#9C7A35);color:#fff;text-align:center;box-shadow:0 26px 60px rgba(0,0,0,.35);animation:pop .55s ease 4.4s both">
+    <div class="M" style="font-size:46px;font-weight:700">تبقى المتابعة والقرار للمسؤولة</div>
+  </div>
+  <style>
+   #case .wk{position:relative;width:250px;height:220px;border-radius:30px;background:rgba(255,255,255,.95);box-shadow:0 24px 50px rgba(0,0,0,.35);text-align:center;padding-top:36px}
+   #case .wk b{display:block;font-family:M;font-size:46px;font-weight:700;color:#0E4A52}
+   #case .wk span{display:block;font-size:38px;font-weight:800;color:#1F8A86;margin-top:6px}
+   #case .wk i{position:absolute;left:-18px;top:-22px;font-style:normal;width:72px;height:72px;border-radius:50%;background:#2FA37A;color:#fff;display:grid;place-items:center;font-size:36px;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+   #case .cs{padding:16px 28px;border-radius:26px;background:rgba(255,255,255,.12);border:2px solid rgba(242,226,186,.45);color:#fff;font-size:30px;font-weight:800}
+  </style>
+</section>
+
+<!-- =========================================================== الاستخدام الآمن (6.6 ث) -->
+<section id="safe">
+  <div class="bg-light"></div>
+  <div class="blob" style="width:700px;height:500px;left:-150px;bottom:-100px;background:#DDF0EC;opacity:.95"></div>
+  <div class="blob" style="width:600px;height:500px;right:-100px;top:-60px;background:#F8DCC9;opacity:.85"></div>
+  <div class="abs" style="top:118px;left:0;right:0;text-align:center;animation:fd .5s ease .05s both">
+    <div class="eyebrow">الخصوصية والاستخدام الآمن</div>
+    <div class="M" style="font-size:64px;font-weight:700">قبل <span style="color:var(--teal)">التفعيل</span></div>
+  </div>
+  <div class="sf abs" style="right:110px;animation:fu .55s cubic-bezier(.2,.8,.2,1) .2s both"><div class="si" style="background:#DCF1ED">👥</div><b>راجعي قائمة المستلمين</b><small>قبل التفعيل</small></div>
+  <div class="sf abs" style="right:705px;animation:fu .55s cubic-bezier(.2,.8,.2,1) 1.4s both"><div class="si" style="background:#FBE1DC">🛡</div><b>لا بيانات للطالبات</b><small>ولا معلومات حساسة عبر تدفقات تصل إلى عدد كبير</small></div>
+  <div class="sf abs" style="right:1300px;animation:fu .55s cubic-bezier(.2,.8,.2,1) 3.5s both"><div class="si" style="background:#E3EEFB">🔌</div><b>الموصلات المسموحة</b><small>في الجهة التعليمية، وبعضها يحتاج ترخيصًا إضافيًا</small></div>
+  <div class="abs" style="left:0;right:0;top:880px;text-align:center;animation:pop .5s ease 4.9s both">
+    <span class="chip">القرار بشري دائمًا؛ فلا تُستخدم الأتمتة لاتخاذ القرارات الحساسة</span>
+  </div>
+  <style>
+   #safe .sf{top:290px;width:540px;height:520px;border-radius:36px;background:#fff;box-shadow:0 30px 70px rgba(14,74,82,.14);border:1px solid rgba(14,74,82,.08);text-align:center;padding:50px 40px}
+   #safe .si{width:130px;height:130px;margin:0 auto 34px;border-radius:36px;display:grid;place-items:center;font-size:64px}
+   #safe .sf b{display:block;font-family:M;font-size:46px;font-weight:700;line-height:1.3}
+   #safe .sf small{display:block;font-size:30px;font-weight:700;color:var(--muted);margin-top:16px;line-height:1.45}
+  </style>
+</section>
+<!-- =========================================================== الختام (8.2 ث) -->
+<section id="finale">
+  <div class="bg-light"></div>
+  <div class="blob" style="width:700px;height:500px;left:-150px;bottom:-100px;background:#DDF0EC;opacity:.95"></div>
+  <div class="blob" style="width:600px;height:500px;right:-100px;top:-60px;background:#F3E2BC;opacity:.85"></div>
+  <div class="abs" style="inset:0;animation:out .4s ease 5.3s both">
+    <div class="abs" style="top:150px;left:0;right:0;text-align:center;animation:fd .5s ease .1s both">
+      <div class="eyebrow">الخطوة التالية في منصة المبادرة</div>
+      <div class="M" style="font-size:66px;font-weight:700">طبّقي، ثم اختبري معرفتكِ</div>
+    </div>
+    <div class="cta abs" style="right:200px;animation:fu .6s cubic-bezier(.2,.8,.2,1) .3s both;background:linear-gradient(150deg,#1F8A86,#0E4A52)">
+      <div class="ci"><svg width="80" height="80" viewBox="0 0 80 80"><rect x="10" y="12" width="60" height="48" rx="8" fill="none" stroke="#fff" stroke-width="5"/><circle cx="26" cy="36" r="7" fill="#FBD38D"/><path d="M33 36h12" stroke="#fff" stroke-width="4"/><circle cx="52" cy="36" r="7" fill="#A7CDF0"/><path d="M40 60v10M28 70h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
+      <div><b>النشاط التطبيقي</b><small>طبّقي ما تعلمتِه في تدفق بسيط</small></div><div class="go">←</div>
+    </div>
+    <div class="cta abs" style="left:200px;animation:fu .6s cubic-bezier(.2,.8,.2,1) 2.1s both;background:linear-gradient(150deg,#C9A45C,#9C7A35)">
+      <div class="ci"><svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="none" stroke="#fff" stroke-width="5"/><path d="M26 41l10 10 19-21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><b>اختبار المعرفة</b><small>اختبري فهمكِ لما تعلمتِه</small></div><div class="go">←</div>
+    </div>
+  </div>
+  <div class="abs" style="inset:0;animation:wipeU .6s cubic-bezier(.7,0,.2,1) 5.3s both">
+    <div class="bg-dark"></div><div class="stars" id="stars2"></div>
+    <svg class="abs" style="left:900px;top:150px" width="120" height="120" viewBox="0 0 150 150">
+      <circle cx="75" cy="75" r="66" fill="none" stroke="#C9A45C" stroke-width="7" stroke-dasharray="415" stroke-dashoffset="415" style="animation:draw .8s ease 5.6s both" transform="rotate(-90 75 75)"/>
+      <circle cx="75" cy="75" r="40" fill="none" stroke="#F2E2BA" stroke-width="10" style="animation:pop .5s ease 5.9s both;transform-origin:75px 75px"/>
+      <circle cx="75" cy="75" r="18" fill="#C9A45C" style="animation:pop .5s ease 6.0s both;transform-origin:75px 75px"/>
+    </svg>
+    <div class="abs M" style="top:330px;left:0;right:0;text-align:center;font-size:110px;font-weight:700;color:#fff;animation:wipeL .7s cubic-bezier(.2,.8,.2,1) 5.7s both">مبادرة القيادة الذكية</div>
+    <div class="abs" style="top:520px;left:560px;right:560px;height:4px;background:linear-gradient(90deg,transparent,#C9A45C,transparent);animation:under .6s ease 6.1s both"></div>
+    <div class="abs" style="top:560px;left:0;right:0;text-align:center;font-size:50px;font-weight:700;color:var(--gold-l);animation:fu .5s ease 6.2s both">إعداد المبادرة وتنفيذها: مديرة المدرسة <b style="color:#fff;font-weight:800">أ. هيفاء خالد الثبيتي</b></div>
+    <div class="abs" style="top:700px;left:0;right:0;text-align:center;font-size:32px;font-weight:700;color:rgba(255,255,255,.78);animation:fi .5s ease 6.6s both"><span class="lat">Microsoft Power Automate</span> · للمديرة والإدارية</div>
+  </div>
+  <style>
+   #finale .cta{top:400px;width:700px;height:330px;border-radius:40px;color:#fff;padding:46px 50px;box-shadow:0 34px 70px rgba(14,74,82,.3);display:flex;flex-direction:column;gap:26px}
+   #finale .ci{width:120px;height:120px;border-radius:32px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+   #finale .cta b{display:block;font-family:M;font-size:58px;font-weight:700}
+   #finale .cta small{display:block;font-size:30px;font-weight:700;opacity:.9;margin-top:6px}
+   #finale .go{position:absolute;left:50px;bottom:50px;width:76px;height:76px;border-radius:50%;background:#fff;color:#0E4A52;display:grid;place-items:center;font-size:44px;font-weight:800;animation:nudge 1.2s ease-in-out infinite}
+   @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-10px)}}
+  </style>
+</section>
+
+<script>
+function stars(id,n,seed){const el=document.getElementById(id);let s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280;
+ for(let i=0;i<n;i++){const d=document.createElement('i');d.style.left=(r()*1920)+'px';d.style.top=(r()*1080)+'px';const z=2+r()*4;d.style.width=d.style.height=z+'px';d.style.animationDelay=(-r()*3)+'s';el.appendChild(d);}}
+stars('stars',70,7);stars('stars2',70,11);stars('stars3',60,5);
+const F=[['ثلاثة أنواع من التدفقات','تلقائي يبدأ بحدث، وفوري يبدأ بضغطة زر، ومجدول يعمل في موعد محدد'],['القوالب الجاهزة','سيناريوهات شائعة يمكن البدء منها ثم تعديلها'],['الموصلات','ربط تطبيقات Microsoft 365: Outlook و Teams و SharePoint و Lists'],
+['الإنشاء بالوصف','إنشاء التدفق بوصفه بلغة طبيعية عبر Copilot عند توفره في الحساب'],['سجل التشغيل','يوضح نجاح كل تشغيل أو سبب تعثره'],['تطبيق الجوال','لتشغيل التدفقات الفورية ومتابعتها من الهاتف']];
+const FS=[1.48,6.56,8.08,9.24,10.68,12.08],FE=13.4;
+const COL=['#2F6FBF','#7A5BB5','#1F8A86','#D9783D','#2FA37A','#0E6E7A'];
+const ART=[
+`<div class="ill"><div class="ty" style="left:620px;--d:2.3s"><i style="background:#E3EEFB;color:#2F6FBF">⚡</i><b>تلقائي</b><small>يبدأ بحدث</small></div><div class="ty" style="left:330px;--d:3.3s"><i style="background:#DCF1ED;color:#1F8A86">👆</i><b>فوري</b><small>بضغطة زر</small></div><div class="ty" style="left:40px;--d:4.1s"><i style="background:#F5ECD8;color:#A9823A">⏰</i><b>مجدول</b><small>في موعد محدد</small></div></div>`,
+`<div class="ill"><div class="tpl" style="left:120px;top:110px;--t2:.05s;transform:rotate(-6deg)"><i></i><i></i><i style="width:60%"></i></div><div class="tpl" style="left:330px;top:80px;--t2:.2s"><i></i><i style="width:70%"></i><i></i></div><div class="tpl" style="left:540px;top:110px;--t2:.35s;transform:rotate(6deg)"><i style="width:80%"></i><i></i><i></i></div><div class="tl2">ابدئي من قالب، ثم عدّليه</div></div>`,
+`<div class="ill"><div class="hub">⚙</div><div class="cn" style="left:80px;top:60px;--t2:.2s">Outlook</div><div class="cn" style="left:620px;top:60px;--t2:.35s">Teams</div><div class="cn" style="left:80px;top:360px;--t2:.5s">SharePoint</div><div class="cn" style="left:620px;top:360px;--t2:.65s">Lists</div><svg style="left:0;top:0" width="900" height="520"><g stroke="#1F8A86" stroke-width="6" stroke-dasharray="10 10" class="cl"><path d="M450 260 L230 110"/><path d="M450 260 L700 110"/><path d="M450 260 L230 410"/><path d="M450 260 L700 410"/></g></svg></div>`,
+`<div class="ill"><div class="bub">«ذكّري الفريق كل أحد بالتكليفات»</div><div class="mini" style="top:250px;--t2:.6s">⏰ موعد</div><div class="mini" style="top:340px;--t2:.8s">✉ رسالة</div><div class="nt">عند توفره في الحساب</div></div>`,
+`<div class="ill"><div class="rl" style="top:70px;--t2:.1s"><i style="background:#2FA37A">✓</i>تشغيل ناجح</div><div class="rl" style="top:180px;--t2:.25s"><i style="background:#2FA37A">✓</i>تشغيل ناجح</div><div class="rl" style="top:290px;--t2:.4s"><i style="background:#D6453D">!</i>تعثّر — يوضح سبب التعثر</div></div>`,
+`<div class="ill"><div class="ph2"><div class="scr"><div class="btn">▶ تشغيل</div></div></div></div>`];
+const list=document.getElementById('flist'),stage=document.getElementById('fstage'),cap=document.getElementById('fcap');
+F.forEach((f,i)=>{const t=FS[i],e=(i<5?FS[i+1]:FE),DT=e-t;
+ const r=document.createElement('div');r.className='li';r.innerHTML=`<span class="n">${i+1}</span><span class="tx">${f[0]}</span><span class="ck">✓</span>`;
+ r.style.animation=`slideL .4s ease ${.15+i*.08}s both`;r.style.setProperty('--c',COL[i]);
+ r.querySelector('.n').style.animation=`hl ${DT}s linear ${t}s both`;r.querySelector('.tx').style.animation=`hlt ${DT}s linear ${t}s both`;r.querySelector('.ck').style.animation=`pop .3s ease ${e-.1}s both`;
+ list.appendChild(r);
+ const a=document.createElement('div');a.className='art';a.innerHTML=ART[i];a.style.setProperty('--t',t+'s');a.style.setProperty('--c',COL[i]);
+ a.style.animation=`sc .45s cubic-bezier(.2,.8,.2,1) ${t}s both`+(i<5?`, outU .3s ease ${e-.25}s forwards`:'');
+ a.style.background=`radial-gradient(500px 360px at 50% 50%, ${COL[i]}22, transparent 70%)`;stage.appendChild(a);
+ const c=document.createElement('div');c.className='cap';c.innerHTML=`<b style="color:${COL[i]}">${f[0]}</b><span>${f[1].replace(/(Microsoft 365|Outlook|Teams|SharePoint|Lists|Copilot)/g,'<span class=lat>$1</span>')}</span>`;
+ c.style.animation=`fu .4s ease ${t+.1}s both`+(i<5?`, out .25s ease ${e-.2}s forwards`:'');cap.appendChild(c);
+});
+function setT(t){document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000;});}
+const sid=new URLSearchParams(location.search).get('s');if(sid)document.getElementById(sid).classList.add('on');
+</script>
+<style>
+#flist .li{display:flex;align-items:center;gap:18px;height:100px;font-size:30px;font-weight:800;color:#8CA0A3;white-space:nowrap}
+#flist .n{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#E8EEEE;color:#8CA0A3;font-size:28px}
+#flist .ck{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:24px}
+@keyframes hl{0%{background:#E8EEEE;color:#8CA0A3}6%,100%{background:var(--c);color:#fff;transform:scale(1.12)}}
+@keyframes hlt{0%{color:#8CA0A3}6%,94%{color:var(--c);font-size:33px}100%{color:#12343A}}
+#fstage .art{position:absolute;inset:0;display:grid;place-items:center}
+#fcap .cap{position:absolute;inset:0;display:flex;align-items:baseline;gap:22px;justify-content:flex-start;direction:rtl}
+#fcap .cap b{font-family:M;font-size:44px;font-weight:700;white-space:nowrap}
+#fcap .cap span{font-size:30px;font-weight:700;color:#3C5A5F;line-height:1.4}
+.ill{position:relative;width:900px;height:520px}
+.ill > *{position:absolute}
+.ill .ty{top:90px;width:250px;height:330px;border-radius:30px;background:#fff;box-shadow:0 20px 44px rgba(0,0,0,.12);text-align:center;padding-top:40px;animation:pop .45s ease calc(var(--t) + var(--d) - 1.48s) both}
+.ill .ty i{display:grid;place-items:center;margin:0 auto 22px;width:110px;height:110px;border-radius:30px;font-style:normal;font-size:56px}
+.ill .ty b{display:block;font-family:M;font-size:46px;font-weight:700}
+.ill .ty small{display:block;font-size:28px;font-weight:700;color:var(--muted);margin-top:6px}
+.ill .tpl{width:240px;height:300px;border-radius:22px;background:#fff;border:3px solid #7A5BB5;box-shadow:0 16px 34px rgba(0,0,0,.1);padding:26px;display:flex;flex-direction:column;gap:16px;animation:pop .4s ease calc(var(--t) + var(--t2)) both}
+.ill .tpl i{display:block;height:30px;border-radius:8px;background:#E7E0F6}
+.ill .tl2{left:0;right:0;top:440px;text-align:center;font-size:36px;font-weight:800;color:#7A5BB5;animation:fu .3s ease calc(var(--t) + .5s) both}
+.ill .hub{left:390px;top:200px;width:120px;height:120px;border-radius:50%;background:#1F8A86;color:#fff;display:grid;place-items:center;font-size:60px;box-shadow:0 0 0 14px rgba(31,138,134,.15);animation:pop .4s ease var(--t) both;z-index:2}
+.ill .cn{width:200px;height:96px;border-radius:24px;background:#fff;border:3px solid #1F8A86;display:grid;place-items:center;font-size:32px;font-weight:800;direction:ltr;box-shadow:0 14px 30px rgba(0,0,0,.1);animation:pop .35s ease calc(var(--t) + var(--t2)) both;z-index:2}
+.ill .cl{opacity:0;animation:fi .3s ease calc(var(--t) + .15s) both}
+.ill .bub{left:120px;top:70px;width:660px;padding:30px 36px;border-radius:30px 30px 30px 6px;background:#FFF3E6;border:3px solid #D9783D;font-size:36px;font-weight:800;color:#8A4A1E;animation:pop .4s ease var(--t) both}
+.ill .mini{left:330px;width:240px;height:72px;border-radius:20px;background:#fff;border:2.5px solid #D9783D;display:grid;place-items:center;font-size:30px;font-weight:800;animation:fu .35s ease calc(var(--t) + var(--t2)) both}
+.ill .nt{left:0;right:0;top:450px;text-align:center;font-size:28px;font-weight:700;color:var(--muted);animation:fi .3s ease calc(var(--t) + .9s) both}
+.ill .rl{left:130px;width:640px;height:90px;border-radius:24px;background:#fff;box-shadow:0 12px 26px rgba(0,0,0,.1);display:flex;align-items:center;gap:22px;padding:0 26px;font-size:32px;font-weight:800;animation:slideR .35s ease calc(var(--t) + var(--t2)) both}
+.ill .rl i{font-style:normal;width:56px;height:56px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:30px}
+.ill .ph2{left:330px;top:20px;width:250px;height:480px;border-radius:44px;background:#12343A;padding:18px;box-shadow:0 26px 50px rgba(0,0,0,.25);animation:pop .45s ease var(--t) both}
+.ill .scr{width:100%;height:100%;border-radius:30px;background:#F4F8F7;display:grid;place-items:center}
+.ill .btn{padding:20px 30px;border-radius:24px;background:#0E6E7A;color:#fff;font-size:32px;font-weight:800;animation:pulse 1s ease-in-out calc(var(--t) + .5s) infinite}
+</style>
+</body></html>
