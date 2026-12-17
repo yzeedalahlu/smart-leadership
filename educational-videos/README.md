@@ -15,7 +15,7 @@
 | # | التطبيق | المسار | الحالة | المجلد |
 |---|---|---|---|---|
 | 1 | Microsoft Copilot Studio | المديرة والطاقم الإداري | معتمد (نسخة نهائية مع شعار الوزارة)، وفيه مشاهد مؤقتة تنتظر الترخيص | [01-copilot-studio](01-copilot-studio/) |
-| 2 | Microsoft Whiteboard | الطالبة | المسودة الأولى بانتظار الاعتماد | [02-whiteboard](02-whiteboard/) |
+| 2 | Microsoft Whiteboard | المعلمة والطالبة | معتمد | [02-whiteboard](02-whiteboard/) |
 | 3 | Power Automate | المديرة والطاقم الإداري | لم يبدأ | [03-power-automate](03-power-automate/) |
 | 4 | Microsoft Lists | المديرة والطاقم الإداري | لم يبدأ | [04-microsoft-lists](04-microsoft-lists/) |
 | 5 | OneNote Class Notebook | الطالبة | لم يبدأ | [05-onenote-class-notebook](05-onenote-class-notebook/) |

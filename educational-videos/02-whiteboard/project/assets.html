@@ -39,10 +39,32 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font
 .pb i{font-style:normal;flex:none;width:66px;height:66px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#2FB3A8,#0E6E7A);color:#fff;font-size:34px}
 .tg{position:absolute;left:0;top:0;padding:12px 30px;border-radius:30px;color:#fff;font-weight:800;font-size:34px;box-shadow:0 12px 26px rgba(0,0,0,.3);white-space:nowrap}
 .note{position:absolute;padding:14px 28px;border-radius:18px;background:#F2E2BA;color:#4E3A10;font-weight:800;font-size:27px;border:3px dashed #9C7A35;white-space:nowrap}
+.who{position:absolute;left:60px;top:990px;height:60px;padding:0 26px;border-radius:30px;display:flex;align-items:center;gap:12px;font-size:28px;font-weight:800;color:#fff;white-space:nowrap}
+.who.t{background:linear-gradient(145deg,#C9A45C,#A9823A)}.who.s{background:linear-gradient(145deg,#2FB3A8,#0E6E7A)}
+.who b{font-weight:800;opacity:.85;font-size:22px}
+.steps.r4{left:300px;width:640px}
+.scrim{position:absolute;left:40px;top:104px;width:1840px;height:856px;border-radius:26px;background:rgba(8,36,40,.55)}
+.role{position:absolute;left:50%;top:532px;transform:translate(-50%,-50%);width:1180px;padding:46px 60px 50px;border-radius:40px;background:#FBF8F1;box-shadow:0 40px 90px rgba(0,0,0,.35);text-align:center;direction:rtl}
+.role .k{display:inline-block;padding:10px 34px;border-radius:30px;color:#fff;font-size:30px;font-weight:800}
+.role h2{margin:22px 0 8px;font-size:64px;font-weight:800;color:#0E4A52}
+.role p{margin:0 0 28px;font-size:32px;font-weight:700;color:#5B7275}
+.role .ch{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.role .ch div{padding:16px 28px;border-radius:22px;background:#E6F3F0;color:#0E4A52;font-size:30px;font-weight:800}
+.role.t .k{background:#C9A45C}.role.t .ch div{background:#F5ECD8;color:#6E5320}
+.role.s .k{background:#1F8A86}
 </style></head><body>
 <section class="L" id="badge"><div class="bar"><div class="r"><div class="mk"><i></i></div><div class="t1">مبادرة القيادة الذكية</div></div><div style="display:flex;align-items:center;gap:22px"><div class="moe"><img src="media/moe-logo.svg"></div><div class="t2">إعداد المبادرة وتنفيذها: مديرة المدرسة <b>أ. هيفاء خالد الثبيتي</b></div></div></div></section>
 <section class="L" id="uibg"><div class="blob" style="width:800px;height:600px;left:-200px;top:200px;background:#D2EDE8"></div><div class="blob" style="width:700px;height:500px;right:-150px;top:-100px;background:#F1DFB5"></div><div class="blob" style="width:600px;height:400px;right:400px;bottom:-200px;background:#E3EFEA"></div></section>
 <div id="rails"></div>
+<section class="L" id="cap_t1"><div class="cap">أنشئي سبورة <span>باسم النشاط</span> بالحساب المدرسي</div></section>
+<section class="L" id="cap_t2"><div class="cap">اختاري <span>قالبًا</span> أو ابدئي فارغة</div></section>
+<section class="L" id="cap_t3"><div class="cap">جهّزي <span>العناوين والتعليمات</span> قبل الحصة</div></section>
+<section class="L" id="cap_t4"><div class="cap">شاركيها مع <span>الطالبات المعنيات فقط</span></div></section>
+<section class="L" id="cap_res"><div class="cap">تلاحظ المعلمة <span>ما تعلّمته الطالبات</span> وما يحتاج إلى تعزيز</div></section>
+<section class="L" id="tag_teach"><div class="tg" style="background:#A9823A">تُعدّها المعلمة</div></section>
+<section class="L" id="role_teach"><div class="scrim"></div><div class="role t"><span class="k">دور المعلمة</span><h2>تُعدّ النشاط وتديره</h2><p>تستفيد منها المعلمة في:</p><div class="ch"><div>العصف الذهني الجماعي</div><div>الخريطة الذهنية</div><div>تصنيف الأفكار في أعمدة</div></div></div></section>
+<section class="L" id="role_stud"><div class="scrim"></div><div class="role s"><span class="k">دور الطالبة</span><h2>تشارك وتنفّذ النشاط</h2><p>تستفيد منها الطالبة في:</p><div class="ch"><div>صوتها مسموع في النقاش</div><div>تعاون منظم مع زميلاتها</div><div>تعبير عن الفكرة بطرق مختلفة</div></div></div></section>
+
 <section class="L" id="cap_open"><div class="cap">افتحي السبورة من رابط معلمتكِ أو من <span class="lat">Teams</span></div></section>
 <section class="L" id="cap_read"><div class="cap">اقرئي <span>التعليمات</span> قبل أن تبدئي</div></section>
 <section class="L" id="cap_note"><div class="cap">فكرتكِ على <span>ملاحظة لاصقة</span> بجملة قصيرة</div></section>
@@ -51,11 +73,13 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font
 <section class="L" id="tag_before"><div class="tg" style="background:#0E4A52">قبل الدرس</div></section>
 <section class="L" id="tag_after"><div class="tg" style="background:#C9A45C">في نهاية الدرس</div></section>
 <script>
-const names=['افتحي','اقرئي','أضيفي فكرتكِ','ارسمي','طبّقي'];
 const R=document.getElementById('rails');
-for(let k=1;k<=5;k++){const s=document.createElement('section');s.className='L';s.id='rail_'+k;
- const w=(k-1)/4*800;
- s.innerHTML=`<div class="rail"></div><div class="steps"><div class="prog" style="width:${w}px"></div>`+names.map((n,i)=>`<div class="st ${i+1<k?'done':i+1==k?'cur':''}"><i>${i+1<k?'✓':i+1}</i>${n}</div>`).join('')+`</div>`;R.appendChild(s);}
+function rail(id,names,k,who,cls){const s=document.createElement('section');s.className='L';s.id=id;
+ const n=names.length,w=n>1?(k-1)/(n-1)*580:0;
+ s.innerHTML=`<div class="rail"></div><div class="who ${cls}">${who}</div>`+(n?`<div class="steps r4"><div class="prog" style="width:${w}px"></div>`+names.map((m,i)=>`<div class="st ${i+1<k?'done':i+1==k?'cur':''}"><i>${i+1<k?'✓':i+1}</i>${m}</div>`).join('')+`</div>`:'');R.appendChild(s);}
+const TN=['أنشئي','اختاري قالبًا','جهّزي','شاركي'],SN=['افتحي','اقرئي','أضيفي فكرتكِ','ارسمي'];
+for(let k=1;k<=4;k++){rail('rail_t'+k,TN,k,'المعلمة','t');rail('rail_s'+k,SN,k,'الطالبة','s');}
+rail('rail_c',[],0,'المعلمة والطالبة','s');
 window.show=(id)=>{document.querySelectorAll('.L').forEach(e=>e.classList.toggle('on',e.id===id));};
 window.ids=()=>[...document.querySelectorAll('.L')].map(e=>e.id);
 </script></body></html>

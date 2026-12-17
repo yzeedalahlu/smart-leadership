@@ -11,15 +11,15 @@ import cv2, numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS, W, H = 30, 1920, 1080
-DUR = 77.0
-OUT = os.path.join(HERE, 'out', 'SL_V02_Whiteboard_draft1_1080p30.mp4')
+DUR = 89.9
+OUT = os.path.join(HERE, 'out', 'SL_V02_Whiteboard_draft2_1080p30.mp4')
 RAW = os.path.join(HERE, 'media', 'ui_recording_whiteboard_clean.mp4')
 EVENTS = os.path.join(HERE, 'media', 'ui_click_events_whiteboard.json')
-VO = os.path.join(HERE, 'media', 'mona_vo_whiteboard.mp3')   # لقطة منى المعتمدة (70.35 ث)
+VO = os.path.join(HERE, 'media', 'mona_vo_whiteboard_v2.mp3')   # تعليق منى للمعلمة والطالبة (80.43 ث)
 VO3 = None; VO3_TEMPO = 1.0
 # (الملف، من، إلى، موضعه في الفيديو) — التعليق مقسّم بحسب المشاهد مع فواصل قصيرة للانتقالات
-VO_PARTS = [(VO, 0.0, 8.7, 1.2), (VO, 8.9, 20.4, 10.6), (VO, 20.6, 32.9, 22.8), (VO, 33.0, 48.2, 35.8),
-            (VO, 48.3, 57.95, 51.5), (VO, 58.0, 65.4, 61.7), (VO, 65.4, 70.35, 69.0)]
+VO_PARTS = [(VO, 0.0, 10.45, 1.2), (VO, 10.6, 17.8, 12.2), (VO, 17.85, 27.62, 21.94), (VO, 27.65, 41.47, 32.6),
+             (VO, 41.49, 53.14, 46.6), (VO, 53.24, 69.56, 58.5), (VO, 69.6, 75.94, 75.3), (VO, 76.06, 80.43, 82.3)]
 
 # نافذة الواجهة على الشاشة
 UX, UY, UW, UH = 40, 104, 1840, 856
@@ -28,23 +28,40 @@ ASPECT = UW / UH
 # ---------------- الخط الزمني ----------------
 # motion: مشهد حركة مرسوم مسبقًا. ui: لقطة من التسجيل الحقيقي. z: مفاتيح التكبير (u, cx, cy, عرض القص بالبكسل الخام)
 TIMELINE = [
-    dict(id='intro', kind='motion', t0=0.0, t1=10.4),
-    dict(id='how', kind='motion', t0=10.4, t1=22.6),
-    dict(id='feat', kind='motion', t0=22.6, t1=35.6, xfade_out=0.4),
-    dict(id='ui_open', kind='ui', t0=35.6, t1=42.0, r0=45.0, r1=53.5, rail='rail_1', cap='cap_open', enter=True,
-         z=[(0, 1080, 540, 1950), (1, 1080, 600, 1700)]),
-    dict(id='ui_read', kind='ui', t0=42.0, t1=43.6, r0=55.0, r1=57.0, rail='rail_2', cap='cap_read', cut=True,
+    dict(id='intro', kind='motion', t0=0.0, t1=11.8, remap=[(0, 0), (4.0, 4.0), (7.6, 5.7), (11.8, 10.4)]),
+    dict(id='how', kind='motion', t0=11.8, t1=21.8, remap=[(0, 0), (10.0, 12.2)]),
+    dict(id='feat', kind='motion', t0=21.8, t1=32.4, xfade_out=0.4),
+    # ——— دور المعلمة: السبورة الحقيقية بعد إعدادها (التسجيل قبل الثانية 39 ثابت ونظيف) ———
+    dict(id='t_role', kind='ui', t0=32.4, t1=36.7, r0=3.0, r1=8.0, hold=True, rail='rail_t1', cap='cap_t1', enter=True,
+         z=[(0, 1080, 560, 2000), (1, 1080, 540, 1900)], ovl=[('role_teach', 32.55, 36.55)]),
+    dict(id='t_name', kind='ui', t0=36.7, t1=39.1, r0=9.0, r1=12.0, hold=True, rail='rail_t1', cap='cap_t1',
+         z=[(0, 1080, 540, 1900), (0.45, 1700, 300, 1300), (1, 1700, 300, 1250)], focus=([1715, 80, 385, 48], 0.35)),
+    dict(id='t_tpl', kind='ui', t0=39.1, t1=40.5, r0=13.0, r1=15.0, hold=True, rail='rail_t2', cap='cap_t2', cut=True,
+         z=[(0, 1080, 470, 1500), (1, 1080, 470, 1450)], focus=([578, 366, 1004, 72], 0.1)),
+    dict(id='t_prep', kind='ui', t0=40.5, t1=42.9, r0=16.0, r1=19.0, hold=True, rail='rail_t3', cap='cap_t3', cut=True,
+         z=[(0, 1080, 420, 1500), (1, 1080, 400, 1400)], focus=([578, 243, 1004, 122], 0.1)),
+    dict(id='t_share', kind='ui', t0=42.9, t1=46.5, r0=20.0, r1=24.0, hold=True, rail='rail_t4', cap='cap_t4', cut=True,
+         z=[(0, 900, 360, 1500), (1, 650, 300, 1250)], focus=([60, 74, 178, 58], 0.15)),
+    # ——— دور الطالبة ———
+    dict(id='ui_open', kind='ui', t0=46.5, t1=52.0, r0=45.0, r1=53.5, rail='rail_s1', cap='cap_open', cut=True,
+         z=[(0, 1080, 540, 1950), (1, 1080, 600, 1700)], ovl=[('role_stud', 46.6, 49.1)]),
+    dict(id='ui_read', kind='ui', t0=52.0, t1=53.6, r0=55.0, r1=57.0, rail='rail_s2', cap='cap_read', cut=True,
          z=[(0, 1080, 600, 1700), (0.5, 1080, 330, 1300), (1, 1080, 330, 1300)], focus=([620, 230, 920, 120], 0.3)),
-    dict(id='ui_note', kind='ui', t0=43.6, t1=48.2, r0=65.6, r1=71.0, rail='rail_3', cap='cap_note', cut=True,
+    dict(id='ui_note', kind='ui', t0=53.6, t1=56.5, r0=65.6, r1=71.0, rail='rail_s3', cap='cap_note', cut=True,
          z=[(0, 1300, 560, 1300), (1, 1300, 560, 1300)], focus=([1230, 430, 320, 110], 0.05)),
-    dict(id='ui_draw', kind='ui', t0=48.2, t1=51.3, r0=89.5, r1=89.9, hold=True, rail='rail_4', cap='cap_draw', cut=True,
+    dict(id='ui_draw', kind='ui', t0=56.5, t1=58.4, r0=89.5, r1=89.9, hold=True, rail='rail_s4', cap='cap_draw', cut=True,
          z=[(0, 1105, 690, 1150), (1, 1105, 690, 1000)], xfade_out=0.3),
-    dict(id='ui_case', kind='ui', t0=51.3, t1=60.3, r0=90.0, r1=91.2, hold=True, rail='rail_5', cap='cap_case',
-         z=[(0, 1080, 600, 1700), (1, 1080, 600, 1700)], tags=[('tag_before', 56.7, 1233, 590), ('tag_after', 59.0, 772, 590)]),
-    dict(id='ui_learn', kind='ui', t0=60.3, t1=61.5, r0=93.4, r1=95.2, rail='rail_5', cap='cap_case', cut=True, xfade_out=0.4,
+    # ——— الحالة التطبيقية: تكامل الدورين ———
+    dict(id='ui_case', kind='ui', t0=58.4, t1=69.0, r0=90.0, r1=91.2, hold=True, rail='rail_c', cap='cap_case',
+         z=[(0, 1080, 540, 1750), (1, 1080, 520, 1650)],
+         tags=[('tag_teach', 63.2, 1080, 195), ('tag_before', 65.1, 1233, 590), ('tag_after', 68.5, 772, 590)]),
+    dict(id='ui_learn', kind='ui', t0=69.0, t1=70.4, r0=93.4, r1=95.2, rail='rail_c', cap='cap_case', cut=True,
          z=[(0, 900, 560, 1300), (1, 900, 560, 1300)], focus=([620, 430, 320, 110], 0.0)),
-    dict(id='safe', kind='motion', t0=61.5, t1=68.8),
-    dict(id='finale', kind='motion', t0=68.8, t1=77.0),
+    dict(id='ui_res', kind='ui', t0=70.4, t1=75.0, r0=96.0, r1=97.0, hold=True, rail='rail_c', cap='cap_res', cut=True, xfade_out=0.4,
+         z=[(0, 1080, 520, 1650), (1, 1080, 520, 1600)],
+         tags=[('tag_teach', 0, 1080, 195), ('tag_before', 0, 1233, 590), ('tag_after', 0, 772, 590)]),
+    dict(id='safe', kind='motion', t0=75.0, t1=82.0, remap=[(0, 0), (7.0, 7.0)]),
+    dict(id='finale', kind='motion', t0=82.0, t1=89.9, remap=[(0, 0), (6.0, 6.0), (7.9, 8.2)]),
 ]
 
 def L(name, _c={}):
@@ -228,6 +245,8 @@ def render_ui(sc, t, src):
     reg[:] = reg * (1 - m) + img * m
     for name, st in sc.get('overlays', []):
         a = eout((t - st) / 0.4); over(base, name, a, (1 - a) * 30)
+    for name, tin, tout in sc.get('ovl', []):   # بطاقة دور المعلمة/الطالبة فوق الواجهة
+        a = eout((t - tin) / 0.35) * (1 - ease((t - (tout - 0.35)) / 0.35)); over(base, name, a, (1 - eout((t - tin) / 0.35)) * 24)
     for name, st, rx, ry in sc.get('tags', []):   # وسوم مثبتة فوق عناصر الواجهة
         a = eout((t - st) / 0.35)
         if a > 0: over_at(base, name, a, UX + (rx - x0) * k, UY + (ry - y0) * k - (1 - a) * 20)
