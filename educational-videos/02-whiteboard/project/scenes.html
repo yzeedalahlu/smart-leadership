@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!-- مشاهد الحركة للمسودة الثانية — فيديو Copilot Studio. المحتوى من الكتيب الإلكتروني فقط.
+     كل مشهد قسم مستقل يُعرض بـ ?s=<id>، ويُقاد زمنه إطارًا بإطار عبر setT(ثوانٍ). -->
+<style>
+@font-face{font-family:T;src:url(fonts/Tajawal-Medium.woff);font-weight:500}
+@font-face{font-family:T;src:url(fonts/Tajawal-Bold.woff);font-weight:700}
+@font-face{font-family:T;src:url(fonts/Tajawal-ExtraBold.woff);font-weight:800}
+@font-face{font-family:M;src:url(fonts/ElMessiri-Variable.woff);font-weight:400 700}
+:root{--ivory:#F7F3EB;--paper:#FFFDF8;--petrol:#0E4A52;--petrol-d:#082F36;--teal:#1F8A86;--teal-l:#5FD0C4;--mint:#DCF1ED;--gold:#C9A45C;--gold-l:#F2E2BA;--sand:#F0E4CA;--coral:#E07A5F;--ink:#12343A;--muted:#5B7479}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;font-family:T;color:var(--ink);background:#000}
+section{position:absolute;inset:0;display:none;overflow:hidden}
+section.on{display:block}
+.abs{position:absolute}
+.lat{font-family:T;direction:ltr;unicode-bidi:isolate}
+.M{font-family:M}
+/* ---------- حركات ---------- */
+@keyframes fu{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes fd{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes out{to{opacity:0}}
+@keyframes outU{to{opacity:0;transform:translateY(-40px)}}
+@keyframes sc{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes wipeL{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipeR{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipeU{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinR{to{transform:rotate(-360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+@keyframes slideR{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@keyframes under{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes shimmer{from{background-position:0 0}to{background-position:-400px 0}}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+/* ---------- خلفيات ---------- */
+.bg-dark{position:absolute;inset:0;background:radial-gradient(900px 700px at 25% 45%,rgba(31,138,134,.45),transparent 70%),radial-gradient(800px 600px at 90% 100%,rgba(201,164,92,.18),transparent 70%),linear-gradient(140deg,#06262C,#0C4049 55%,#072B32)}
+.bg-light{position:absolute;inset:0;background:linear-gradient(160deg,#FBF8F1,#F4EEE2)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px)}
+.grain{position:absolute;inset:0;opacity:.07;background-image:radial-gradient(rgba(14,74,82,.9) 1px,transparent 1.2px);background-size:22px 22px}
+.stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#F2E2BA;animation:twinkle 2.6s ease-in-out infinite}
+/* ---------- عناصر مشتركة ---------- */
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8FF0E4,#25A59D 45%,#0E5F66 80%);box-shadow:0 0 0 14px rgba(95,208,196,.12),0 0 90px rgba(95,208,196,.55),inset 0 -14px 40px rgba(0,0,0,.25)}
+.halo{position:absolute;border-radius:50%;border:3px solid rgba(95,208,196,.6)}
+.eyebrow{font-weight:800;font-size:30px;color:var(--teal);letter-spacing:.3px}
+.dark .eyebrow{color:var(--gold-l)}
+.card{background:#fff;border-radius:30px;box-shadow:0 30px 70px rgba(14,74,82,.14),0 2px 0 rgba(255,255,255,.8) inset;border:1px solid rgba(14,74,82,.08)}
+.icon{display:grid;place-items:center;border-radius:24px}
+svg{overflow:visible}
+</style></head><!-- مشاهد الحركة — فيديو Microsoft Whiteboard (مسار الطالبة). المحتوى من الكتيب الإلكتروني فقط. -->
+<style>
+:root{--n1:#FBD38D;--n2:#A7CDF0;--n3:#C9E59B;--n4:#F6B3C4;--coral:#E07A5F}
+.note{position:absolute;border-radius:6px;box-shadow:0 10px 22px rgba(0,0,0,.14);padding:14px;font-weight:800;color:#3b3b3b}
+.cur{position:absolute;width:0;height:0}
+.cur svg{position:absolute;left:0;top:0}
+.cur span{position:absolute;left:26px;top:26px;white-space:nowrap;padding:4px 12px;border-radius:10px;color:#fff;font-weight:800;font-size:22px}
+@keyframes curA{0%{transform:translate(0,0)}100%{transform:translate(var(--dx),var(--dy))}}
+@keyframes drawS{to{stroke-dashoffset:0}}
+</style>
+<body>
+
+<!-- =========================================================== المقدمة (10.4 ث) -->
+<section id="intro" class="dark">
+  <div class="bg-dark"></div><div class="stars" id="stars"></div>
+  <div class="abs" style="inset:0;animation:out .45s ease 1.5s both">
+    <svg class="abs" style="left:885px;top:250px" width="150" height="150" viewBox="0 0 150 150">
+      <circle cx="75" cy="75" r="66" fill="none" stroke="#C9A45C" stroke-width="7" stroke-dasharray="415" stroke-dashoffset="415" style="animation:draw .9s ease .05s both" transform="rotate(-90 75 75)"/>
+      <circle cx="75" cy="75" r="40" fill="none" stroke="#F2E2BA" stroke-width="10" style="animation:pop .5s ease .5s both;transform-origin:75px 75px"/>
+      <circle cx="75" cy="75" r="18" fill="#C9A45C" style="animation:pop .5s ease .7s both;transform-origin:75px 75px"/>
+    </svg>
+    <div class="abs M" style="top:440px;left:0;right:0;text-align:center;font-size:96px;font-weight:700;color:#fff;animation:wipeL .8s cubic-bezier(.2,.8,.2,1) .3s both">مبادرة القيادة الذكية</div>
+    <div class="abs" style="top:600px;left:0;right:0;text-align:center;font-size:44px;font-weight:700;color:var(--gold-l);animation:fu .6s ease .75s both">إعداد المبادرة وتنفيذها: مديرة المدرسة <b style="color:#fff;font-weight:800">أ. هيفاء خالد الثبيتي</b></div>
+  </div>
+  <div class="abs" style="left:760px;top:0;right:0;bottom:0;background:linear-gradient(160deg,#FFFDF8,#F1F6F3);clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);animation:wipeL .75s cubic-bezier(.7,0,.2,1) 1.5s both;box-shadow:-30px 0 80px rgba(0,0,0,.35)">
+    <div class="blob" style="width:520px;height:520px;right:-120px;top:-100px;background:#CFE6F7;opacity:.9"></div>
+    <div class="blob" style="width:460px;height:420px;left:160px;bottom:-160px;background:#FBE3B4;opacity:.85"></div>
+    <div class="grain"></div>
+    <div class="abs" style="right:100px;top:150px;width:1000px;text-align:right">
+      <div class="eyebrow" style="color:var(--teal);animation:fu .5s ease 1.95s both">مسار الطالبة</div>
+      <div class="lat" style="margin-top:14px;font-size:46px;font-weight:700;color:#5B7479;text-align:right;animation:fu .5s ease 1.4s both">Microsoft</div>
+      <div class="lat" style="font-size:140px;font-weight:800;line-height:1.05;white-space:nowrap;text-align:right;background:linear-gradient(90deg,#0E4A52,#1F8A86 55%,#3F7FBF);-webkit-background-clip:text;color:transparent;animation:wipeR .9s cubic-bezier(.2,.8,.2,1) 2.1s both">Whiteboard</div>
+      <div class="M" style="margin-top:30px;font-size:70px;font-weight:700;line-height:1.3;color:var(--ink)">
+        <span style="display:inline-block;animation:fu .5s ease 3.2s both">سبّورة</span> <span style="display:inline-block;animation:fu .5s ease 3.8s both">رقمية</span>
+        <span style="display:inline-block;position:relative;animation:fu .5s ease 4.4s both">تشاركية<i class="abs" style="left:0;right:0;bottom:6px;height:16px;background:rgba(167,205,240,.8);border-radius:8px;z-index:-1;transform-origin:right;animation:under .6s ease 4.8s both"></i></span>
+      </div>
+      <div class="abs" style="right:0;top:590px;width:980px;display:flex;align-items:center;gap:26px;padding:26px 34px;border-radius:28px;background:#fff;border:2.5px solid var(--gold);box-shadow:0 24px 60px rgba(14,74,82,.16);animation:pop .7s ease 5.7s both">
+        <div class="icon" style="flex:none;width:84px;height:84px;background:linear-gradient(145deg,#C9A45C,#E6CB8C)"><svg width="50" height="50" viewBox="0 0 50 50"><path d="M25 6 3 17l22 11 22-11z" fill="#fff"/><path d="M11 23v11c0 4 6.5 8 14 8s14-4 14-8V23L25 30z" fill="#fff" opacity=".9"/><path d="M45 17v14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+        <div style="font-size:38px;font-weight:800;line-height:1.4">تطبيقات رقمية يمكن توظيفها في<br><span style="color:var(--teal)">البيئة التعليمية لمنصة مدرستي</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- الجانب الداكن: سبورة مصغّرة حيّة -->
+  <div class="abs" style="left:0;top:0;width:760px;height:1080px;animation:fi .5s ease 1.9s both">
+    <div class="abs" style="left:90px;top:200px;width:560px;height:440px;border-radius:30px;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.4);background-image:radial-gradient(#D6DEE0 1.5px,transparent 1.6px);background-size:26px 26px;animation:sc .6s ease 2.0s both;overflow:hidden">
+      <div class="note" style="left:40px;top:40px;width:150px;height:130px;background:var(--n1);font-size:26px;animation:pop .45s ease 2.5s both">فكرة</div>
+      <div class="note" style="left:210px;top:70px;width:150px;height:130px;background:var(--n2);font-size:26px;animation:pop .45s ease 2.9s both">سؤال؟</div>
+      <div class="note" style="left:380px;top:40px;width:150px;height:130px;background:var(--n3);font-size:26px;animation:pop .45s ease 3.3s both">تعلّمت</div>
+      <svg class="abs" style="left:40px;top:230px" width="480" height="180"><path d="M10 120 C 80 20, 140 20, 190 100 S 300 170, 350 80 S 440 30, 470 90" fill="none" stroke="#1F8A86" stroke-width="9" stroke-linecap="round" stroke-dasharray="700" stroke-dashoffset="700" style="animation:drawS 1.4s ease 3.7s both"/></svg>
+    </div>
+    <div class="cur" style="left:600px;top:560px;--dx:-280px;--dy:-300px;animation:curA 1.2s ease-in-out 2.3s both,fi .2s ease 2.3s both"><svg width="30" height="40"><path d="M0 0v30l8-7 6 13 6-3-6-12h10z" fill="#E07A5F" stroke="#fff" stroke-width="2"/></svg><span style="background:#E07A5F">طالبة</span></div>
+    <div class="cur" style="left:120px;top:700px;--dx:250px;--dy:-190px;animation:curA 1.4s ease-in-out 3.6s both,fi .2s ease 3.6s both"><svg width="30" height="40"><path d="M0 0v30l8-7 6 13 6-3-6-12h10z" fill="#3F7FBF" stroke="#fff" stroke-width="2"/></svg><span style="background:#3F7FBF">زميلة</span></div>
+    <div class="abs" style="left:40px;width:680px;top:790px;text-align:center;animation:fu .6s ease 2.6s both">
+      <div class="M" style="font-size:54px;font-weight:700;color:#fff">مبادرة القيادة الذكية</div>
+      <div style="margin-top:10px;font-size:30px;font-weight:700;color:var(--gold-l);line-height:1.45">إعداد المبادرة وتنفيذها<br><span style="color:#fff;font-size:34px">مديرة المدرسة أ. هيفاء خالد الثبيتي</span></div>
+    </div>
+  </div>
+  <div class="abs" style="inset:0;background:linear-gradient(160deg,#FBF8F1,#EEF5F3);animation:wipeL .5s cubic-bezier(.7,0,.2,1) 9.9s both"></div>
+</section>
+
+<!-- =========================================================== كيف تعمل (12.2 ث) -->
+<section id="how">
+  <div class="abs" style="inset:0;background:linear-gradient(160deg,#FBF8F1,#EEF5F3)"></div>
+  <div class="blob" style="width:600px;height:500px;right:-100px;top:-80px;background:#D2E7F7;opacity:.8"></div>
+  <div class="blob" style="width:600px;height:500px;left:-150px;bottom:-150px;background:#FBE3B4;opacity:.7"></div>
+  <div class="abs" style="top:118px;left:0;right:0;text-align:center;animation:fd .5s ease .05s both">
+    <div class="eyebrow" style="font-size:34px">كيف تعمل؟</div>
+    <div class="M" style="font-size:58px;font-weight:700">مساحة مفتوحة <span style="color:var(--teal)">تُحفظ تلقائيًا</span></div>
+  </div>
+  <!-- اللوحة -->
+  <div class="abs" id="hb" style="left:260px;top:290px;width:1400px;height:600px;border-radius:34px;background:#fff;box-shadow:0 30px 70px rgba(14,74,82,.16);background-image:radial-gradient(#D6DEE0 1.6px,transparent 1.7px);background-size:28px 28px;animation:sc .6s cubic-bezier(.2,.8,.2,1) .3s both;overflow:hidden">
+    <!-- ملاحظات متناثرة ثم منظمة -->
+    <div class="note hn" style="--x0:180px;--y0:80px;--x1:1020px;--y1:150px;background:var(--n1);animation:pop .4s ease 3.6s both,arr .9s cubic-bezier(.6,0,.3,1) 7.7s both">الماء يتبخر</div>
+    <div class="note hn" style="--x0:560px;--y0:300px;--x1:1020px;--y1:330px;background:var(--n1);animation:pop .4s ease 5.4s both,arr .9s cubic-bezier(.6,0,.3,1) 7.8s both">المطر من الغيوم</div>
+    <div class="note hn" style="--x0:900px;--y0:60px;--x1:600px;--y1:150px;background:var(--n2);animation:pop .4s ease 6.0s both,arr .9s cubic-bezier(.6,0,.3,1) 7.9s both">كيف تتكون الغيوم؟</div>
+    <div class="note hn" style="--x0:1080px;--y0:330px;--x1:600px;--y1:330px;background:var(--n2);animation:pop .4s ease 6.4s both,arr .9s cubic-bezier(.6,0,.3,1) 8.0s both">أين يذهب المطر؟</div>
+    <div class="note hn" style="--x0:300px;--y0:360px;--x1:180px;--y1:150px;background:var(--n3);animation:pop .4s ease 6.8s both,arr .9s cubic-bezier(.6,0,.3,1) 8.1s both">التكاثف يكوّن الغيوم</div>
+    <svg class="abs" style="left:620px;top:120px;animation:out .4s ease 7.6s both" width="320" height="200"><path d="M10 150 C 60 20, 120 30, 150 110 S 240 190, 300 60" fill="none" stroke="#E07A5F" stroke-width="8" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520" style="animation:drawS 1.2s ease 4.4s both"/></svg>
+    <!-- رؤوس الأعمدة بعد التنظيم -->
+    <div class="abs ch" style="right:60px;background:#F7C66F;animation:fd .4s ease 8.4s both">أعرف</div>
+    <div class="abs ch" style="right:480px;background:#86B9E8;animation:fd .4s ease 8.5s both">أريد أن أعرف</div>
+    <div class="abs ch" style="right:900px;background:#A9D27A;animation:fd .4s ease 8.6s both">تعلّمت</div>
+    <!-- مؤشرات الطالبات -->
+    <div class="cur" style="left:60px;top:560px;--dx:180px;--dy:-420px;animation:curA 1s ease-in-out 3.0s both,fi .2s ease 3.0s both,out .3s ease 7.4s forwards"><svg width="30" height="40"><path d="M0 0v30l8-7 6 13 6-3-6-12h10z" fill="#1F8A86" stroke="#fff" stroke-width="2"/></svg><span style="background:#1F8A86">طالبة ١</span></div>
+    <div class="cur" style="left:300px;top:560px;--dx:330px;--dy:-300px;animation:curA 1.2s ease-in-out 4.0s both,fi .2s ease 4.0s both,out .3s ease 7.4s forwards"><svg width="30" height="40"><path d="M0 0v30l8-7 6 13 6-3-6-12h10z" fill="#E07A5F" stroke="#fff" stroke-width="2"/></svg><span style="background:#E07A5F">طالبة ٢</span></div>
+    <div class="cur" style="left:1300px;top:560px;--dx:-200px;--dy:-420px;animation:curA 1s ease-in-out 5.0s both,fi .2s ease 5.0s both,out .3s ease 7.4s forwards"><svg width="30" height="40"><path d="M0 0v30l8-7 6 13 6-3-6-12h10z" fill="#3F7FBF" stroke="#fff" stroke-width="2"/></svg><span style="background:#3F7FBF">طالبة ٣</span></div>
+  </div>
+  <div class="abs" style="left:300px;top:300px;display:flex;align-items:center;gap:14px;padding:12px 24px;border-radius:30px;background:#E7F6F3;border:2px solid #1F8A86;font-weight:800;font-size:28px;color:#0E4A52;animation:pop .5s ease 1.8s both"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M9 26h17a6 6 0 0 0 1-12 9 9 0 0 0-17-2A7 7 0 0 0 9 26z" fill="#1F8A86"/><path d="M12 19l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>تُحفظ تلقائيًا</div>
+  <div class="abs" style="right:300px;top:300px;padding:12px 24px;border-radius:30px;background:#FFF3E0;border:2px solid #E07A5F;font-weight:800;font-size:28px;color:#8A3B22;animation:pop .5s ease 6.3s both,out .3s ease 7.4s forwards">مع زميلاتكِ في الوقت نفسه</div>
+  <div class="abs" style="left:0;right:0;top:915px;text-align:center;animation:fu .5s ease 9.3s both">
+    <span style="display:inline-flex;align-items:center;gap:20px;padding:16px 38px;border-radius:40px;background:var(--petrol);color:#fff;font-weight:800;font-size:36px">نقاش صفي <span style="color:var(--gold-l)">←</span> عمل مرئي منظم</span>
+  </div>
+  <div class="abs" style="left:0;right:0;top:920px;text-align:center;font-size:26px;font-weight:700;color:var(--muted);animation:fi .4s ease 2.4s both,out .3s ease 9.1s forwards">من المتصفح، أو تطبيق <span class="lat">Windows</span>، أو الأجهزة اللوحية، أو داخل <span class="lat">Teams</span></div>
+  <style>
+   #how .hn{left:0;top:0;width:220px;height:150px;font-size:27px;line-height:1.35;transform:translate(var(--x0),var(--y0))}
+   @keyframes arr{from{transform:translate(var(--x0),var(--y0))}to{transform:translate(var(--x1),var(--y1))}}
+   #how .hn{animation-composition:replace}
+   #how .ch{top:40px;width:340px;padding:16px 0;text-align:center;border-radius:14px;font-weight:800;font-size:34px;color:#24343a}
+  </style>
+</section>
+
+<!-- =========================================================== المزايا السبع (13.0 ث) -->
+<section id="feat">
+  <div class="bg-light"></div>
+  <div class="blob" style="width:700px;height:600px;left:200px;top:200px;background:#DCEBF7;opacity:.9"></div>
+  <div class="blob" style="width:500px;height:400px;right:-100px;top:-100px;background:#FBE6BE;opacity:.8"></div>
+  <div class="grain"></div>
+  <div class="abs" style="right:110px;top:112px;animation:fd .5s ease .05s both;text-align:right">
+    <div class="eyebrow">المزايا كما وردت في الكتيب</div>
+    <div class="M" style="font-size:52px;font-weight:700">سبع مزايا</div>
+  </div>
+  <div class="abs" id="flist" style="right:90px;top:250px;width:560px"></div>
+  <div class="card abs" style="left:90px;top:150px;width:1100px;height:640px;overflow:hidden;animation:sc .6s ease .1s both"><div class="abs" id="fstage" style="inset:0"></div></div>
+  <div class="abs" id="fcap" style="left:90px;top:822px;width:1100px;height:130px"></div>
+</section>
+
+<!-- =========================================================== الاستخدام الآمن (7.3 ث) -->
+<section id="safe">
+  <div class="bg-light"></div>
+  <div class="blob" style="width:700px;height:500px;left:-150px;bottom:-100px;background:#DDF0EC;opacity:.95"></div>
+  <div class="blob" style="width:600px;height:500px;right:-100px;top:-60px;background:#F8DCC9;opacity:.85"></div>
+  <div class="abs" style="top:118px;left:0;right:0;text-align:center;animation:fd .5s ease .05s both">
+    <div class="eyebrow">الخصوصية والاستخدام الآمن</div>
+    <div class="M" style="font-size:64px;font-weight:700">تعاوني <span style="color:var(--teal)">باحترام</span></div>
+  </div>
+  <div class="sc2 abs" style="right:150px;animation:fu .6s cubic-bezier(.2,.8,.2,1) .5s both">
+    <div class="ill2">
+      <div class="note" style="left:20px;top:30px;width:170px;height:150px;background:var(--n2);font-size:24px">فكرة زميلتي</div>
+      <div class="abs no" style="left:150px;top:120px;animation:pop .4s ease 2.2s both"><svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="40" fill="#fff" stroke="#D6453D" stroke-width="7"/><path d="M28 62 62 28" stroke="#D6453D" stroke-width="7"/><path d="M33 52l20-20 6 6-20 20h-6z" fill="#5B7479"/></svg></div>
+      <div class="abs no" style="left:250px;top:40px;animation:pop .4s ease 3.6s both"><svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="40" fill="#fff" stroke="#D6453D" stroke-width="7"/><path d="M28 62 62 28" stroke="#D6453D" stroke-width="7"/><path d="M33 34h24M36 34l2 24h14l2-24M41 30h8" fill="none" stroke="#5B7479" stroke-width="4"/></svg></div>
+    </div>
+    <div class="tx2">لا تعدّلي أعمال زميلاتكِ<br>ولا تحذفيها</div>
+  </div>
+  <div class="sc2 abs" style="left:150px;animation:fu .6s cubic-bezier(.2,.8,.2,1) 5.5s both">
+    <div class="ill2">
+      <div class="abs" style="left:40px;top:30px;width:240px;height:150px;border-radius:18px;background:#fff;border:3px solid #9FB3B5;padding:20px">
+        <div style="display:flex;gap:16px"><div style="width:60px;height:60px;border-radius:50%;background:#DCE5E6"></div><div style="flex:1"><i style="display:block;height:12px;border-radius:6px;background:#DCE5E6;margin:8px 0"></i><i style="display:block;height:12px;width:70%;border-radius:6px;background:#DCE5E6"></i></div></div>
+      </div>
+      <div class="abs" style="left:230px;top:110px;animation:pop .4s ease 6.0s both"><svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="40" fill="#fff" stroke="#D6453D" stroke-width="7"/><path d="M28 62 62 28" stroke="#D6453D" stroke-width="7"/></svg></div>
+    </div>
+    <div class="tx2">لا تكتبي بيانات شخصية<br><small>فقد تراها جميع المشاركات</small></div>
+  </div>
+  <div class="abs" style="left:0;right:0;top:880px;text-align:center;animation:pop .5s ease 3.0s both">
+    <span style="display:inline-block;padding:14px 34px;border-radius:40px;background:#fff;border:2px solid rgba(14,74,82,.15);box-shadow:0 14px 30px rgba(14,74,82,.12);font-size:32px;font-weight:800">✍ فكرة واحدة بجملة قصيرة في كل ملاحظة</span>
+  </div>
+  <style>
+   #safe .sc2{top:280px;width:760px;height:560px;border-radius:36px;background:#fff;box-shadow:0 30px 70px rgba(14,74,82,.14);border:1px solid rgba(14,74,82,.08)}
+   #safe .ill2{position:absolute;left:200px;top:50px;width:360px;height:230px}
+   #safe .tx2{position:absolute;left:40px;right:40px;top:320px;text-align:center;font-family:M;font-size:50px;font-weight:700;line-height:1.35}
+   #safe .tx2 small{display:block;font-family:T;font-size:32px;color:var(--muted);font-weight:700;margin-top:8px}
+  </style>
+</section>
+
+<!-- =========================================================== الختام (8.2 ث) -->
+<section id="finale">
+  <div class="bg-light"></div>
+  <div class="blob" style="width:700px;height:500px;left:-150px;bottom:-100px;background:#DDF0EC;opacity:.95"></div>
+  <div class="blob" style="width:600px;height:500px;right:-100px;top:-60px;background:#F3E2BC;opacity:.85"></div>
+  <div class="abs" style="inset:0;animation:out .4s ease 5.3s both">
+    <div class="abs" style="top:150px;left:0;right:0;text-align:center;animation:fd .5s ease .1s both">
+      <div class="eyebrow">الخطوة التالية في منصة المبادرة</div>
+      <div class="M" style="font-size:66px;font-weight:700">طبّقي، ثم اختبري معرفتكِ</div>
+    </div>
+    <div class="cta abs" style="right:200px;animation:fu .6s cubic-bezier(.2,.8,.2,1) .3s both;background:linear-gradient(150deg,#1F8A86,#0E4A52)">
+      <div class="ci"><svg width="80" height="80" viewBox="0 0 80 80"><rect x="10" y="12" width="60" height="48" rx="8" fill="none" stroke="#fff" stroke-width="5"/><rect x="18" y="20" width="18" height="16" rx="3" fill="#FBD38D"/><rect x="42" y="20" width="18" height="16" rx="3" fill="#A7CDF0"/><path d="M40 60v10M28 70h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
+      <div><b>النشاط التطبيقي</b><small>طبّقي ما تعلمتِه على السبورة</small></div><div class="go">←</div>
+    </div>
+    <div class="cta abs" style="left:200px;animation:fu .6s cubic-bezier(.2,.8,.2,1) 2.1s both;background:linear-gradient(150deg,#C9A45C,#9C7A35)">
+      <div class="ci"><svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="none" stroke="#fff" stroke-width="5"/><path d="M26 41l10 10 19-21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><b>اختبار المعرفة</b><small>اختبري فهمكِ لما تعلمتِه</small></div><div class="go">←</div>
+    </div>
+  </div>
+  <div class="abs" style="inset:0;animation:wipeU .6s cubic-bezier(.7,0,.2,1) 5.3s both">
+    <div class="bg-dark"></div><div class="stars" id="stars2"></div>
+    <svg class="abs" style="left:900px;top:150px" width="120" height="120" viewBox="0 0 150 150">
+      <circle cx="75" cy="75" r="66" fill="none" stroke="#C9A45C" stroke-width="7" stroke-dasharray="415" stroke-dashoffset="415" style="animation:draw .8s ease 5.6s both" transform="rotate(-90 75 75)"/>
+      <circle cx="75" cy="75" r="40" fill="none" stroke="#F2E2BA" stroke-width="10" style="animation:pop .5s ease 5.9s both;transform-origin:75px 75px"/>
+      <circle cx="75" cy="75" r="18" fill="#C9A45C" style="animation:pop .5s ease 6.0s both;transform-origin:75px 75px"/>
+    </svg>
+    <div class="abs M" style="top:330px;left:0;right:0;text-align:center;font-size:110px;font-weight:700;color:#fff;animation:wipeL .7s cubic-bezier(.2,.8,.2,1) 5.7s both">مبادرة القيادة الذكية</div>
+    <div class="abs" style="top:520px;left:560px;right:560px;height:4px;background:linear-gradient(90deg,transparent,#C9A45C,transparent);animation:under .6s ease 6.1s both"></div>
+    <div class="abs" style="top:560px;left:0;right:0;text-align:center;font-size:50px;font-weight:700;color:var(--gold-l);animation:fu .5s ease 6.2s both">إعداد المبادرة وتنفيذها: مديرة المدرسة <b style="color:#fff;font-weight:800">أ. هيفاء خالد الثبيتي</b></div>
+    <div class="abs" style="top:700px;left:0;right:0;text-align:center;font-size:32px;font-weight:700;color:rgba(255,255,255,.78);animation:fi .5s ease 6.6s both"><span class="lat">Microsoft Whiteboard</span> · مسار الطالبة</div>
+  </div>
+  <style>
+   #finale .cta{top:400px;width:700px;height:330px;border-radius:40px;color:#fff;padding:46px 50px;box-shadow:0 34px 70px rgba(14,74,82,.3);display:flex;flex-direction:column;gap:26px}
+   #finale .ci{width:120px;height:120px;border-radius:32px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+   #finale .cta b{display:block;font-family:M;font-size:58px;font-weight:700}
+   #finale .cta small{display:block;font-size:30px;font-weight:700;opacity:.9;margin-top:6px}
+   #finale .go{position:absolute;left:50px;bottom:50px;width:76px;height:76px;border-radius:50%;background:#fff;color:#0E4A52;display:grid;place-items:center;font-size:44px;font-weight:800;animation:nudge 1.2s ease-in-out infinite}
+   @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-10px)}}
+  </style>
+</section>
+
+<script>
+function stars(id,n,seed){const el=document.getElementById(id);let s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280;
+ for(let i=0;i<n;i++){const d=document.createElement('i');d.style.left=(r()*1920)+'px';d.style.top=(r()*1080)+'px';const z=2+r()*4;d.style.width=d.style.height=z+'px';d.style.animationDelay=(-r()*3)+'s';el.appendChild(d);}}
+stars('stars',70,7);stars('stars2',70,11);
+const F=[['الملاحظات اللاصقة','ملاحظات ملونة لجمع الأفكار وتنظيمها'],['الكتابة والرسم','كتابة ورسم حر بالحبر الرقمي'],['الأشكال والخطوط','لبناء المخططات والخرائط الذهنية'],
+['القوالب','قوالب جاهزة، منها قوالب تعليمية مثل خطة الدرس'],['الصور','إدراج الصور لإثراء النشاط'],['المشاركة','برابط أو من داخل Teams للعمل الجماعي'],['التصدير','حفظ السبورة صورة (PNG) لمشاركتها بعد الحصة']];
+const FS=[1.45,3.25,4.8,6.5,7.45,8.25,11.0],FE=13.0;
+const COL=['#E39A2B','#1F8A86','#3F7FBF','#7A5BB5','#2FA37A','#0E6E7A','#D9783D'];
+const ART=[
+`<div class="ill"><div class="sn" style="left:150px;top:120px;background:#FBD38D;--t2:.1s">فكرة</div><div class="sn" style="left:360px;top:80px;background:#A7CDF0;--t2:.3s">سؤال</div><div class="sn" style="left:570px;top:140px;background:#C9E59B;--t2:.5s">مثال</div></div>`,
+`<div class="ill"><svg style="left:120px;top:90px" width="660" height="330"><path d="M20 250 C 120 40, 220 40, 280 200 S 430 330, 500 140 S 610 60, 640 160" fill="none" stroke="#1F8A86" stroke-width="14" stroke-linecap="round" stroke-dasharray="1100" stroke-dashoffset="1100" style="animation:drawS 1.2s ease var(--t) both"/></svg><div class="pen" style="--t3:var(--t)">✎</div></div>`,
+`<div class="ill"><svg style="left:140px;top:40px" width="640" height="440"><g stroke="#3F7FBF" stroke-width="7" fill="none"><path d="M320 220 L120 80" class="ln"/><path d="M320 220 L520 80" class="ln"/><path d="M320 220 L320 400" class="ln"/></g><circle cx="320" cy="220" r="70" fill="#3F7FBF"/><text x="320" y="232" font-size="34" font-weight="800" fill="#fff" text-anchor="middle" font-family="T">الماء</text><g class="nd"><circle cx="120" cy="80" r="46" fill="#fff" stroke="#3F7FBF" stroke-width="6"/><circle cx="520" cy="80" r="46" fill="#fff" stroke="#3F7FBF" stroke-width="6"/><circle cx="320" cy="400" r="46" fill="#fff" stroke="#3F7FBF" stroke-width="6"/></g></svg></div>`,
+`<div class="ill"><div class="tp" style="left:120px;top:60px;--t2:.05s"><i style="background:#F7C66F"></i><i style="background:#86B9E8"></i><i style="background:#A9D27A"></i></div><div class="tp" style="left:360px;top:60px;--t2:.15s"><i style="background:#C3B3E8"></i><i style="background:#F6B3C4"></i></div><div class="tp" style="left:600px;top:60px;--t2:.25s"><i style="background:#FBD38D"></i><i style="background:#A7CDF0"></i><i style="background:#C9E59B"></i><i style="background:#F6B3C4"></i></div><div class="tl">خطة الدرس <span class="lat">Lesson Plan</span></div></div>`,
+`<div class="ill"><div class="ph"><svg width="300" height="210" viewBox="0 0 300 210"><rect width="300" height="210" rx="16" fill="#E6F2EE"/><circle cx="220" cy="60" r="26" fill="#F7C66F"/><path d="M0 210 L90 100 L150 160 L200 120 L300 210z" fill="#2FA37A"/></svg></div></div>`,
+`<div class="ill"><div class="lk">🔗</div><div class="ch2 c1"><span class="lat">رابط</span></div><div class="ch2 c2 lat">Teams</div></div>`,
+`<div class="ill"><div class="bd"><i style="background:#FBD38D"></i><i style="background:#A7CDF0"></i><i style="background:#C9E59B"></i></div><div class="ar">←</div><div class="png lat">PNG</div></div>`];
+const list=document.getElementById('flist'),stage=document.getElementById('fstage'),cap=document.getElementById('fcap');
+F.forEach((f,i)=>{const t=FS[i],e=(i<6?FS[i+1]:FE),DT=e-t;
+ const r=document.createElement('div');r.className='li';r.innerHTML=`<span class="n">${i+1}</span><span class="tx">${f[0]}</span><span class="ck">✓</span>`;
+ r.style.animation=`slideL .4s ease ${.15+i*.08}s both`;r.style.setProperty('--c',COL[i]);
+ r.querySelector('.n').style.animation=`hl ${DT}s linear ${t}s both`;r.querySelector('.tx').style.animation=`hlt ${DT}s linear ${t}s both`;r.querySelector('.ck').style.animation=`pop .3s ease ${e-.1}s both`;
+ list.appendChild(r);
+ const a=document.createElement('div');a.className='art';a.innerHTML=ART[i];a.style.setProperty('--t',t+'s');a.style.setProperty('--c',COL[i]);
+ a.style.animation=`sc .45s cubic-bezier(.2,.8,.2,1) ${t}s both`+(i<6?`, outU .3s ease ${e-.25}s forwards`:'');
+ a.style.background=`radial-gradient(500px 360px at 50% 50%, ${COL[i]}22, transparent 70%)`;stage.appendChild(a);
+ const c=document.createElement('div');c.className='cap';c.innerHTML=`<b style="color:${COL[i]}">${f[0]}</b><span>${f[1].replace('Teams','<span class=lat>Teams</span>').replace('(PNG)','(<span class=lat>PNG</span>)')}</span>`;
+ c.style.animation=`fu .4s ease ${t+.1}s both`+(i<6?`, out .25s ease ${e-.2}s forwards`:'');cap.appendChild(c);
+});
+function setT(t){document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000;});}
+const sid=new URLSearchParams(location.search).get('s');if(sid)document.getElementById(sid).classList.add('on');
+</script>
+<style>
+#flist .li{display:flex;align-items:center;gap:18px;height:92px;font-size:30px;font-weight:800;color:#8CA0A3;white-space:nowrap}
+#flist .n{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#E8EEEE;color:#8CA0A3;font-size:28px}
+#flist .ck{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:24px}
+@keyframes hl{0%{background:#E8EEEE;color:#8CA0A3}6%,100%{background:var(--c);color:#fff;transform:scale(1.12)}}
+@keyframes hlt{0%{color:#8CA0A3}6%,94%{color:var(--c);font-size:33px}100%{color:#12343A}}
+#fstage .art{position:absolute;inset:0;display:grid;place-items:center}
+#fcap .cap{position:absolute;inset:0;display:flex;align-items:baseline;gap:22px;justify-content:flex-start;direction:rtl}
+#fcap .cap b{font-family:M;font-size:46px;font-weight:700;white-space:nowrap}
+#fcap .cap span{font-size:31px;font-weight:700;color:#3C5A5F;line-height:1.4}
+.ill{position:relative;width:900px;height:520px}
+.ill > *{position:absolute}
+.ill .sn{width:190px;height:170px;border-radius:8px;box-shadow:0 14px 28px rgba(0,0,0,.14);padding:20px;font-size:34px;font-weight:800;color:#333;animation:pop .4s ease calc(var(--t) + var(--t2)) both}
+.ill .pen{left:640px;top:120px;font-size:90px;color:#1F8A86;animation:fi .2s ease var(--t) both}
+.ill .ln{stroke-dasharray:260;stroke-dashoffset:260;animation:drawS .5s ease calc(var(--t) + .2s) both}
+.ill .nd{animation:fi .3s ease calc(var(--t) + .6s) both}
+.ill .tp{width:200px;height:260px;border-radius:18px;background:#fff;border:3px solid #7A5BB5;box-shadow:0 14px 30px rgba(0,0,0,.1);padding:20px;display:flex;flex-direction:column;gap:12px;animation:pop .4s ease calc(var(--t) + var(--t2)) both}
+.ill .tp i{display:block;height:36px;border-radius:8px}
+.ill .tl{left:0;right:0;top:380px;text-align:center;font-size:38px;font-weight:800;color:#7A5BB5;animation:fu .3s ease calc(var(--t) + .4s) both}
+.ill .ph{left:280px;top:110px;padding:16px;background:#fff;border-radius:22px;box-shadow:0 20px 40px rgba(0,0,0,.14);transform:rotate(-4deg);animation:pop .45s ease calc(var(--t) + .05s) both}
+.ill .lk{left:390px;top:180px;font-size:110px;animation:pop .4s ease var(--t) both}
+.ill .ch2{width:300px;height:110px;border-radius:26px;background:#fff;border:3px solid #0E6E7A;display:grid;place-items:center;font-size:40px;font-weight:800;color:var(--ink);box-shadow:0 16px 34px rgba(0,0,0,.1)}
+.ill .c1{left:40px;top:200px;animation:slideR .35s ease calc(var(--t) + .25s) both}.ill .c2{right:40px;top:200px;animation:slideL .35s ease calc(var(--t) + .45s) both}
+.ill .bd{left:470px;top:110px;width:330px;height:260px;border-radius:22px;background:#fff;border:3px solid #D9783D;display:flex;gap:14px;padding:24px;box-shadow:0 16px 34px rgba(0,0,0,.1);animation:pop .4s ease var(--t) both}
+.ill .bd i{flex:1;border-radius:8px}
+.ill .ar{left:370px;top:180px;font-size:80px;font-weight:800;color:#D9783D;animation:fi .3s ease calc(var(--t) + .4s) both}
+.ill .png{left:110px;top:130px;width:200px;height:240px;border-radius:18px;background:#D9783D;color:#fff;display:grid;place-items:center;font-size:56px;font-weight:800;box-shadow:0 16px 34px rgba(0,0,0,.15);animation:pop .4s ease calc(var(--t) + .6s) both}
+</style>
+</body></html>
