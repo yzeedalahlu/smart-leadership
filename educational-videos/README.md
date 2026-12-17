@@ -17,9 +17,9 @@
 | 1 | Microsoft Copilot Studio | المديرة والإدارية | معتمد (نسخة نهائية مع شعار الوزارة)، وفيه مشاهد مؤقتة تنتظر الترخيص | [01-copilot-studio](01-copilot-studio/) |
 | 2 | Microsoft Whiteboard | المعلمة والطالبة | معتمد | [02-whiteboard](02-whiteboard/) |
 | 3 | Microsoft Power Automate | المديرة والإدارية | معتمد | [03-power-automate](03-power-automate/) |
-| 4 | Microsoft Lists | المديرة والإدارية | قيد الإنتاج | [04-microsoft-lists](04-microsoft-lists/) |
-| 5 | OneNote Class Notebook | المعلمة والطالبة | لم يبدأ | [05-onenote-class-notebook](05-onenote-class-notebook/) |
-| 6 | Reading Coach | المعلمة والطالبة | لم يبدأ | [06-reading-coach](06-reading-coach/) |
+| 4 | Microsoft Lists | المديرة والإدارية | معتمد | [04-microsoft-lists](04-microsoft-lists/) |
+| 5 | Reading Coach | المعلمة والطالبة | قيد الإنتاج | [05-reading-coach](05-reading-coach/) |
+| 6 | OneNote Class Notebook | المعلمة والطالبة | لم يبدأ | [06-onenote-class-notebook](06-onenote-class-notebook/) |
 
 ## محتويات كل مجلد
 - `video/`: الفيديو النهائي المعتمد.
