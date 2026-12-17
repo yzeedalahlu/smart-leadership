@@ -18,7 +18,7 @@
 | 2 | Microsoft Whiteboard | المعلمة والطالبة | معتمد | [02-whiteboard](02-whiteboard/) |
 | 3 | Microsoft Power Automate | المديرة والإدارية | معتمد | [03-power-automate](03-power-automate/) |
 | 4 | Microsoft Lists | المديرة والإدارية | معتمد | [04-microsoft-lists](04-microsoft-lists/) |
-| 5 | Reading Coach | المعلمة والطالبة | قيد الإنتاج | [05-reading-coach](05-reading-coach/) |
+| 5 | Reading Coach | المعلمة والطالبة | المسودة الأولى قيد المراجعة | [05-reading-coach](05-reading-coach/) |
 | 6 | OneNote Class Notebook | المعلمة والطالبة | لم يبدأ | [06-onenote-class-notebook](06-onenote-class-notebook/) |
 
 ## محتويات كل مجلد
