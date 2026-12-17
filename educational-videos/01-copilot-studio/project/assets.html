@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!-- طبقات ثابتة شفافة: التوثيق الثابت، شريط الخطوات، التعليقات، خلفية مشاهد الواجهة، بطاقات النشر -->
+<style>
+@font-face{font-family:T;src:url(fonts/Tajawal-Medium.woff);font-weight:500}
+@font-face{font-family:T;src:url(fonts/Tajawal-Bold.woff);font-weight:700}
+@font-face{font-family:T;src:url(fonts/Tajawal-ExtraBold.woff);font-weight:800}
+@font-face{font-family:M;src:url(fonts/ElMessiri-Variable.woff);font-weight:400 700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:T;color:#12343A}
+.L{position:absolute;inset:0;display:none}.L.on{display:block}
+.abs{position:absolute}
+/* التوثيق الثابت */
+#badge .bar{position:absolute;left:0;right:0;top:0;height:92px;background:linear-gradient(90deg,rgba(7,46,53,.96),rgba(14,74,82,.94) 50%,rgba(7,46,53,.94));display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#badge .bar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#8A6A28,#E9CF8E 30%,#C9A45C 50%,#E9CF8E 70%,#8A6A28)}
+#badge .moe{order:1;height:82px;padding:5px 12px;background:#fff;border-radius:14px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}#badge .moe img{height:72px;width:auto;display:block}
+#badge .r{display:flex;align-items:center;gap:16px}
+#badge .mk{width:58px;height:58px;border-radius:50%;background:#FFFDF8;display:grid;place-items:center;box-shadow:0 0 0 3px #D8B66E}
+#badge .mk i{width:26px;height:26px;border:5px solid #0E4A52;border-radius:50%;position:relative}#badge .mk i:after{content:"";position:absolute;inset:4px;background:#C9A45C;border-radius:50%}
+#badge .t1{font-family:M;font-weight:700;font-size:46px;color:#fff}
+#badge .t2{font-size:35px;font-weight:700;color:#F2E2BA}#badge .t2 b{color:#fff;font-weight:800}
+/* خلفية مشاهد الواجهة */
+#uibg{background:linear-gradient(160deg,#FBF8F1,#EFE8DA)}
+#uibg .blob{position:absolute;border-radius:50%;filter:blur(70px)}
+/* شريط الخطوات */
+.rail{position:absolute;left:40px;right:40px;top:972px;height:96px;border-radius:30px;background:rgba(255,255,255,.92);box-shadow:0 18px 40px rgba(14,74,82,.18);border:1px solid rgba(14,74,82,.08)}
+.steps{position:absolute;left:70px;top:972px;height:96px;width:860px;display:flex;align-items:center;justify-content:space-between;direction:rtl}
+.steps:before{content:"";position:absolute;left:30px;right:30px;top:47px;height:4px;background:#E3EAEA;border-radius:2px}
+.prog{position:absolute;right:30px;top:47px;height:4px;background:#1F8A86;border-radius:2px}
+.st{position:relative;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.96);padding:0 10px;font-size:24px;font-weight:800;color:#9AAEB0;white-space:nowrap}
+.st i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#E3EAEA;color:#7D9396;font-size:22px;font-weight:800}
+.st.done{color:#1F8A86}.st.done i{background:#1F8A86;color:#fff}
+.st.cur{color:#0E4A52;font-size:28px}.st.cur i{width:56px;height:56px;background:linear-gradient(145deg,#2FB3A8,#0E6E7A);color:#fff;font-size:26px;box-shadow:0 0 0 7px rgba(47,179,168,.22)}
+/* التعليق */
+.cap{position:absolute;right:76px;top:972px;height:96px;width:900px;display:flex;align-items:center;justify-content:flex-start;gap:18px;font-size:34px;font-weight:800;color:#12343A;white-space:nowrap}
+.cap:before{content:"";width:8px;height:52px;border-radius:4px;background:#C9A45C;flex:none}
+.cap span{color:#1F8A86}
+/* بطاقات النشر */
+.pb{position:absolute;display:flex;align-items:center;gap:22px;padding:24px 36px;border-radius:26px;background:#fff;box-shadow:0 24px 50px rgba(0,0,0,.4);font-size:40px;font-weight:800;white-space:nowrap}
+.pb i{font-style:normal;flex:none;width:66px;height:66px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#2FB3A8,#0E6E7A);color:#fff;font-size:34px}
+.note{position:absolute;padding:14px 28px;border-radius:18px;background:#F2E2BA;color:#4E3A10;font-weight:800;font-size:27px;border:3px dashed #9C7A35;white-space:nowrap}
+</style></head><body>
+<section class="L" id="badge"><div class="bar"><div class="r"><div class="mk"><i></i></div><div class="t1">مبادرة القيادة الذكية</div></div><div style="display:flex;align-items:center;gap:22px"><div class="moe"><img src="media/moe-logo.svg"></div><div class="t2">إعداد المبادرة وتنفيذها: مديرة المدرسة <b>أ. هيفاء خالد الثبيتي</b></div></div></div></section>
+<section class="L" id="uibg"><div class="blob" style="width:800px;height:600px;left:-200px;top:200px;background:#D2EDE8"></div><div class="blob" style="width:700px;height:500px;right:-150px;top:-100px;background:#F1DFB5"></div><div class="blob" style="width:600px;height:400px;right:400px;bottom:-200px;background:#E3EFEA"></div></section>
+<div id="rails"></div>
+<section class="L" id="cap_access"><div class="cap">ادخلي بالحساب المدرسي، واختاري <span>«العامل»</span> = الوكيل</div></section>
+<section class="L" id="cap_name"><div class="cap">صِفي المهمة، وراجعي <span>الاسم</span> والوصف</div></section>
+<section class="L" id="cap_ins"><div class="cap">التعليمات: <span>الدور والأسلوب والحدود</span></div></section>
+<section class="L" id="cap_kn"><div class="cap">مصدر معرفة <span>معتمد</span> بلا بيانات شخصية</div></section>
+<section class="L" id="cap_test"><div class="cap">سؤال من الدليل، وآخر <span>خارج النطاق</span></div></section>
+<section class="L" id="cap_pub"><div class="cap">راجعي، ثم شاركي مع <span>الفئة المعنية فقط</span></div></section>
+<section class="L" id="pub_1"><div class="pb" style="left:640px;top:330px"><i>✓</i>راجعي الإجابات قبل النشر</div></section>
+<section class="L" id="pub_2"><div class="pb" style="left:640px;top:480px"><i>👥</i>شاركيه مع الفئة المعنية فقط</div></section>
+<section class="L" id="pub_3"><div class="pb" style="left:640px;top:630px"><i>↻</i>حدّثيه متى لزم، ثم أعيدي الاختبار</div></section>
+<section class="L" id="pub_note"><div class="note" style="left:640px;top:800px">النشر الفعلي يتطلب ترخيصًا · لم يُنشر أي وكيل في هذا الشرح</div></section>
+<section class="L" id="kn_note"><div class="note" style="left:640px;top:860px">مشهد مؤقت: إضافة الملف إلى الوكيل تُسجَّل بعد تفعيل الترخيص</div></section>
+<script>
+const names=['المهمة','التعليمات','مصادر المعرفة','الاختبار','النشر'];
+const R=document.getElementById('rails');
+for(let k=1;k<=5;k++){const s=document.createElement('section');s.className='L';s.id='rail_'+k;
+ const w=(k-1)/4*800;
+ s.innerHTML=`<div class="rail"></div><div class="steps"><div class="prog" style="width:${w}px"></div>`+names.map((n,i)=>`<div class="st ${i+1<k?'done':i+1==k?'cur':''}"><i>${i+1<k?'✓':i+1}</i>${n}</div>`).join('')+`</div>`;R.appendChild(s);}
+window.show=(id)=>{document.querySelectorAll('.L').forEach(e=>e.classList.toggle('on',e.id===id));};
+window.ids=()=>[...document.querySelectorAll('.L')].map(e=>e.id);
+</script></body></html>

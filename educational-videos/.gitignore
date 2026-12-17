@@ -1,0 +1,8 @@
+frames/
+stills/
+chk/
+cache_*.mp4
+*.wav
+L/
+out/
+__pycache__/
