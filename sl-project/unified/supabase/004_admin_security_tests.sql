@@ -35,6 +35,24 @@ begin
   end;
   perform pg_temp.chk(p_name, false, 'نجح الأمر ولم يُرفض: ' || p_sql);
 end $$;
+-- إصدار الشهادة كما في حالة القاعدة: قبل 005 بالدالة المباشرة (بدور المتصل)،
+-- وبعد 005 بالحجز ثم الاعتماد، وهو ما تفعله دالة الخادم certificate-pdf بعد نجاح التوليد.
+create function pg_temp.issue_srv(p_token text) returns jsonb
+language plpgsql security definer as $$
+declare c jsonb;
+begin
+  c := public.sl_certificate_reserve(p_token);
+  perform public.sl_certificate_finalize(p_token, c->>'ref_no');
+  return public.sl_get(p_token);
+end $$;
+create function pg_temp.issue(p_token text) returns jsonb
+language plpgsql as $$
+begin
+  if to_regprocedure('public.sl_certificate_reserve(text)') is null then
+    return public.sl_issue_certificate(p_token);
+  end if;
+  return pg_temp.issue_srv(p_token);
+end $$;
 create function pg_temp.ctx(p_k text) returns text language sql as $$ select v from pg_temp.t_ctx where k = p_k $$;
 create function pg_temp.put(p_k text, p_v text) returns void language sql as $$
   insert into pg_temp.t_ctx values (p_k, p_v) on conflict (k) do update set v = excluded.v $$;
@@ -78,22 +96,22 @@ end $$;
 do $$
 declare r1 jsonb; r2 jsonb;
 begin
-  begin perform public.sl_issue_certificate(pg_temp.ctx('P4')); perform pg_temp.chk('C.1 لا شهادة بعد الإقرار ودون القياس البعدي', false);
+  begin perform pg_temp.issue(pg_temp.ctx('P4')); perform pg_temp.chk('C.1 لا شهادة بعد الإقرار ودون القياس البعدي', false);
   exception when others then perform pg_temp.chk('C.1 لا شهادة بعد الإقرار ودون القياس البعدي', sqlerrm = 'SL:not_completed', sqlerrm); end;
-  begin perform public.sl_issue_certificate(pg_temp.ctx('P5')); perform pg_temp.chk('C.2 لا شهادة بعد القبلي فقط', false);
+  begin perform pg_temp.issue(pg_temp.ctx('P5')); perform pg_temp.chk('C.2 لا شهادة بعد القبلي فقط', false);
   exception when others then perform pg_temp.chk('C.2 لا شهادة بعد القبلي فقط', sqlerrm = 'SL:not_completed', sqlerrm); end;
-  begin perform public.sl_issue_certificate(pg_temp.ctx('P6')); perform pg_temp.chk('C.3 لا شهادة بعد البدء فقط', false);
+  begin perform pg_temp.issue(pg_temp.ctx('P6')); perform pg_temp.chk('C.3 لا شهادة بعد البدء فقط', false);
   exception when others then perform pg_temp.chk('C.3 لا شهادة بعد البدء فقط', sqlerrm = 'SL:not_completed', sqlerrm); end;
-  begin perform public.sl_issue_certificate('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'); perform pg_temp.chk('C.4 رمز غير صحيح لا يصدر شهادة', false);
+  begin perform pg_temp.issue('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'); perform pg_temp.chk('C.4 رمز غير صحيح لا يصدر شهادة', false);
   exception when others then perform pg_temp.chk('C.4 رمز غير صحيح لا يصدر شهادة', sqlerrm = 'SL:invalid_token', sqlerrm); end;
-  r1 := public.sl_issue_certificate(pg_temp.ctx('P1'));
-  r2 := public.sl_issue_certificate(pg_temp.ctx('P1'));
+  r1 := pg_temp.issue(pg_temp.ctx('P1'));
+  r2 := pg_temp.issue(pg_temp.ctx('P1'));
   perform pg_temp.chk('C.5 بعد الإتمام: شهادة برقم مرجعي صحيح وتاريخ إصدار',
     r1->'certificate'->>'ref_no' ~ '^SL-[0-9]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$' and r1->'certificate'->>'issued_at' is not null, r1->>'certificate');
   perform pg_temp.chk('C.6 إعادة الطلب (إعادة التنزيل أو انقطاع الاتصال) تعيد الشهادة نفسها دون سجل جديد',
     r1->'certificate' = r2->'certificate', r2->>'certificate');
   perform pg_temp.put('P1_ref', r1->'certificate'->>'ref_no');
-  r1 := public.sl_issue_certificate(pg_temp.ctx('P3'));
+  r1 := pg_temp.issue(pg_temp.ctx('P3'));
   perform pg_temp.put('P3_ref', r1->'certificate'->>'ref_no');
 end $$;
 select pg_temp.expect_error('C.7 الاسم يُقفل بعد الإصدار (لا تغيير للاسم المطبوع برمز المشاركة)',
@@ -118,7 +136,7 @@ reset role;
 set local role anon;
 select set_config('request.jwt.claims', '{"role":"anon"}', true);
 select pg_temp.expect_error('C.11 الشهادة الملغاة لا تعيد المستفيدة إصدارها لنفسها',
-  $q$select public.sl_issue_certificate(pg_temp.ctx('P3'))$q$, 'SL:certificate_revoked');
+  $q$select pg_temp.issue(pg_temp.ctx('P3'))$q$, 'SL:certificate_revoked');
 select pg_temp.chk('C.12 التحقق العام يميز الملغاة', (public.sl_verify_certificate(pg_temp.ctx('P3_ref'))->>'status') = 'revoked');
 select pg_temp.chk('C.13 التحقق العام يميز السارية', (public.sl_verify_certificate(pg_temp.ctx('P1_ref'))->>'status') = 'valid');
 select pg_temp.chk('C.14 التحقق العام: رقم غير موجود = لم تصدر', (public.sl_verify_certificate('SL-2026-0000-0000')->>'found')::boolean = false);
@@ -268,8 +286,8 @@ select pg_temp.chk('5.4 دالة اللوحة: التنفيذ للدور authent
   and not has_function_privilege('anon', 'public.sl_admin_dashboard(integer, timestamptz, uuid)', 'execute')
   and not has_function_privilege('service_role', 'public.sl_admin_dashboard(integer, timestamptz, uuid)', 'execute')
   and not exists (select 1 from information_schema.routine_privileges where routine_name = 'sl_admin_dashboard' and grantee = 'PUBLIC'));
-select pg_temp.chk('5.5 كل دوال SECURITY DEFINER للمبادرة (13) بمسار بحث فارغ',
-  (select count(*) = 13 and bool_and('search_path=""' = any(coalesce(p.proconfig, '{}')))
+select pg_temp.chk('5.5 كل دوال SECURITY DEFINER للمبادرة (13، و16 بعد 005) بمسار بحث فارغ',
+  (select count(*) = 13 + 3 * (to_regproc('public.sl_certificate_reserve') is not null)::int and bool_and('search_path=""' = any(coalesce(p.proconfig, '{}')))
      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where p.prosecdef and (n.nspname = 'sl_private' or (n.nspname = 'public' and p.proname like 'sl\_%'))));
 select pg_temp.chk('5.6 anon لا ينفذ أي دالة إدارية',
@@ -288,8 +306,13 @@ select pg_temp.chk('5.9 لا مفاتيح أو أسرار مكتوبة في دو
   not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
                where (n.nspname = 'sl_private' or (n.nspname = 'public' and p.proname like 'sl\_%'))
                  and p.prosrc ~* '(sb_secret_|service_role_key|eyJhbGci|-----BEGIN)'));
-select pg_temp.chk('5.10 الإصدار الذاتي كما هو: للمتصفح برمز المشاركة فقط (anon و authenticated)',
-  has_function_privilege('anon', 'public.sl_issue_certificate(text)', 'execute')
+select pg_temp.chk('5.10 الإصدار: قبل 005 للمتصفح برمز المشاركة، وبعده لدالة الخادم فقط (لا anon ولا authenticated)',
+  case when to_regproc('public.sl_certificate_reserve') is null then has_function_privilege('anon', 'public.sl_issue_certificate(text)', 'execute')
+       else not has_function_privilege('anon', 'public.sl_issue_certificate(text)', 'execute')
+        and not has_function_privilege('authenticated', 'public.sl_issue_certificate(text)', 'execute')
+        and not has_function_privilege('anon', 'public.sl_certificate_reserve(text)', 'execute')
+        and not has_function_privilege('anon', 'public.sl_certificate_finalize(text, text)', 'execute')
+        and not has_function_privilege('authenticated', 'public.sl_certificate_finalize(text, text)', 'execute') end
   and (select prosecdef and 'search_path=""' = any(proconfig) from pg_proc where oid = 'public.sl_issue_certificate(text)'::regprocedure));
 
 -- =====================================================================

@@ -45,6 +45,24 @@ begin
   perform pg_temp.chk(p_name, false, 'نجح الأمر ولم يُرفض: ' || p_sql);
 end $$;
 
+-- إصدار الشهادة كما في حالة القاعدة: قبل 005 بالدالة المباشرة (بدور المتصل)،
+-- وبعد 005 بالحجز ثم الاعتماد، وهو ما تفعله دالة الخادم certificate-pdf بعد نجاح التوليد.
+create function pg_temp.issue_srv(p_token text) returns jsonb
+language plpgsql security definer as $$
+declare c jsonb;
+begin
+  c := public.sl_certificate_reserve(p_token);
+  perform public.sl_certificate_finalize(p_token, c->>'ref_no');
+  return public.sl_get(p_token);
+end $$;
+create function pg_temp.issue(p_token text) returns jsonb
+language plpgsql as $$
+begin
+  if to_regprocedure('public.sl_certificate_reserve(text)') is null then
+    return public.sl_issue_certificate(p_token);
+  end if;
+  return pg_temp.issue_srv(p_token);
+end $$;
 create function pg_temp.ctx(p_k text) returns text language sql as $$ select v from pg_temp.t_ctx where k = p_k $$;
 create function pg_temp.put(p_k text, p_v text) returns void language sql as $$
   insert into pg_temp.t_ctx values (p_k, p_v) on conflict (k) do update set v = excluded.v $$;
@@ -180,9 +198,9 @@ begin
   begin perform public.sl_submit_post(t, '[1,0,2,2,0,1]');      perform pg_temp.chk('9.8 البعدي قبل الإقرار يُرفض', false);
   exception when others then perform pg_temp.chk('9.8 البعدي قبل الإقرار يُرفض', sqlerrm = 'SL:ack_required', sqlerrm); end;
   -- 10. الشهادة قبل الإتمام
-  begin perform public.sl_issue_certificate(t);                 perform pg_temp.chk('10.1 لا شهادة قبل الإتمام (بعد القبلي)', false);
+  begin perform pg_temp.issue(t);                 perform pg_temp.chk('10.1 لا شهادة قبل الإتمام (بعد القبلي)', false);
   exception when others then perform pg_temp.chk('10.1 لا شهادة قبل الإتمام (بعد القبلي)', sqlerrm = 'SL:not_completed', sqlerrm); end;
-  begin perform public.sl_issue_certificate(pg_temp.ctx('E'));  perform pg_temp.chk('10.2 لا شهادة قبل الإتمام (بعد الإقرار)', false);
+  begin perform pg_temp.issue(pg_temp.ctx('E'));  perform pg_temp.chk('10.2 لا شهادة قبل الإتمام (بعد الإقرار)', false);
   exception when others then perform pg_temp.chk('10.2 لا شهادة قبل الإتمام (بعد الإقرار)', sqlerrm = 'SL:not_completed', sqlerrm); end;
   -- الإقرار مكرر لا يغير وقته؛ والبعدي مكرر بالإجابات نفسها يعيد النتيجة
   r := public.sl_acknowledge(t); perform pg_temp.put('F_ack', r->>'ack_at');
@@ -201,15 +219,15 @@ end $$;
 do $$
 declare r1 jsonb; r2 jsonb; n int;
 begin
-  r1 := public.sl_issue_certificate(pg_temp.ctx('A'));
-  r2 := public.sl_issue_certificate(pg_temp.ctx('A'));
+  r1 := pg_temp.issue(pg_temp.ctx('A'));
+  r2 := pg_temp.issue(pg_temp.ctx('A'));
   perform pg_temp.chk('11.1 إصدار الشهادة بعد الإتمام برقم مرجعي صحيح الصيغة',
     r1->'certificate'->>'ref_no' ~ '^SL-[0-9]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$', r1->'certificate'->>'ref_no');
   perform pg_temp.chk('11.2 تكرار طلب الإصدار (تحديث الصفحة) يعيد الشهادة نفسها',
     r1->'certificate'->>'ref_no' = r2->'certificate'->>'ref_no');
   perform pg_temp.put('A_ref', r1->'certificate'->>'ref_no');
-  perform public.sl_issue_certificate(pg_temp.ctx('B'));
-  perform public.sl_issue_certificate(pg_temp.ctx('D'));
+  perform pg_temp.issue(pg_temp.ctx('B'));
+  perform pg_temp.issue(pg_temp.ctx('D'));
   begin perform public.sl_update_setup(pg_temp.ctx('A'), null, 'هيفاء معدلة');
         perform pg_temp.chk('11.3 لا تعديل للاسم من المستفيدة بعد صدور الشهادة', false);
   exception when others then perform pg_temp.chk('11.3 لا تعديل للاسم من المستفيدة بعد صدور الشهادة', sqlerrm = 'SL:name_locked', sqlerrm); end;
@@ -411,7 +429,7 @@ select pg_temp.chk('P.4 anon لا يملك أي صلاحية على الجداو
 select pg_temp.chk('P.5 كل دوال SECURITY DEFINER للمبادرة (sl_private و public.sl_*) بمسار بحث ثابت فارغ',
   (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where p.prosecdef and (n.nspname = 'sl_private' or (n.nspname = 'public' and p.proname like 'sl\_%')))
-      = 12 + (to_regproc('public.sl_admin_dashboard') is not null)::int
+      = 12 + (to_regproc('public.sl_admin_dashboard') is not null)::int + 3 * (to_regproc('public.sl_certificate_reserve') is not null)::int
   and not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
                where p.prosecdef
                  and (n.nspname = 'sl_private' or (n.nspname = 'public' and p.proname like 'sl\_%'))
@@ -426,7 +444,9 @@ select pg_temp.chk('P.6 anon لا ينفذ أي دالة في sl_private',
 select pg_temp.chk('P.7 anon ينفذ دوال الرحلة والتحقق فقط',
   (select array_agg(p.proname::text order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.proname like 'sl\_%' and has_function_privilege('anon', p.oid, 'execute'))
-  = '{sl_acknowledge,sl_get,sl_issue_certificate,sl_start,sl_submit_post,sl_submit_pre,sl_update_setup,sl_verify_certificate}'::text[]);
+  = case when to_regproc('public.sl_certificate_reserve') is null
+         then '{sl_acknowledge,sl_get,sl_issue_certificate,sl_start,sl_submit_post,sl_submit_pre,sl_update_setup,sl_verify_certificate}'::text[]
+         else '{sl_acknowledge,sl_get,sl_start,sl_submit_post,sl_submit_pre,sl_update_setup,sl_verify_certificate}'::text[] end);   -- بعد 005 لا إصدار مباشر من المتصفح
 select pg_temp.chk('P.8 الرمز السري لا يُخزَّن: لا عمود نصي للرمز، والبصمة 32 بايتًا',
   not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'participations' and column_name ~ '^token$')
   and (select bool_and(octet_length(token_hash) = 32) from public.participations));

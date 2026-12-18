@@ -148,7 +148,7 @@ async def main():
         OLD_GREET, NEW_GREET = 'منسوباتي الكريمات، وطالباتي العزيزات،', 'الزميلات الكريمات، والمستفيدات العزيزات،'   # [تحديث المحتوى النهائي] التحية المعتمدة
         old_tag = 'مبادرة للتمكين الرقمي وتوظيف التقنيات الذكية في البيئة المدرسية'; new_tag = 'مبادرة للتمكين القيادي باستخدام أدوات الذكاء الاصطناعي وتطبيقات منصة مدرستي'
         cv = next(x for x in v3pages if x['kind'] == 'closing')['text']; cu = next(x for x in upages if x['kind'] == 'closing')['text']
-        check(cv.replace(old_tag, new_tag).replace(OLD_GREET, NEW_GREET) == cu and 'نص مقترح بانتظار اعتماد مديرة المدرسة' in cu, 'كلمة المديرة مطابقة، ووسم المسودة باقٍ «نص مقترح بانتظار اعتماد مديرة المدرسة»')
+        check(cv.replace(old_tag, new_tag).replace(OLD_GREET, NEW_GREET).replace('تخدم رسالتنا التربوية', 'تخدم الرسالة التربوية').replace('ونفتح لطالباتنا', 'ونفتح للطالبات') == cu and 'نص مقترح بانتظار اعتماد مديرة المدرسة' in cu, 'كلمة المديرة مطابقة، ووسم المسودة باقٍ «نص مقترح بانتظار اعتماد مديرة المدرسة»')
         apps = [x for x in upages if x['kind'] == 'app']
         tabs = await pg.evaluate("[...document.querySelectorAll('#book .screen.app')].map(s=>s.querySelectorAll('[role=tab]').length)")
         check(len(apps) == 6 and tabs == [6] * 6, 'التطبيقات الستة بتبويباتها الستة')

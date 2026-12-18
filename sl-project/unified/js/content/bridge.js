@@ -20,7 +20,8 @@
  const cov = Object.assign({}, cover, { tagline: TAGLINE, desc: O.desc });
  const ab = Object.assign({}, about, { intro: O.intro, introTags: O.introTags, introIcons: O.introIcons,
   guide: about.guide.map(x => x.i === 'wand' && x.t === 'محتوى إثرائي' ? Object.assign({}, x, { d: O.enrich }) : x) });
- const cl = Object.assign({}, closing, { greeting: O.greeting });
+ const cl = Object.assign({}, closing, { greeting: O.greeting, draft: O.closingDraft,
+  body: closing.body.map(t => O.closingReplace.reduce((s, [a, b]) => s.replace(a, b), t)) });
  C.initiative = { cover: cov, about: ab };
  C.booklet = { apps, roles, ready, cover: cov, about: ab, PE, LIB_UI, REFS_PAGE, closing: cl, LIBRARY, REFS_DATE };
  C.questions = window.SL_QUESTIONS;

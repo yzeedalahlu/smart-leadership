@@ -122,7 +122,7 @@ async def main():
         cv = next(x for x in v3pages if x['kind'] == 'closing')['text']; cu = next(x for x in upages if x['kind'] == 'closing')['text']
         OLD_GREET, NEW_GREET = 'منسوباتي الكريمات، وطالباتي العزيزات،', 'الزميلات الكريمات، والمستفيدات العزيزات،'   # [تحديث المحتوى النهائي] التحية المعتمدة
         old_tag = 'مبادرة للتمكين الرقمي وتوظيف التقنيات الذكية في البيئة المدرسية'; new_tag = 'مبادرة للتمكين القيادي باستخدام أدوات الذكاء الاصطناعي وتطبيقات منصة مدرستي'
-        check(cv.replace(old_tag, new_tag).replace(OLD_GREET, NEW_GREET) == cu, 'الكتيب: كلمة المديرة مطابقة لـ V3 مع العبارة التعريفية الجديدة فقط')
+        check(cv.replace(old_tag, new_tag).replace(OLD_GREET, NEW_GREET).replace('تخدم رسالتنا التربوية', 'تخدم الرسالة التربوية').replace('ونفتح لطالباتنا', 'ونفتح للطالبات') == cu, 'الكتيب: كلمة المديرة مطابقة لـ V3 مع العبارة التعريفية الجديدة فقط')
         check(not any(x['kind'] in ('cover', 'about') for x in upages), 'الكتيب: لا يتكرر الغلاف أو صفحة التعريف داخل الكتيب')
         # الإظهار بحسب الفئة: مطابقة عناصر data-for المخفية لكل فئة
         for role in ['prin', 'admin', 'teach', 'stud']:

@@ -11,6 +11,8 @@
 # =====================================================================
 set -euo pipefail
 PSQL="psql -X -q -tA -U postgres -d ${PGDATABASE:-postgres}"
+as_srv() { $PSQL -c "set role service_role; select set_config('request.jwt.claims','{\"role\":\"service_role\"}',false); $1" | tail -1; }
+HAS005=$($PSQL -c "select to_regprocedure('public.sl_certificate_reserve(text)') is not null")
 as_anon() { $PSQL -c "set role anon; select set_config('request.jwt.claims','{\"role\":\"anon\"}',false); $1" | tail -1; }
 
 if $PSQL -c "select 1 from pg_namespace where nspname='auth'" | grep -q 1 && \
@@ -21,7 +23,17 @@ fail=0
 # --- 1) الإصدار المتزامن
 TOK=$(as_anon "select public.sl_start('teach','متزامنة تجريبية')->>'token';")
 as_anon "select public.sl_submit_pre('$TOK','[2,1,0,0,1,2]'); select public.sl_acknowledge('$TOK'); select public.sl_submit_post('$TOK','[0,2,1,1,2,0]');" >/dev/null
-for i in $(seq 1 20); do as_anon "select public.sl_issue_certificate('$TOK')->'certificate'->>'ref_no';" > /tmp/sl_cc_$i.out & done; wait
+if [ "$HAS005" = t ]; then
+  # بعد 005: عشرون طلب حجز متزامنًا بدور الخادم، ثم عشرون اعتمادًا متزامنًا للرقم نفسه
+  for i in $(seq 1 20); do as_srv "select public.sl_certificate_reserve('$TOK')->>'ref_no';" > /tmp/sl_cc_$i.out & done; wait
+  R1=$(head -1 /tmp/sl_cc_1.out)
+  for i in $(seq 1 20); do as_srv "select public.sl_certificate_finalize('$TOK','$R1')->>'status';" > /tmp/sl_cf_$i.out & done; wait
+  FIN=$(cat /tmp/sl_cf_*.out | sort -u | tr -d '\n')
+  echo "   (بعد 005) 20 اعتمادًا متزامنًا: الحالات المعادة = $FIN"
+  [ "$FIN" = valid ] || fail=1
+else
+  for i in $(seq 1 20); do as_anon "select public.sl_issue_certificate('$TOK')->'certificate'->>'ref_no';" > /tmp/sl_cc_$i.out & done; wait
+fi
 REFS=$(cat /tmp/sl_cc_*.out | sort -u | wc -l)
 VALID=$($PSQL -c "select count(*) from public.certificates c join public.participations p on p.id=c.participation_id where p.display_name='متزامنة تجريبية' and c.status='valid'")
 ALL=$($PSQL -c "select count(*) from public.certificates c join public.participations p on p.id=c.participation_id where p.display_name='متزامنة تجريبية'")
@@ -45,5 +57,5 @@ ACKS=$(cat /tmp/sl_ca_*.out | sort -u | wc -l)
 echo "3) 20 إقرار متزامن: أوقات إقرار مختلفة معادة = $ACKS"
 [ "$ACKS" = 1 ] || fail=1
 
-rm -f /tmp/sl_cc_*.out /tmp/sl_cp_*.out /tmp/sl_cp_*.err /tmp/sl_ca_*.out
+rm -f /tmp/sl_cc_*.out /tmp/sl_cf_*.out /tmp/sl_cp_*.out /tmp/sl_cp_*.err /tmp/sl_ca_*.out
 if [ $fail = 0 ]; then echo "CONCURRENCY PASSED 3/3"; else echo "CONCURRENCY FAILED"; exit 1; fi
