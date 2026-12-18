@@ -109,19 +109,20 @@ async def main():
         # ------------------------------------------------------------ 2) مطابقة المحتوى مع V3 بعد العرض
         ctx, pv = await ctxpage(b)
         await pv.goto(V3); await pv.wait_for_timeout(600)
-        v3pages = await pv.evaluate("""[...document.querySelectorAll('#book .screen')].map(s=>{const c=s.cloneNode(true);c.querySelectorAll('.vid').forEach(v=>v.remove());return {kind:s.dataset.kind,app:s.dataset.app,title:s.dataset.title,text:c.textContent.replace(/\\s+/g,' ').trim()}})""")
+        v3pages = await pv.evaluate("""[...document.querySelectorAll('#book .screen')].map(s=>{const c=s.cloneNode(true);c.querySelectorAll('.vid,.sl-foot,.rf-lv').forEach(v=>v.remove());return {kind:s.dataset.kind,app:s.dataset.app,title:s.dataset.title,text:c.textContent.replace(/\\s+/g,' ').trim()}})""")
         ctx2, pg = await ctxpage(b)
         await pg.goto(U + '#/entry'); await pg.click('[data-mode=browse]'); await pg.click('.u-track input[value=all] + .u-track-box'); await pg.click('#u-setup button[type=submit]')
         await pg.wait_for_selector('#sl-booklet .screen.is-current')
-        upages = await pg.evaluate("""[...document.querySelectorAll('#book .screen')].map(s=>{const c=s.cloneNode(true);c.querySelectorAll('.vid').forEach(v=>v.remove());return {kind:s.dataset.kind,app:s.dataset.app,title:s.dataset.title,text:c.textContent.replace(/\\s+/g,' ').trim()}})""")
+        upages = await pg.evaluate("""[...document.querySelectorAll('#book .screen')].map(s=>{const c=s.cloneNode(true);c.querySelectorAll('.vid,.sl-foot,.rf-lv').forEach(v=>v.remove());return {kind:s.dataset.kind,app:s.dataset.app,title:s.dataset.title,text:c.textContent.replace(/\\s+/g,' ').trim()}})""")
         def norm_eyebrow(t): return re.sub(r'تطبيق \d+ من \d+', '', t)
         for kind in ['app', 'guide', 'lib', 'refs']:
             a = [x for x in v3pages if x['kind'] == kind]; c = [x for x in upages if x['kind'] == kind]
             same = len(a) == len(c) and all(norm_eyebrow(x['text']) == norm_eyebrow(y['text']) for x, y in zip(a, c))
             check(same, f'الكتيب: نص صفحات «{kind}» مطابق حرفيًا لـ V3 ({len(c)} صفحة){" عدا قسم الفيديو" if kind == "app" else ""}')
         cv = next(x for x in v3pages if x['kind'] == 'closing')['text']; cu = next(x for x in upages if x['kind'] == 'closing')['text']
+        OLD_GREET, NEW_GREET = 'منسوباتي الكريمات، وطالباتي العزيزات،', 'الزميلات الكريمات، والمستفيدات العزيزات،'   # [تحديث المحتوى النهائي] التحية المعتمدة
         old_tag = 'مبادرة للتمكين الرقمي وتوظيف التقنيات الذكية في البيئة المدرسية'; new_tag = 'مبادرة للتمكين القيادي باستخدام أدوات الذكاء الاصطناعي وتطبيقات منصة مدرستي'
-        check(cv.replace(old_tag, new_tag) == cu, 'الكتيب: كلمة المديرة مطابقة لـ V3 مع العبارة التعريفية الجديدة فقط')
+        check(cv.replace(old_tag, new_tag).replace(OLD_GREET, NEW_GREET) == cu, 'الكتيب: كلمة المديرة مطابقة لـ V3 مع العبارة التعريفية الجديدة فقط')
         check(not any(x['kind'] in ('cover', 'about') for x in upages), 'الكتيب: لا يتكرر الغلاف أو صفحة التعريف داخل الكتيب')
         # الإظهار بحسب الفئة: مطابقة عناصر data-for المخفية لكل فئة
         for role in ['prin', 'admin', 'teach', 'stud']:
@@ -133,6 +134,7 @@ async def main():
             await pg.wait_for_timeout(200)
             u = await pg.evaluate("""({hid:[...document.querySelectorAll('#book [data-for]')].map(e=>e.hidden), vis:[...document.querySelectorAll('#book .screen')].filter(s=>!s.hidden&&s.dataset.kind!=='role').map(s=>s.dataset.title)})""")
             check(v['hid'] == u['hid'], f'الكتيب: المحتوى الخاص بفئة «{role}» يطابق إظهار V3 ({sum(1 for x in u["hid"] if not x)} عنصرًا ظاهرًا)')
+            u['vis'] = [t for t in u['vis'] if t != 'من الفكرة إلى التطبيق مع Lovable']   # [تحديث المحتوى النهائي] صفحة إثرائية جديدة لكل الفئات، تُختبر في content_update_test.py
             check(v['vis'] == u['vis'], f'الكتيب: صفحات فئة «{role}» تطابق V3: {u["vis"]}')
         await ctx.close()
         # [خطوة 3] حدود الاسم تُقاس بموضعه المرئي داخل إطاره؛ مقاييس El Messiri الفعلية تجعل scrollHeight أكبر من الحبر المرئي

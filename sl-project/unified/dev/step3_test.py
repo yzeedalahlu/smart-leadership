@@ -135,7 +135,7 @@ async def main():
         ctx = await newctx(b); pv = await page(ctx, 'v3'); pg = await page(ctx, 'browse')
         await pv.goto(V3); await pv.wait_for_timeout(600)
         # [فيديوهات الشرح] قسم الفيديو (.vid) خارج المقارنة: تغيّر عمدًا من «سيُضاف فيديو الشرح قريبًا» إلى المشغل، ويُختبر في videos_test.py
-        get = "[...document.querySelectorAll('#book .screen')].map(s=>{const c=s.cloneNode(true);c.querySelectorAll('.vid').forEach(v=>v.remove());return {kind:s.dataset.kind,app:s.dataset.app,text:c.textContent.replace(/\\s+/g,' ').trim()}})"
+        get = "[...document.querySelectorAll('#book .screen')].map(s=>{const c=s.cloneNode(true);c.querySelectorAll('.vid,.sl-foot,.rf-lv').forEach(v=>v.remove());return {kind:s.dataset.kind,app:s.dataset.app,text:c.textContent.replace(/\\s+/g,' ').trim()}})"
         v3pages = await pv.evaluate(get)
         await pg.goto(U + '#/entry'); await pg.click('[data-mode=browse]'); await pg.click('.u-track input[value=all] + .u-track-box'); await pg.click('#u-setup button[type=submit]')
         await pg.wait_for_selector('#sl-booklet .screen.is-current')
@@ -145,9 +145,10 @@ async def main():
         for kind in kinds:
             a = [x for x in v3pages if x['kind'] == kind]; c = [x for x in upages if x['kind'] == kind]
             check(len(a) == len(c) and all(norm(x['text']) == norm(y['text']) for x, y in zip(a, c)), f'المحتوى: صفحات «{kind}» مطابقة حرفيًا لـ V3 ({len(c)}){" عدا قسم الفيديو" if kind == "app" else ""}')
+        OLD_GREET, NEW_GREET = 'منسوباتي الكريمات، وطالباتي العزيزات،', 'الزميلات الكريمات، والمستفيدات العزيزات،'   # [تحديث المحتوى النهائي] التحية المعتمدة
         old_tag = 'مبادرة للتمكين الرقمي وتوظيف التقنيات الذكية في البيئة المدرسية'; new_tag = 'مبادرة للتمكين القيادي باستخدام أدوات الذكاء الاصطناعي وتطبيقات منصة مدرستي'
         cv = next(x for x in v3pages if x['kind'] == 'closing')['text']; cu = next(x for x in upages if x['kind'] == 'closing')['text']
-        check(cv.replace(old_tag, new_tag) == cu and 'نص مقترح بانتظار اعتماد مديرة المدرسة' in cu, 'كلمة المديرة مطابقة، ووسم المسودة باقٍ «نص مقترح بانتظار اعتماد مديرة المدرسة»')
+        check(cv.replace(old_tag, new_tag).replace(OLD_GREET, NEW_GREET) == cu and 'نص مقترح بانتظار اعتماد مديرة المدرسة' in cu, 'كلمة المديرة مطابقة، ووسم المسودة باقٍ «نص مقترح بانتظار اعتماد مديرة المدرسة»')
         apps = [x for x in upages if x['kind'] == 'app']
         tabs = await pg.evaluate("[...document.querySelectorAll('#book .screen.app')].map(s=>s.querySelectorAll('[role=tab]').length)")
         check(len(apps) == 6 and tabs == [6] * 6, 'التطبيقات الستة بتبويباتها الستة')
@@ -168,7 +169,7 @@ async def main():
             n = await pg.evaluate("[...document.querySelectorAll('#sl-booklet .pl')].filter(e=>!e.hidden).length")
             check((n > 0) == expect_some, f'المكتبة: البحث «{term}» ← {n} نتيجة')
         await pg.evaluate("document.querySelector('[data-libclear]').click()")
-        refs = await pg.evaluate("[...document.querySelectorAll('#sl-booklet .screen.refs a')].map(a=>a.href)")
+        refs = await pg.evaluate("[...document.querySelectorAll('#sl-booklet .screen.refs .rf:not(.rf-lv) a')].map(a=>a.href)")   # بطاقة Lovable تُختبر في content_update_test.py
         check(len(refs) == 27 and len(set(refs)) >= 21 and all(r.startswith('https://') for r in refs), f'المراجع الرسمية: {len(refs)} رابطًا https')
         await ctx.close()
         # النسخ الفعلي إلى الحافظة

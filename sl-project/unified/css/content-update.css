@@ -1,0 +1,92 @@
+/* =====================================================================
+   المنصة الموحدة · تحديث المحتوى النهائي
+   1) تذييل الكتيب الموحد (.sl-foot)   2) الموضوع الإثرائي Lovable (.lv-*)
+   بألوان الهوية المعتمدة وخطوطها ومتغيراتها (--petrol --teal --gold ...).
+   ===================================================================== */
+
+/* ---------- 1) التذييل الموحد: في مجرى الصفحة، غير ثابت، بلا علامة مائية ---------- */
+.v3 .sl-foot{margin-top:2.75rem;padding:1.35rem 1rem 0;border-top:1px solid var(--line);text-align:center;display:grid;justify-items:center;gap:.1rem;color:var(--ink2);line-height:1.7}
+.v3 .sl-foot-orn{display:block;width:min(13.75rem,70%);margin:-2.05rem auto .55rem;background:#fff;padding-inline:.6rem}
+.v3 .sl-foot-orn svg{display:block;width:100%;height:auto}
+.v3 .sl-foot p{margin:0}
+.v3 .sl-foot-name{font:700 1rem/1.6 "El Messiri","Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;color:var(--petrol)}
+.v3 .sl-foot-credit{font-size:.875rem;font-weight:700;color:var(--ink)}
+.v3 .sl-foot-rights{font-size:.8125rem;color:var(--ink2)}
+.v3 .closing .sl-foot{margin-top:2rem}
+@media (max-width:480px){.v3 .sl-foot{margin-top:2.25rem;padding-inline:.25rem}.v3 .sl-foot-credit{font-size:.8125rem}}
+@media print{.v3 .sl-foot{break-inside:avoid;margin-top:1.5rem;padding-top:.8rem}}
+
+/* ---------- 2) من الفكرة إلى التطبيق مع Lovable ---------- */
+.v3 .lv-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:1.25rem;padding:1.5rem 1.5rem 1.4rem;border-radius:var(--r);
+ background:linear-gradient(135deg,#0B3A42 0%,#14525C 48%,#1A7B75 100%);color:#fff;box-shadow:0 14px 34px rgba(11,58,66,.22)}
+.v3 .lv-hero h2{margin:0;font:700 clamp(1.45rem,1.1rem + 1.4vw,2rem)/1.45 "El Messiri","Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;color:#fff}
+.v3 .lv-hero h2 .en{display:block;direction:ltr;text-align:right;font:700 .75rem/1.6 Tajawal,"Segoe UI",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#BFE6E0;margin-top:.15rem}
+.v3 .lv-hero-t{position:relative;z-index:1;min-width:0}
+.v3 .lv-sub{margin:.55rem 0 0;font-size:1.0625rem;color:#E7F5F2}
+.v3 .lv-hero .badge{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28)}
+.v3 .lv-hero .badge.gold{background:var(--gold-l);color:var(--gold-d);border-color:#EAD9AE}
+.v3 .lv-logo{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:5.25rem;height:5.25rem;border-radius:1.4rem;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.v3 .lv-logo img{width:3.5rem;height:3.5rem;object-fit:contain}
+.v3 .lv-word{font:800 1.05rem/1 "Segoe UI",system-ui,Arial,sans-serif;color:var(--petrol-d);letter-spacing:-.01em}
+.v3 .lv-hero-orn{position:absolute;inset-inline-end:-1.75rem;inset-block-start:-1.75rem;width:9.5rem;height:9.5rem;fill:none;stroke:rgba(216,182,110,.55);opacity:.8}
+.v3 .lv-indep{display:flex;gap:.65rem;align-items:flex-start;margin:1rem 0 0;padding:.8rem 1rem;border-radius:var(--r-s);background:var(--gold-l);border-inline-start:4px solid var(--gold);line-height:1.85}
+.v3 .lv-indep .ico{color:var(--gold-d);margin-top:.25rem}
+.v3 .lv-sec{margin-top:1.6rem}
+.v3 .lv-sec h3{display:flex;align-items:center;gap:.6rem;margin:0 0 .75rem;font:700 1.25rem/1.5 "El Messiri","Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;color:var(--petrol)}
+.v3 .lv-hi{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:.8rem;background:linear-gradient(135deg,var(--mint),#fff);border:1px solid var(--mint2);color:var(--teal-d);flex:none}
+.v3 .lv-what p{margin:0;padding:1rem 1.15rem;border-radius:var(--r-s);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.v3 .lv-uses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:.75rem}
+.v3 .lv-uses li{display:flex;gap:.75rem;align-items:flex-start;padding:.95rem 1rem;border-radius:var(--r-s);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s}
+.v3 .lv-uses li:hover{transform:translateY(-2px);border-color:var(--mint2)}
+.v3 .lv-uses b{display:block;color:var(--petrol);font-size:1.0625rem}
+.v3 .lv-uses p{margin:.15rem 0 0;color:var(--ink2);font-size:.95rem;line-height:1.75}
+.v3 .lv-uses .role-ic{margin:0}
+
+/* خطوات الاستخدام: مسار تفاعلي بمؤشر تقدم */
+.v3 .lv-flow{position:relative;--lv-p:calc(var(--lv-at) / (var(--lv-n) - 1))}
+.v3 .lv-flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--lv-n),minmax(0,1fr));gap:.75rem;position:relative}
+.v3 .lv-rail{position:absolute;top:1.6rem;inset-inline:calc(100% / var(--lv-n) / 2);height:4px;border-radius:4px;background:var(--mint2)}
+.v3 .lv-rail i{position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--lv-p) * 100%);border-radius:inherit;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .5s cubic-bezier(.2,.7,.2,1)}
+[dir=rtl] .v3 .lv-rail i{background:linear-gradient(270deg,var(--gold),var(--teal))}
+.v3 .lv-step{all:unset;box-sizing:border-box;display:grid;grid-template-rows:auto 1fr;align-content:start;justify-items:center;gap:.55rem;width:100%;height:100%;text-align:center;cursor:pointer;border-radius:var(--r-s)}
+.v3 .lv-step:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.v3 .lv-node{position:relative;z-index:1;display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:1rem;background:#fff;border:2px solid var(--mint2);color:var(--teal-d);transition:background .3s,border-color .3s,color .3s,transform .3s cubic-bezier(.2,.7,.2,1)}
+.v3 .lv-node em{position:absolute;inset-inline-end:-.45rem;inset-block-start:-.45rem;display:grid;place-items:center;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--gold);color:#fff;font:800 .75rem/1 Tajawal,sans-serif;font-style:normal}
+.v3 .lv-st{display:grid;align-content:start;gap:.15rem;padding:.75rem .7rem .85rem;border-radius:var(--r-s);background:#fff;border:1px solid var(--line);width:100%;height:100%;transition:border-color .3s,box-shadow .3s,background .3s}
+.v3 .lv-st small{font-size:.75rem;font-weight:700;color:var(--teal-d)}
+.v3 .lv-st b{color:var(--petrol);font-size:1rem;line-height:1.55}
+.v3 .lv-st span{color:var(--ink2);font-size:.875rem;line-height:1.7}
+.v3 .lv-flow li.done .lv-node{border-color:var(--teal);color:var(--teal-d);background:var(--mint)}
+.v3 .lv-flow li.on .lv-node{background:linear-gradient(135deg,var(--petrol),var(--teal));border-color:transparent;color:#fff;transform:translateY(-2px) scale(1.06);box-shadow:0 8px 18px rgba(20,82,92,.28)}
+.v3 .lv-flow li.on .lv-st{border-color:var(--teal);background:linear-gradient(180deg,#fff,var(--mint));box-shadow:var(--shadow)}
+.v3 .lv-step:hover .lv-st{border-color:var(--mint2)}
+.v3 .lv-flow-hint{display:flex;gap:.5rem;align-items:flex-start;margin:.75rem 0 0;color:var(--ink2);font-size:.875rem}
+.v3 .lv-flow-hint .ico{color:var(--gold);margin-top:.2rem}
+@media (max-width:760px){
+ .v3 .lv-flow ol{grid-template-columns:1fr;gap:.6rem}
+ .v3 .lv-rail{top:1.6rem;bottom:1.6rem;height:auto;width:4px;inset-inline:1.5rem auto}
+ .v3 .lv-rail i{width:auto;inset-inline:0;height:calc(var(--lv-p) * 100%);transition:height .5s cubic-bezier(.2,.7,.2,1);background:linear-gradient(180deg,var(--gold),var(--teal))!important}
+ .v3 .lv-step{grid-template-rows:none;grid-template-columns:auto minmax(0,1fr);justify-items:stretch;align-items:center;text-align:start;gap:.8rem}
+}
+.v3 .lv-try .prompt{margin-top:0}
+.v3 .lv-safe ul{list-style:none;margin:0 0 .8rem;padding:0;display:grid;gap:.45rem}
+.v3 .lv-safe li{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem .85rem;border-radius:var(--r-s);background:#fff;border:1px solid var(--line)}
+.v3 .lv-safe li .ico{color:var(--ok);margin-top:.3rem}
+.v3 .lv-open{display:grid;justify-items:center;gap:.45rem;margin-top:1.75rem;padding:1.1rem;border-radius:var(--r);background:linear-gradient(135deg,var(--mint),#fff 60%,var(--gold-l));border:1px solid var(--line)}
+.v3 .lv-open small{color:var(--ink2);font-size:.8125rem;text-align:center}
+.v3 .lovable .refs{margin-top:1.25rem}
+.v3 .rf-lv{border-top:3px solid var(--gold)}
+.v3 .rf-lv .rf-app small{display:block;color:var(--ink2);font-size:.75rem;margin-top:.25rem}
+@media (max-width:480px){
+ .v3 .lv-hero{flex-direction:column;align-items:flex-start;padding:1.25rem 1.1rem;gap:.9rem}
+ .v3 .lv-logo{width:4.25rem;height:4.25rem;border-radius:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){
+ .v3 .lv-rail i,.v3 .lv-node,.v3 .lv-st,.v3 .lv-uses li{transition:none}
+ .v3 .lv-flow li.on .lv-node{transform:none}
+}
+@media print{
+ .v3 .lv-hero{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .v3 .lv-flow-hint,.v3 .lv-open .btn{display:none!important}
+ .v3 .lv-flow li .lv-node{transform:none}
+}

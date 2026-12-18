@@ -13,6 +13,9 @@
      (#fill) حتى لا يُفهم نسبةَ إكمال.
    - المحتوى من SL.content.booklet (ملفات V3 المطابقة بالبايت)، والعبارة
      التعريفية الجديدة في الكلمة الختامية.
+   - [تحديث المحتوى النهائي] الموضوع الإثرائي الثاني «من الفكرة إلى التطبيق
+     مع Lovable» (SL.content.lovable) بعد هندسة البرومبت، وبطاقته في المراجع،
+     وتذييل موحد في آخر كل صفحة (SL.footer).
    ===================================================================== */
 (function (SL) {
 'use strict';
@@ -70,8 +73,8 @@ const ico = (n, c = '') => `<svg class="ico ${c}" aria-hidden="true" focusable="
 const APP_ICON = ['copilot', 'flow', 'list', 'book', 'board', 'notebook'];
 const ROLE_ICON = { prin: 'star8', admin: 'admin', teach: 'teacher', stud: 'student', all: 'layers' };
 const ROLE_ORDER = ['prin', 'admin', 'teach', 'stud', 'all'];
-const KIND_ICON = { cover: 'star8', about: 'about', role: 'index', guide: 'wand', lib: 'library', refs: 'book', closing: 'star8', measure: 'target' };   // [دمج] role: الفهرس، measure: قياس الأثر
-const KIND_SUB = { cover: 'Smart Leadership', about: 'About the Initiative', role: 'Contents & guide', guide: 'Prompt Engineering', lib: 'Smart Prompt Library', refs: 'Official references', closing: 'Closing word', measure: 'Impact measurement' };
+const KIND_ICON = { cover: 'star8', about: 'about', role: 'index', guide: 'wand', lovable: 'spark', lib: 'library', refs: 'book', closing: 'star8', measure: 'target' };   // [دمج] role: الفهرس، measure: قياس الأثر
+const KIND_SUB = { cover: 'Smart Leadership', about: 'About the Initiative', role: 'Contents & guide', guide: 'Prompt Engineering', lovable: 'Enrichment · Lovable', lib: 'Smart Prompt Library', refs: 'Official references', closing: 'Closing word', measure: 'Impact measurement' };
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- التفضيلات: [دمج] الفئة من المسار المحفوظ في المنصة؛ حجم الخط بمفتاح V3 نفسه ---------- */
@@ -87,7 +90,7 @@ function screen(html, cls, props) {
   const s = document.createElement('section');
   s.className = 'screen ' + cls;
   Object.assign(s.dataset, props);
-  s.innerHTML = html;
+  s.innerHTML = html + SL.footer.render();   // [تحديث المحتوى النهائي] التذييل الموحد
   book.append(s); pages.push(s);
   return s;
 }
@@ -315,6 +318,33 @@ const guide = screen(`<header class="sec-head"><h2>${PE.title}<span class="en">$
  <p class="pe-note" data-for="prin admin stud">${ico('about')}<span>${PE.libOther}</span></p>`,
  'guide', { kind: 'guide', title: PE.title, toc: '1' });
 
+/* ---------- [تحديث المحتوى النهائي] الموضوع الإثرائي: من الفكرة إلى التطبيق مع Lovable ---------- */
+const LV = SL.content.lovable;
+const lvLogo = LV.logo ? `<img src="${LV.logo}" alt="${LV.logoAlt}" width="64" height="64" decoding="async">` : `<span class="lv-word" lang="en" dir="ltr">Lovable</span>`;
+const lvRefs = r => `<li><a href="${r.url}" target="_blank" rel="noopener"><bdi>${r.t}</bdi>${ico('ext')}</a><span class="lang ${r.lang}">${r.lang === 'ar' ? 'بالعربية' : 'بالإنجليزية'}</span></li>`;
+const lovablePage = screen(`<header class="lv-hero">
+  <span class="lv-logo">${lvLogo}</span>
+  <div class="lv-hero-t"><h2>${LV.title}<span class="en">${LV.en}</span></h2>${badges(LV.badges)}<p class="lv-sub">${LV.sub}</p></div>
+  <svg class="lv-hero-orn" viewBox="0 0 120 120" aria-hidden="true" focusable="false">${SL.geo.rosette(60, 60, 54, { sw: .9 })}</svg>
+ </header>
+ <p class="lv-indep">${ico('shield')}<span>${LV.independent}</span></p>
+ <section class="lv-sec lv-what" aria-labelledby="lv-what-h"><h3 id="lv-what-h"><span class="lv-hi" aria-hidden="true">${ico('about')}</span>${LV.what.t}</h3><p>${LV.what.d}</p></section>
+ <section class="lv-sec" aria-labelledby="lv-uses-h"><h3 id="lv-uses-h"><span class="lv-hi" aria-hidden="true">${ico('target')}</span>${LV.usesTitle}</h3>
+  <ul class="lv-uses">${LV.uses.map(u => `<li><span class="role-ic">${ico(ROLE_ICON[u.r])}</span><div><b>${u.t}</b><p>${u.d}</p></div></li>`).join('')}</ul></section>
+ <section class="lv-sec" aria-labelledby="lv-steps-h"><h3 id="lv-steps-h"><span class="lv-hi" aria-hidden="true">${ico('guide')}</span>${LV.stepsTitle}</h3>
+  <div class="lv-flow" style="--lv-n:${LV.steps.length};--lv-at:0">
+   <span class="lv-rail" aria-hidden="true"><i></i></span>
+   <ol>${LV.steps.map((x, n) => `<li${n === 0 ? ' class="on"' : ''}><button type="button" class="lv-step" data-lvstep="${n}" aria-pressed="${n === 0}"><span class="lv-node" aria-hidden="true">${ico(x.i)}<em>${n + 1}</em></span><span class="lv-st"><small>الخطوة ${n + 1}</small><b>${x.t}</b><span>${x.d}</span></span></button></li>`).join('')}</ol>
+  </div>
+  <p class="lv-flow-hint">${ico('bulb')}<span>اضغطي على أي خطوة لإبرازها، وتابعي التقدم على المسار.</span></p></section>
+ <section class="lv-sec lv-try" aria-labelledby="lv-try-h"><h3 id="lv-try-h"><span class="lv-hi" aria-hidden="true">${ico('wand')}</span>${LV.tryTitle}</h3>${copyBox(LV.prompt)}<p class="p-note">${LV.tryNote}</p></section>
+ <section class="lv-sec lv-safe" aria-labelledby="lv-safe-h"><h3 id="lv-safe-h"><span class="lv-hi" aria-hidden="true">${ico('shield')}</span>${LV.safeTitle}</h3>
+  <ul>${LV.safe.map(t => `<li>${ico('check')}<span>${t}</span></li>`).join('')}</ul>
+  <p class="pe-caution">${ico('about')}<span>${LV.ageNote}</span></p></section>
+ <div class="lv-open"><a class="btn solid" href="${LV.url}" target="_blank" rel="noopener"><span>${LV.open}</span>${ico('ext')}</a><small>${LV.openNote} · <bdi dir="ltr">lovable.dev</bdi></small></div>
+ <details class="refs"><summary>${ico('book')}المراجع الرسمية</summary><ul>${LV.refs.map(lvRefs).join('')}</ul><p>تاريخ الاطلاع: ${LV.refsDate}</p></details>`,
+ 'lovable', { kind: 'lovable', title: LV.title, toc: '1' });
+
 /* ---------- مكتبتي الذكية للبرومبتات التعليمية (المرحلة الرابعة) ---------- */
 const L = LIBRARY, LM = L.meta, LS = L.source;
 const CAT = Object.fromEntries(L.cats.map(c => [c.id, c]));
@@ -404,7 +434,10 @@ const refsPage = screen(`<header class="sec-head"><h2>${REFS_PAGE.title}<span cl
  <ul class="refs-grid">${apps.map((a, k) => `<li class="rf">
    <header><span class="app-badge sm">${ico(APP_ICON[k])}</span><div><h3><bdi>${a.n}</bdi></h3><p>${a.kind}</p></div></header>
    <ul>${a.refs.map(r => `<li><a href="${r.url}" target="_blank" rel="noopener"><bdi>${r.t}</bdi>${ico('ext')}</a><span class="lang ${r.lang}">${r.lang === 'ar' ? 'بالعربية' : 'بالإنجليزية'}</span></li>`).join('')}</ul>
-   <p class="rf-app"><a href="${a.url}" target="_blank" rel="noopener">${ico('ext')}<span>رابط فتح التطبيق</span></a></p></li>`).join('')}</ul>
+   <p class="rf-app"><a href="${a.url}" target="_blank" rel="noopener">${ico('ext')}<span>رابط فتح التطبيق</span></a></p></li>`).join('')}
+  <li class="rf rf-lv"><header><span class="app-badge sm">${ico('spark')}</span><div><h3><bdi>Lovable</bdi></h3><p>موضوع إثرائي اختياري · منصة مستقلة</p></div></header>
+   <ul>${LV.refs.map(lvRefs).join('')}</ul>
+   <p class="rf-app"><a href="${LV.url}" target="_blank" rel="noopener">${ico('ext')}<span>الموقع الرسمي</span></a> <small>تاريخ الاطلاع: ${LV.refsDate}</small></p></li></ul>
  <p class="pe-note">${ico('book')}<span><strong>${REFS_PAGE.rc.t}:</strong> ${REFS_PAGE.rc.d}</span></p>
  <p class="pe-caution">${ico('about')}<span>${REFS_PAGE.note}</span></p>`,
  'refs', { kind: 'refs', title: 'المراجع الرسمية', toc: '1' });
@@ -451,7 +484,7 @@ const prev = $('#prev', root), next = $('#next', root), home = $('#home', root),
 const visible = () => pages.filter(p => st.role === 'all' || (p.dataset.app !== undefined ? apps[p.dataset.app].r.includes(st.role) : (!p.dataset.roles || p.dataset.roles.split(' ').includes(st.role))));
 let i = 0, cur = null;
 // V3: الانتقال إلى صفحة بعينها مهما تغير ترتيبها أو عدد الصفحات الظاهرة
-const NAMED = { pick: pickPage, lib, measure: measurePage };   // [دمج] cover ← غلاف المنصة (opts.onHome)
+const NAMED = { pick: pickPage, lib, lovable: lovablePage, measure: measurePage };   // [دمج] cover ← غلاف المنصة (opts.onHome)
 const at = p => Math.max(0, visible().indexOf(p));
 
 function routeItem(p, k) {
@@ -592,6 +625,7 @@ document.addEventListener('click', e => {
     return;
   }
   if (d.copy !== undefined) { copyPrompt(b); return; }
+  if (d.lvstep !== undefined) { lvStep(s, +d.lvstep); return; }
   if (d.jump) { const t = document.getElementById(d.jump); if (t) { t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); const h = $('h3', t); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } return; }
   if (d.libf) { libState.cat = d.libf; libApply(); return; }
   if (d.libcat) { libState.cat = d.libcat; libApply(); const h = $('#lib-list-h'); h.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); h.focus({ preventScroll: true }); return; }
@@ -604,6 +638,10 @@ document.addEventListener('click', e => {
   if (q && d.retry !== undefined) { resetQuiz(q); return; }
 }, { signal });
 
+function lvStep(s, j) {   // [Lovable] إبراز الخطوة وتحريك مؤشر التقدم
+  const f = $('.lv-flow', s); f.style.setProperty('--lv-at', j);
+  $$('.lv-step', f).forEach((b, n) => { b.setAttribute('aria-pressed', n === j); b.parentNode.classList.toggle('on', n === j); b.parentNode.classList.toggle('done', n < j); });
+}
 function selectTab(s, j, focus) {
   $$('[data-tab]', s).forEach((t, n) => { t.setAttribute('aria-selected', n === j); t.tabIndex = n === j ? 0 : -1; if (focus && n === j) t.focus(); });
   $$('[data-panel]', s).forEach(p => p.classList.toggle('on', +p.dataset.panel === j));
