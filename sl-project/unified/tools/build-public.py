@@ -4,7 +4,7 @@
     SUPABASE_URL=https://xxxx.supabase.co SUPABASE_PUBLISHABLE_KEY=sb_publishable_... \
     python3 tools/build-public.py [مجلد_الإخراج=dist] [--zip ملف.zip]
 بدون المتغيرين تُبنى النسخة بإعدادات فارغة (التصفح الحر يعمل، والرحلة تعرض رسالة «لم يُضبط الاتصال»).
-تُضمَّن فقط:  index.html · css/ · js/ (دون config.example.js) · assets/
+تُضمَّن فقط:  index.html · watch.html · css/ · js/ (دون config.example.js) · assets/
 تُستبعد دائمًا: supabase/ (SQL والمراجعة الأمنية) · dev/ (الاختبارات وخادم المحاكاة) · tools/ · docs/ (اللقطات)
                · التقارير *.md · .gitignore · أي ملف توقيع أو .env
 وتفحص الناتج قبل الانتهاء، وتتوقف بخطأ إن وجدت:
@@ -33,7 +33,8 @@ if url and not re.fullmatch(r'https://[a-z0-9-]+(\.[a-z0-9-]+)+', url, re.I): sy
 
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
-shutil.copy2(os.path.join(SRC, 'index.html'), OUT)
+for f in ('index.html', 'watch.html'):   # watch.html: صفحة مشاهدة فيديو الشرح (رموز QR)
+    shutil.copy2(os.path.join(SRC, f), OUT)
 skip = lambda d, names: [n for n in names if n in ('config.example.js',) or re.search(r'signature', n, re.I) or n.startswith('.')]
 for d in ('css', 'js', 'assets'):
     shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d), ignore=skip)

@@ -1,0 +1,34 @@
+{
+ "4G · الحالية": {
+  "dcl_ms": 814,
+  "load_ms": 962,
+  "first_kb": 688,
+  "after_booklet_kb": 739,
+  "mp4_kb": 0,
+  "posters_kb": 0
+ },
+ "4G · التطويرية": {
+  "dcl_ms": 824,
+  "load_ms": 972,
+  "first_kb": 697,
+  "after_booklet_kb": 748,
+  "mp4_kb": 0,
+  "posters_kb": 0
+ },
+ "كمبيوتر (شبكة سريعة) · الحالية": {
+  "dcl_ms": 196,
+  "load_ms": 196,
+  "first_kb": 688,
+  "after_booklet_kb": 739,
+  "mp4_kb": 0,
+  "posters_kb": 0
+ },
+ "كمبيوتر (شبكة سريعة) · التطويرية": {
+  "dcl_ms": 187,
+  "load_ms": 187,
+  "first_kb": 697,
+  "after_booklet_kb": 1183,
+  "mp4_kb": 0,
+  "posters_kb": 435
+ }
+}

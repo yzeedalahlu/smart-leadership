@@ -1,0 +1,737 @@
+{
+ "passed": 182,
+ "total": 182,
+ "fails": [],
+ "js_errors": [],
+ "external_requests": [],
+ "results": [
+  {
+   "ok": true,
+   "check": "journey-prin-d: فيديوهات المسار ['copilot-studio', 'power-automate', 'microsoft-lists']"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-d: لا تظهر «سيُضاف فيديو الشرح قريبًا»"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-d/copilot-studio: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-d/copilot-studio: رمز QR ← https://localhost:8766/unified/watch.html?v=copilot-studio"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-d/power-automate: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-d/power-automate: رمز QR ← https://localhost:8766/unified/watch.html?v=power-automate"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-d/microsoft-lists: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-d/microsoft-lists: رمز QR ← https://localhost:8766/unified/watch.html?v=microsoft-lists"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-d: لم يُطلب أي ملف فيديو أثناء فتح الصفحات والتنقل (0 طلب)"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-d: لا تشغيل تلقائي"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-d: التشغيل بالضغط داخل المنصة (copilot-studio.mp4، 1920×1080، 89.6 ث)"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-d: يُطلب ملف الفيديو المختار فقط بعد الضغط"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-d: يتوقف الفيديو عند الانتقال إلى صفحة أخرى"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-m: فيديوهات المسار ['copilot-studio', 'power-automate', 'microsoft-lists']"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-m: لا تظهر «سيُضاف فيديو الشرح قريبًا»"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-m/copilot-studio: مشغل 16:9 بعرض 322px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-m/copilot-studio: رمز QR ← https://localhost:8766/unified/watch.html?v=copilot-studio"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-m/power-automate: مشغل 16:9 بعرض 322px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-m/power-automate: رمز QR ← https://localhost:8766/unified/watch.html?v=power-automate"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-m/microsoft-lists: مشغل 16:9 بعرض 322px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-m/microsoft-lists: رمز QR ← https://localhost:8766/unified/watch.html?v=microsoft-lists"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-m: لم يُطلب أي ملف فيديو أثناء فتح الصفحات والتنقل (0 طلب)"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-m: لا تشغيل تلقائي"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-m: التشغيل بالضغط داخل المنصة (copilot-studio.mp4، 1920×1080، 89.6 ث)"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-m: يُطلب ملف الفيديو المختار فقط بعد الضغط"
+  },
+  {
+   "ok": true,
+   "check": "journey-prin-m: يتوقف الفيديو عند الانتقال إلى صفحة أخرى"
+  },
+  {
+   "ok": true,
+   "check": "browse-prin-d: فيديوهات المسار ['copilot-studio', 'power-automate', 'microsoft-lists']"
+  },
+  {
+   "ok": true,
+   "check": "browse-prin-d: لا تظهر «سيُضاف فيديو الشرح قريبًا»"
+  },
+  {
+   "ok": true,
+   "check": "browse-prin-d/copilot-studio: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "browse-prin-d/copilot-studio: رمز QR ← https://localhost:8766/unified/watch.html?v=copilot-studio"
+  },
+  {
+   "ok": true,
+   "check": "browse-prin-d/power-automate: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "browse-prin-d/power-automate: رمز QR ← https://localhost:8766/unified/watch.html?v=power-automate"
+  },
+  {
+   "ok": true,
+   "check": "browse-prin-d/microsoft-lists: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "browse-prin-d/microsoft-lists: رمز QR ← https://localhost:8766/unified/watch.html?v=microsoft-lists"
+  },
+  {
+   "ok": true,
+   "check": "browse-prin-d: لم يُطلب أي ملف فيديو أثناء فتح الصفحات والتنقل (0 طلب)"
+  },
+  {
+   "ok": true,
+   "check": "browse-prin-d: لا تشغيل تلقائي"
+  },
+  {
+   "ok": true,
+   "check": "browse-prin-d: التشغيل بالضغط داخل المنصة (copilot-studio.mp4، 1920×1080، 89.6 ث)"
+  },
+  {
+   "ok": true,
+   "check": "browse-prin-d: يُطلب ملف الفيديو المختار فقط بعد الضغط"
+  },
+  {
+   "ok": true,
+   "check": "browse-prin-d: يتوقف الفيديو عند الانتقال إلى صفحة أخرى"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-d: فيديوهات المسار ['copilot-studio', 'power-automate', 'microsoft-lists']"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-d: لا تظهر «سيُضاف فيديو الشرح قريبًا»"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-d/copilot-studio: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-d/copilot-studio: رمز QR ← https://localhost:8766/unified/watch.html?v=copilot-studio"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-d/power-automate: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-d/power-automate: رمز QR ← https://localhost:8766/unified/watch.html?v=power-automate"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-d/microsoft-lists: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-d/microsoft-lists: رمز QR ← https://localhost:8766/unified/watch.html?v=microsoft-lists"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-d: لم يُطلب أي ملف فيديو أثناء فتح الصفحات والتنقل (0 طلب)"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-d: لا تشغيل تلقائي"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-d: التشغيل بالضغط داخل المنصة (copilot-studio.mp4، 1920×1080، 89.6 ث)"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-d: يُطلب ملف الفيديو المختار فقط بعد الضغط"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-d: يتوقف الفيديو عند الانتقال إلى صفحة أخرى"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-m: فيديوهات المسار ['copilot-studio', 'power-automate', 'microsoft-lists']"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-m: لا تظهر «سيُضاف فيديو الشرح قريبًا»"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-m/copilot-studio: مشغل 16:9 بعرض 322px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-m/copilot-studio: رمز QR ← https://localhost:8766/unified/watch.html?v=copilot-studio"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-m/power-automate: مشغل 16:9 بعرض 322px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-m/power-automate: رمز QR ← https://localhost:8766/unified/watch.html?v=power-automate"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-m/microsoft-lists: مشغل 16:9 بعرض 322px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-m/microsoft-lists: رمز QR ← https://localhost:8766/unified/watch.html?v=microsoft-lists"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-m: لم يُطلب أي ملف فيديو أثناء فتح الصفحات والتنقل (0 طلب)"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-m: لا تشغيل تلقائي"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-m: التشغيل بالضغط داخل المنصة (copilot-studio.mp4، 1920×1080، 89.6 ث)"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-m: يُطلب ملف الفيديو المختار فقط بعد الضغط"
+  },
+  {
+   "ok": true,
+   "check": "journey-admin-m: يتوقف الفيديو عند الانتقال إلى صفحة أخرى"
+  },
+  {
+   "ok": true,
+   "check": "browse-admin-d: فيديوهات المسار ['copilot-studio', 'power-automate', 'microsoft-lists']"
+  },
+  {
+   "ok": true,
+   "check": "browse-admin-d: لا تظهر «سيُضاف فيديو الشرح قريبًا»"
+  },
+  {
+   "ok": true,
+   "check": "browse-admin-d/copilot-studio: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "browse-admin-d/copilot-studio: رمز QR ← https://localhost:8766/unified/watch.html?v=copilot-studio"
+  },
+  {
+   "ok": true,
+   "check": "browse-admin-d/power-automate: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "browse-admin-d/power-automate: رمز QR ← https://localhost:8766/unified/watch.html?v=power-automate"
+  },
+  {
+   "ok": true,
+   "check": "browse-admin-d/microsoft-lists: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "browse-admin-d/microsoft-lists: رمز QR ← https://localhost:8766/unified/watch.html?v=microsoft-lists"
+  },
+  {
+   "ok": true,
+   "check": "browse-admin-d: لم يُطلب أي ملف فيديو أثناء فتح الصفحات والتنقل (0 طلب)"
+  },
+  {
+   "ok": true,
+   "check": "browse-admin-d: لا تشغيل تلقائي"
+  },
+  {
+   "ok": true,
+   "check": "browse-admin-d: التشغيل بالضغط داخل المنصة (copilot-studio.mp4، 1920×1080، 89.6 ث)"
+  },
+  {
+   "ok": true,
+   "check": "browse-admin-d: يُطلب ملف الفيديو المختار فقط بعد الضغط"
+  },
+  {
+   "ok": true,
+   "check": "browse-admin-d: يتوقف الفيديو عند الانتقال إلى صفحة أخرى"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-d: فيديوهات المسار ['reading-coach', 'whiteboard', 'class-notebook']"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-d: لا تظهر «سيُضاف فيديو الشرح قريبًا»"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-d/reading-coach: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-d/reading-coach: رمز QR ← https://localhost:8766/unified/watch.html?v=reading-coach"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-d/whiteboard: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-d/whiteboard: رمز QR ← https://localhost:8766/unified/watch.html?v=whiteboard"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-d/class-notebook: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-d/class-notebook: رمز QR ← https://localhost:8766/unified/watch.html?v=class-notebook"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-d: لم يُطلب أي ملف فيديو أثناء فتح الصفحات والتنقل (0 طلب)"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-d: لا تشغيل تلقائي"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-d: التشغيل بالضغط داخل المنصة (reading-coach.mp4، 1920×1080، 85.5 ث)"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-d: يُطلب ملف الفيديو المختار فقط بعد الضغط"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-d: يتوقف الفيديو عند الانتقال إلى صفحة أخرى"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-m: فيديوهات المسار ['reading-coach', 'whiteboard', 'class-notebook']"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-m: لا تظهر «سيُضاف فيديو الشرح قريبًا»"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-m/reading-coach: مشغل 16:9 بعرض 322px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-m/reading-coach: رمز QR ← https://localhost:8766/unified/watch.html?v=reading-coach"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-m/whiteboard: مشغل 16:9 بعرض 322px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-m/whiteboard: رمز QR ← https://localhost:8766/unified/watch.html?v=whiteboard"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-m/class-notebook: مشغل 16:9 بعرض 322px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-m/class-notebook: رمز QR ← https://localhost:8766/unified/watch.html?v=class-notebook"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-m: لم يُطلب أي ملف فيديو أثناء فتح الصفحات والتنقل (0 طلب)"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-m: لا تشغيل تلقائي"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-m: التشغيل بالضغط داخل المنصة (reading-coach.mp4، 1920×1080، 85.5 ث)"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-m: يُطلب ملف الفيديو المختار فقط بعد الضغط"
+  },
+  {
+   "ok": true,
+   "check": "journey-teach-m: يتوقف الفيديو عند الانتقال إلى صفحة أخرى"
+  },
+  {
+   "ok": true,
+   "check": "browse-teach-d: فيديوهات المسار ['reading-coach', 'whiteboard', 'class-notebook']"
+  },
+  {
+   "ok": true,
+   "check": "browse-teach-d: لا تظهر «سيُضاف فيديو الشرح قريبًا»"
+  },
+  {
+   "ok": true,
+   "check": "browse-teach-d/reading-coach: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "browse-teach-d/reading-coach: رمز QR ← https://localhost:8766/unified/watch.html?v=reading-coach"
+  },
+  {
+   "ok": true,
+   "check": "browse-teach-d/whiteboard: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "browse-teach-d/whiteboard: رمز QR ← https://localhost:8766/unified/watch.html?v=whiteboard"
+  },
+  {
+   "ok": true,
+   "check": "browse-teach-d/class-notebook: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "browse-teach-d/class-notebook: رمز QR ← https://localhost:8766/unified/watch.html?v=class-notebook"
+  },
+  {
+   "ok": true,
+   "check": "browse-teach-d: لم يُطلب أي ملف فيديو أثناء فتح الصفحات والتنقل (0 طلب)"
+  },
+  {
+   "ok": true,
+   "check": "browse-teach-d: لا تشغيل تلقائي"
+  },
+  {
+   "ok": true,
+   "check": "browse-teach-d: التشغيل بالضغط داخل المنصة (reading-coach.mp4، 1920×1080، 85.5 ث)"
+  },
+  {
+   "ok": true,
+   "check": "browse-teach-d: يُطلب ملف الفيديو المختار فقط بعد الضغط"
+  },
+  {
+   "ok": true,
+   "check": "browse-teach-d: يتوقف الفيديو عند الانتقال إلى صفحة أخرى"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-d: فيديوهات المسار ['reading-coach', 'whiteboard', 'class-notebook']"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-d: لا تظهر «سيُضاف فيديو الشرح قريبًا»"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-d/reading-coach: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-d/reading-coach: رمز QR ← https://localhost:8766/unified/watch.html?v=reading-coach"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-d/whiteboard: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-d/whiteboard: رمز QR ← https://localhost:8766/unified/watch.html?v=whiteboard"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-d/class-notebook: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-d/class-notebook: رمز QR ← https://localhost:8766/unified/watch.html?v=class-notebook"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-d: لم يُطلب أي ملف فيديو أثناء فتح الصفحات والتنقل (0 طلب)"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-d: لا تشغيل تلقائي"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-d: التشغيل بالضغط داخل المنصة (reading-coach.mp4، 1920×1080، 85.5 ث)"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-d: يُطلب ملف الفيديو المختار فقط بعد الضغط"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-d: يتوقف الفيديو عند الانتقال إلى صفحة أخرى"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-m: فيديوهات المسار ['reading-coach', 'whiteboard', 'class-notebook']"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-m: لا تظهر «سيُضاف فيديو الشرح قريبًا»"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-m/reading-coach: مشغل 16:9 بعرض 322px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-m/reading-coach: رمز QR ← https://localhost:8766/unified/watch.html?v=reading-coach"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-m/whiteboard: مشغل 16:9 بعرض 322px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-m/whiteboard: رمز QR ← https://localhost:8766/unified/watch.html?v=whiteboard"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-m/class-notebook: مشغل 16:9 بعرض 322px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-m/class-notebook: رمز QR ← https://localhost:8766/unified/watch.html?v=class-notebook"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-m: لم يُطلب أي ملف فيديو أثناء فتح الصفحات والتنقل (0 طلب)"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-m: لا تشغيل تلقائي"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-m: التشغيل بالضغط داخل المنصة (reading-coach.mp4، 1920×1080، 85.5 ث)"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-m: يُطلب ملف الفيديو المختار فقط بعد الضغط"
+  },
+  {
+   "ok": true,
+   "check": "journey-stud-m: يتوقف الفيديو عند الانتقال إلى صفحة أخرى"
+  },
+  {
+   "ok": true,
+   "check": "browse-stud-d: فيديوهات المسار ['reading-coach', 'whiteboard', 'class-notebook']"
+  },
+  {
+   "ok": true,
+   "check": "browse-stud-d: لا تظهر «سيُضاف فيديو الشرح قريبًا»"
+  },
+  {
+   "ok": true,
+   "check": "browse-stud-d/reading-coach: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "browse-stud-d/reading-coach: رمز QR ← https://localhost:8766/unified/watch.html?v=reading-coach"
+  },
+  {
+   "ok": true,
+   "check": "browse-stud-d/whiteboard: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "browse-stud-d/whiteboard: رمز QR ← https://localhost:8766/unified/watch.html?v=whiteboard"
+  },
+  {
+   "ok": true,
+   "check": "browse-stud-d/class-notebook: مشغل 16:9 بعرض 276px دون تمرير أفقي"
+  },
+  {
+   "ok": true,
+   "check": "browse-stud-d/class-notebook: رمز QR ← https://localhost:8766/unified/watch.html?v=class-notebook"
+  },
+  {
+   "ok": true,
+   "check": "browse-stud-d: لم يُطلب أي ملف فيديو أثناء فتح الصفحات والتنقل (0 طلب)"
+  },
+  {
+   "ok": true,
+   "check": "browse-stud-d: لا تشغيل تلقائي"
+  },
+  {
+   "ok": true,
+   "check": "browse-stud-d: التشغيل بالضغط داخل المنصة (reading-coach.mp4، 1920×1080، 85.5 ث)"
+  },
+  {
+   "ok": true,
+   "check": "browse-stud-d: يُطلب ملف الفيديو المختار فقط بعد الضغط"
+  },
+  {
+   "ok": true,
+   "check": "browse-stud-d: يتوقف الفيديو عند الانتقال إلى صفحة أخرى"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (كمبيوتر) copilot-studio: «Copilot Studio»، دون تحميل أو تشغيل تلقائي، مع الشعار والتوثيق"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (كمبيوتر) power-automate: «Power Automate»، دون تحميل أو تشغيل تلقائي، مع الشعار والتوثيق"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (كمبيوتر) microsoft-lists: «Microsoft Lists»، دون تحميل أو تشغيل تلقائي، مع الشعار والتوثيق"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (كمبيوتر) reading-coach: «Reading Coach»، دون تحميل أو تشغيل تلقائي، مع الشعار والتوثيق"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (كمبيوتر) whiteboard: «Microsoft Whiteboard»، دون تحميل أو تشغيل تلقائي، مع الشعار والتوثيق"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (كمبيوتر) class-notebook: «OneNote Class Notebook»، دون تحميل أو تشغيل تلقائي، مع الشعار والتوثيق"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (كمبيوتر): لا طلب فيديو قبل الضغط"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (كمبيوتر): التشغيل يعمل"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة: رسالة واضحة لرابط غير صحيح"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (جوال) copilot-studio: «Copilot Studio»، دون تحميل أو تشغيل تلقائي، مع الشعار والتوثيق"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (جوال) power-automate: «Power Automate»، دون تحميل أو تشغيل تلقائي، مع الشعار والتوثيق"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (جوال) microsoft-lists: «Microsoft Lists»، دون تحميل أو تشغيل تلقائي، مع الشعار والتوثيق"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (جوال) reading-coach: «Reading Coach»، دون تحميل أو تشغيل تلقائي، مع الشعار والتوثيق"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (جوال) whiteboard: «Microsoft Whiteboard»، دون تحميل أو تشغيل تلقائي، مع الشعار والتوثيق"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (جوال) class-notebook: «OneNote Class Notebook»، دون تحميل أو تشغيل تلقائي، مع الشعار والتوثيق"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (جوال): لا طلب فيديو قبل الضغط"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة (جوال): التشغيل يعمل"
+  },
+  {
+   "ok": true,
+   "check": "صفحة المشاهدة: رسالة واضحة لرابط غير صحيح"
+  },
+  {
+   "ok": true,
+   "check": "copilot-studio: يعمل ويقفز إلى النهاية (المدة 89.6 ث)"
+  },
+  {
+   "ok": true,
+   "check": "power-automate: يعمل ويقفز إلى النهاية (المدة 86.4 ث)"
+  },
+  {
+   "ok": true,
+   "check": "microsoft-lists: يعمل ويقفز إلى النهاية (المدة 86.4 ث)"
+  },
+  {
+   "ok": true,
+   "check": "reading-coach: يعمل ويقفز إلى النهاية (المدة 85.5 ث)"
+  },
+  {
+   "ok": true,
+   "check": "whiteboard: يعمل ويقفز إلى النهاية (المدة 89.9 ث)"
+  },
+  {
+   "ok": true,
+   "check": "class-notebook: يعمل ويقفز إلى النهاية (المدة 88 ث)"
+  },
+  {
+   "ok": true,
+   "check": "لا أخطاء JavaScript (0)"
+  },
+  {
+   "ok": true,
+   "check": "لا طلبات خارجية (0)"
+  }
+ ]
+}

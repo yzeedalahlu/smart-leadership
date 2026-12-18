@@ -134,7 +134,8 @@ async def main():
         # ------------------------------------------------- 3) مطابقة المحتوى المعروض للمصادر
         ctx = await newctx(b); pv = await page(ctx, 'v3'); pg = await page(ctx, 'browse')
         await pv.goto(V3); await pv.wait_for_timeout(600)
-        get = "[...document.querySelectorAll('#book .screen')].map(s=>({kind:s.dataset.kind,app:s.dataset.app,text:s.textContent.replace(/\\s+/g,' ').trim()}))"
+        # [فيديوهات الشرح] قسم الفيديو (.vid) خارج المقارنة: تغيّر عمدًا من «سيُضاف فيديو الشرح قريبًا» إلى المشغل، ويُختبر في videos_test.py
+        get = "[...document.querySelectorAll('#book .screen')].map(s=>{const c=s.cloneNode(true);c.querySelectorAll('.vid').forEach(v=>v.remove());return {kind:s.dataset.kind,app:s.dataset.app,text:c.textContent.replace(/\\s+/g,' ').trim()}})"
         v3pages = await pv.evaluate(get)
         await pg.goto(U + '#/entry'); await pg.click('[data-mode=browse]'); await pg.click('.u-track input[value=all] + .u-track-box'); await pg.click('#u-setup button[type=submit]')
         await pg.wait_for_selector('#sl-booklet .screen.is-current')
@@ -143,7 +144,7 @@ async def main():
         kinds = sorted(set(x['kind'] for x in v3pages) - {'cover', 'about', 'role', 'closing'})
         for kind in kinds:
             a = [x for x in v3pages if x['kind'] == kind]; c = [x for x in upages if x['kind'] == kind]
-            check(len(a) == len(c) and all(norm(x['text']) == norm(y['text']) for x, y in zip(a, c)), f'المحتوى: صفحات «{kind}» مطابقة حرفيًا لـ V3 ({len(c)})')
+            check(len(a) == len(c) and all(norm(x['text']) == norm(y['text']) for x, y in zip(a, c)), f'المحتوى: صفحات «{kind}» مطابقة حرفيًا لـ V3 ({len(c)}){" عدا قسم الفيديو" if kind == "app" else ""}')
         old_tag = 'مبادرة للتمكين الرقمي وتوظيف التقنيات الذكية في البيئة المدرسية'; new_tag = 'مبادرة للتمكين القيادي باستخدام أدوات الذكاء الاصطناعي وتطبيقات منصة مدرستي'
         cv = next(x for x in v3pages if x['kind'] == 'closing')['text']; cu = next(x for x in upages if x['kind'] == 'closing')['text']
         check(cv.replace(old_tag, new_tag) == cu and 'نص مقترح بانتظار اعتماد مديرة المدرسة' in cu, 'كلمة المديرة مطابقة، ووسم المسودة باقٍ «نص مقترح بانتظار اعتماد مديرة المدرسة»')
@@ -327,19 +328,28 @@ async def main():
             body = body.replace("url:'https://copilotstudio.microsoft.com',video:''", f"url:'https://copilotstudio.microsoft.com',video:'{TEST_URL}'", 1)
             body = body.replace("url:'https://make.powerautomate.com',video:''", "url:'https://make.powerautomate.com',video:'javascript:alert(1)'", 1)
             await route.fulfill(body=body, content_type='application/javascript')
-        ctx = await newctx(b); await ctx.route('**/js/content/source/v3-content.js', lambda r: patched(r, TEST_URL)); pg = await page(ctx, 'qr')
+        NOVID = lambda r: r.fulfill(body='window.SL=window.SL||{};', content_type='application/javascript')   # مسار الاحتياط دون js/content/videos.js
+        ctx = await newctx(b); await ctx.route('**/js/content/source/v3-content.js', lambda r: patched(r, TEST_URL)); await ctx.route('**/js/content/videos.js', NOVID); pg = await page(ctx, 'qr')
         reqs = []; pg.on('request', lambda r: reqs.append(r.url))
         await pg.goto(U + '#/entry'); await pg.click('[data-mode=browse]'); await pg.click('.u-track input[value=prin] + .u-track-box'); await pg.click('#u-setup button[type=submit]')
         await pg.wait_for_selector('#sl-booklet .screen.is-current'); await pg.wait_for_timeout(500)
         q = await pg.evaluate("(()=>{const s=[...document.querySelectorAll('#book .screen.app')];return s.map(x=>({qr:!!x.querySelector('.qrc .code canvas, .qrc .code img'),soon:!!x.querySelector('.vid-soon'),href:(x.querySelector('.qrc a.btn')||{}).href||''}))})()")
-        check(q[0]['qr'] and q[0]['href'] == TEST_URL and any(r.endswith('/js/vendor/qrcode.min.js') for r in reqs), 'QR: عند توفر رابط فيديو يُولَّد الرمز محليًا من js/vendor دون CDN')
-        check(q[1]['soon'] and not q[1]['qr'], 'QR: رابط غير صالح (ليس https) لا يُعرض، وتبقى عبارة «سيُضاف فيديو الشرح قريبًا»')
+        check(q[0]['qr'] and q[0]['href'] == TEST_URL and any(r.endswith('/js/vendor/qrcode.min.js') for r in reqs), 'QR (مسار الاحتياط دون قائمة الفيديوهات): عند توفر رابط فيديو يُولَّد الرمز محليًا من js/vendor دون CDN')
+        check(q[1]['soon'] and not q[1]['qr'], 'QR (مسار الاحتياط): رابط غير صالح (ليس https) لا يُعرض، وتبقى عبارة «سيُضاف فيديو الشرح قريبًا»')
         check(not any('example.org' in r or 'cdnjs' in r for r in reqs), 'QR: توليد الرمز لا يرسل الرابط إلى أي خادم')
         await ctx.close()
-        ctx = await newctx(b); pg = await page(ctx, 'qr0'); reqs = []; pg.on('request', lambda r: reqs.append(r.url))
+        ctx = await newctx(b); await ctx.route('**/js/content/videos.js', NOVID); pg = await page(ctx, 'qr0'); reqs = []; pg.on('request', lambda r: reqs.append(r.url))
         await pg.goto(U + '#/entry'); await pg.click('[data-mode=browse]'); await pg.click('.u-track input[value=all] + .u-track-box'); await pg.click('#u-setup button[type=submit]')
         await pg.wait_for_selector('#sl-booklet .screen.is-current')
-        check(await pg.evaluate("document.querySelectorAll('#sl-booklet .vid-soon').length") == 6 and not any('qrcode' in r for r in reqs), 'QR: بلا روابط فيديو لا تُحمَّل المكتبة إطلاقًا، وتظهر «سيُضاف فيديو الشرح قريبًا» للستة')
+        check(await pg.evaluate("document.querySelectorAll('#sl-booklet .vid-soon').length") == 6 and not any('qrcode' in r for r in reqs), 'QR (مسار الاحتياط): بلا روابط فيديو لا تُحمَّل المكتبة إطلاقًا، وتظهر «سيُضاف فيديو الشرح قريبًا» للستة')
+        await ctx.close()
+
+        ctx = await newctx(b); pg = await page(ctx, 'vids'); reqs = []; pg.on('request', lambda r: reqs.append(r.url))
+        await pg.goto(U + '#/entry'); await pg.click('[data-mode=browse]'); await pg.click('.u-track input[value=all] + .u-track-box'); await pg.click('#u-setup button[type=submit]')
+        await pg.wait_for_selector('#sl-booklet .screen.is-current')
+        vv = await pg.evaluate("[...document.querySelectorAll('#book .screen.app')].map(x=>[(x.querySelector('.vp')||{dataset:{}}).dataset.v||'', !!x.querySelector('.vid-soon')])")
+        check([x[0] for x in vv] == ['copilot-studio', 'power-automate', 'microsoft-lists', 'reading-coach', 'whiteboard', 'class-notebook'] and not any(x[1] for x in vv) and not any(r.endswith('.mp4') for r in reqs),
+              'فيديوهات الشرح: مشغل لكل تطبيق من الستة بدل «سيُضاف فيديو الشرح قريبًا»، دون طلب أي ملف فيديو عند الفتح')
         await ctx.close()
 
         # ------------------------------------------------- 9) الطباعة: الكتيب عموديًا والشهادة أفقيًا

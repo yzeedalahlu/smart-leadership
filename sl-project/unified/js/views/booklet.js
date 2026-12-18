@@ -210,8 +210,21 @@ function safePanel(a) {
    <h4 class="ph4">الأخطاء الشائعة وكيفية تجنبها</h4>
    <div class="mist">${f.mistakes.map(x => `<details><summary>${x.m}</summary><p>${ico('check')}<span>${x.fix}</span></p></details>`).join('')}</div>`;
 }
-function sidePanel(a) {
-  const vid = SL.qr.valid(a.video) ? `<div class="qrc"><a class="code" href="${a.video}" target="_blank" rel="noopener" aria-label="شاهدي فيديو شرح ${a.n}"></a><div class="qrc-t"><p>امسحي الرمز أو اضغطي الزر لمشاهدة الشرح</p><a class="btn solid" href="${a.video}" target="_blank" rel="noopener"><span>مشاهدة فيديو الشرح</span>${ico('ext')}</a></div></div>`
+/* [فيديوهات الشرح] مشغل داخل المنصة + رمز QR لصفحة المشاهدة (js/content/videos.js · js/core/player.js).
+   لا يُحمَّل الفيديو إلا بضغط زر التشغيل؛ الغلاف صورة بتحميل كسول. */
+const PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+function videoBlock(a, v) {
+  return `<div class="vp" data-v="${v.slug}">
+     <button type="button" class="vp-btn" aria-label="تشغيل فيديو شرح ${a.n}، المدة ${v.dur} دقيقة">
+      <img class="vp-poster" src="${SL.videos.poster(v)}" alt="" loading="lazy" decoding="async" width="640" height="360">
+      <span class="vp-play">${PLAY_SVG}</span><span class="vp-dur">${v.dur}</span>
+     </button></div>
+    <p class="vp-who">فيديو شرح ${v.who}</p>
+    <div class="qrc vp-qr"><a class="code" href="${SL.videos.watch(v)}" target="_blank" rel="noopener" aria-label="صفحة مشاهدة فيديو ${a.n}"></a><div class="qrc-t"><p>امسحي الرمز لمشاهدة الشرح على الجوال</p><a class="btn ghost" href="${SL.videos.watch(v)}" target="_blank" rel="noopener"><span>فتح في صفحة مستقلة</span>${ico('ext')}</a></div></div>`;
+}
+function sidePanel(a, k) {
+  const v = SL.videos && SL.videos.byV3(k);
+  const vid = v ? videoBlock(a, v) : SL.qr.valid(a.video) ? `<div class="qrc"><a class="code" href="${a.video}" target="_blank" rel="noopener" aria-label="شاهدي فيديو شرح ${a.n}"></a><div class="qrc-t"><p>امسحي الرمز أو اضغطي الزر لمشاهدة الشرح</p><a class="btn solid" href="${a.video}" target="_blank" rel="noopener"><span>مشاهدة فيديو الشرح</span>${ico('ext')}</a></div></div>`
     : `<div class="vid-soon">${ico('video')}<p>سيُضاف فيديو الشرح قريبًا</p></div>`;
   return `<div class="open-app"><a class="btn solid" href="${a.url}" target="_blank" rel="noopener"><span>فتح التطبيق</span>${ico('ext')}</a><small>يفتح الموقع الرسمي للتطبيق في نافذة جديدة</small></div>
     <section class="vid" aria-labelledby="vid-h-${a.n.replace(/\W/g, '')}"><h3 id="vid-h-${a.n.replace(/\W/g, '')}">${ico('video')}شرح التطبيق بالفيديو</h3>${vid}</section>
@@ -235,10 +248,15 @@ apps.forEach((a, k) => {
     <div class="tabs" role="tablist" aria-label="أقسام الصفحة">${TAB_LABELS.map((t, j) => `<button type="button" role="tab" id="tab-${k}-${j}" aria-controls="panel-${k}-${j}" aria-selected="${j === 0}" tabindex="${j === 0 ? 0 : -1}" data-tab="${j}">${ico(TAB_ICONS[j])}<span>${t}</span></button>`).join('')}</div>
     ${PANELS.map((f, j) => `<div class="panel${j === 0 ? ' on' : ''}" role="tabpanel" id="panel-${k}-${j}" aria-labelledby="tab-${k}-${j}" data-panel="${j}" tabindex="0">${f(a, k)}</div>`).join('')}
    </div>
-   <aside class="app-side" aria-label="روابط ${a.n}">${sidePanel(a)}</aside>
+   <aside class="app-side" aria-label="روابط ${a.n}">${sidePanel(a, k)}</aside>
   </div>`, 'app', { kind: 'app', app: k, title: a.n, toc: '1' });
   const box = $('.code', s);
-  if (box) {   // [خطوة 3] توليد محلي عند الحاجة بدل مكتبة CDN (js/core/qr.js)
+  const v = SL.videos && SL.videos.byV3(k);
+  if (v) {   // [فيديوهات الشرح] الرمز يشير إلى صفحة المشاهدة بعنوانها المطلق (https فقط)
+    const vp = $('.vp', s);
+    $('.vp-btn', vp).addEventListener('click', () => SL.player.mount(vp, v));
+    SL.qr.draw(box, SL.videos.watchAbs(v), () => { const q = box.closest('.qrc'); box.remove(); $('.qrc-t p', q).textContent = 'افتحي الفيديو في صفحة مستقلة على أي جهاز.'; });
+  } else if (box) {   // [خطوة 3] توليد محلي عند الحاجة بدل مكتبة CDN (js/core/qr.js)
     SL.qr.draw(box, a.video, () => { const q = box.closest('.qrc'); box.remove(); $('.qrc-t p', q).textContent = 'اضغطي الزر لمشاهدة فيديو الشرح.'; });
   }
 });

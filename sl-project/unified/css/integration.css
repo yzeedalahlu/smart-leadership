@@ -130,3 +130,21 @@
 .is-busy::after{content:"";width:1rem;height:1rem;flex:none;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:u-spin .8s linear infinite}
 @media (prefers-reduced-motion:reduce){.u-spin,.is-busy::after{animation-duration:3s}}
 @media print{.u-note,.u-sync{display:none!important}}
+
+/* ---------- فيديوهات الشرح: مشغل داخل المنصة (js/core/player.js) ---------- */
+.v3 .vp{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--petrol);box-shadow:var(--shadow);border:1px solid var(--line)}
+.v3 .vp-btn{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:var(--petrol);cursor:pointer}
+.v3 .vp-poster{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s,filter .35s}
+.v3 .vp-btn:hover .vp-poster{transform:scale(1.02);filter:brightness(.92)}
+.v3 .vp-play{position:absolute;inset:0;margin:auto;width:4.2rem;height:4.2rem;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.94);color:var(--petrol);box-shadow:0 10px 26px rgba(11,58,66,.35);transition:transform .25s,background .25s}
+.v3 .vp-play svg{width:2rem;height:2rem;transform:translateX(.12rem)}
+.v3 .vp-btn:hover .vp-play,.v3 .vp-btn:focus-visible .vp-play{transform:scale(1.08);background:#fff}
+.v3 .vp-btn:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.v3 .vp-dur{position:absolute;bottom:.6rem;right:.6rem;left:auto;padding:.05rem .55rem;border-radius:.5rem;background:rgba(11,58,66,.82);color:#fff;font-weight:700;font-size:.8rem;direction:ltr}
+.v3 .vp video{display:block;width:100%;height:100%;background:#0B3A42}
+.v3 .vp-err{display:grid;place-items:center;height:100%;padding:1rem;color:#fff;text-align:center;line-height:1.8}
+.v3 .vp-err a{color:var(--gold-l);text-decoration:underline}
+.v3 .vp-who{margin-top:.55rem!important;color:var(--ink2);font-size:.9rem}
+.v3 .vid .vp-qr{margin-top:.75rem}
+.v3 .vp-qr .btn{min-height:2.75rem}
+@media print{.v3 .vp,.v3 .vp-who{display:none}}
