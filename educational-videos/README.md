@@ -19,7 +19,7 @@
 | 3 | Microsoft Power Automate | المديرة والإدارية | معتمد | [03-power-automate](03-power-automate/) |
 | 4 | Microsoft Lists | المديرة والإدارية | معتمد | [04-microsoft-lists](04-microsoft-lists/) |
 | 5 | Reading Coach | المعلمة والطالبة | معتمد | [05-reading-coach](05-reading-coach/) |
-| 6 | OneNote Class Notebook | المعلمة والطالبة | قيد الإنتاج | [06-onenote-class-notebook](06-onenote-class-notebook/) |
+| 6 | OneNote Class Notebook | المعلمة والطالبة | المسودة الأولى قيد المراجعة | [06-onenote-class-notebook](06-onenote-class-notebook/) |
 
 ## محتويات كل مجلد
 - `video/`: الفيديو النهائي المعتمد.

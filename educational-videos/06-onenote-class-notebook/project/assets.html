@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!-- طبقات ثابتة شفافة: التوثيق الثابت، شريط الخطوات، التعليقات، خلفية مشاهد الواجهة، بطاقات النشر -->
+<style>
+@font-face{font-family:T;src:url(fonts/Tajawal-Medium.woff);font-weight:500}
+@font-face{font-family:T;src:url(fonts/Tajawal-Bold.woff);font-weight:700}
+@font-face{font-family:T;src:url(fonts/Tajawal-ExtraBold.woff);font-weight:800}
+@font-face{font-family:M;src:url(fonts/ElMessiri-Variable.woff);font-weight:400 700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:T;color:#12343A}
+.L{position:absolute;inset:0;display:none}.L.on{display:block}
+.abs{position:absolute}
+/* التوثيق الثابت */
+#badge .bar{position:absolute;left:0;right:0;top:0;height:92px;background:linear-gradient(90deg,rgba(7,46,53,.96),rgba(14,74,82,.94) 50%,rgba(7,46,53,.94));display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#badge .bar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#8A6A28,#E9CF8E 30%,#C9A45C 50%,#E9CF8E 70%,#8A6A28)}
+#badge .moe{order:1;height:82px;padding:5px 12px;background:#fff;border-radius:14px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}#badge .moe img{height:72px;width:auto;display:block}
+#badge .r{display:flex;align-items:center;gap:16px}
+#badge .mk{width:58px;height:58px;border-radius:50%;background:#FFFDF8;display:grid;place-items:center;box-shadow:0 0 0 3px #D8B66E}
+#badge .mk i{width:26px;height:26px;border:5px solid #0E4A52;border-radius:50%;position:relative}#badge .mk i:after{content:"";position:absolute;inset:4px;background:#C9A45C;border-radius:50%}
+#badge .t1{font-family:M;font-weight:700;font-size:46px;color:#fff}
+#badge .t2{font-size:35px;font-weight:700;color:#F2E2BA}#badge .t2 b{color:#fff;font-weight:800}
+/* خلفية مشاهد الواجهة */
+#uibg{background:linear-gradient(160deg,#FBF8F1,#EFE8DA)}
+#uibg .blob{position:absolute;border-radius:50%;filter:blur(70px)}
+/* شريط الخطوات */
+.rail{position:absolute;left:40px;right:40px;top:972px;height:96px;border-radius:30px;background:rgba(255,255,255,.92);box-shadow:0 18px 40px rgba(14,74,82,.18);border:1px solid rgba(14,74,82,.08)}
+.steps{position:absolute;left:70px;top:972px;height:96px;width:860px;display:flex;align-items:center;justify-content:space-between;direction:rtl}
+.steps:before{content:"";position:absolute;left:30px;right:30px;top:47px;height:4px;background:#E3EAEA;border-radius:2px}
+.prog{position:absolute;right:30px;top:47px;height:4px;background:#1F8A86;border-radius:2px}
+.st{position:relative;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.96);padding:0 10px;font-size:24px;font-weight:800;color:#9AAEB0;white-space:nowrap}
+.st i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#E3EAEA;color:#7D9396;font-size:22px;font-weight:800}
+.st.done{color:#1F8A86}.st.done i{background:#1F8A86;color:#fff}
+.st.cur{color:#0E4A52;font-size:28px}.st.cur i{width:56px;height:56px;background:linear-gradient(145deg,#2FB3A8,#0E6E7A);color:#fff;font-size:26px;box-shadow:0 0 0 7px rgba(47,179,168,.22)}
+/* التعليق */
+.cap{position:absolute;right:76px;top:972px;height:96px;width:640px;display:flex;align-items:center;justify-content:flex-start;gap:16px;font-size:31px;font-weight:800;color:#12343A;white-space:nowrap}
+.cap:before{content:"";width:8px;height:52px;border-radius:4px;background:#C9A45C;flex:none}
+.cap span{color:#1F8A86}
+/* بطاقات النشر */
+.pb{position:absolute;display:flex;align-items:center;gap:22px;padding:24px 36px;border-radius:26px;background:#fff;box-shadow:0 24px 50px rgba(0,0,0,.4);font-size:40px;font-weight:800;white-space:nowrap}
+.pb i{font-style:normal;flex:none;width:66px;height:66px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#2FB3A8,#0E6E7A);color:#fff;font-size:34px}
+.tg{position:absolute;left:0;top:0;padding:12px 30px;border-radius:30px;color:#fff;font-weight:800;font-size:34px;box-shadow:0 12px 26px rgba(0,0,0,.3);white-space:nowrap}
+.note{position:absolute;padding:14px 28px;border-radius:18px;background:#F2E2BA;color:#4E3A10;font-weight:800;font-size:27px;border:3px dashed #9C7A35;white-space:nowrap}
+.who{position:absolute;left:60px;top:990px;height:60px;padding:0 26px;border-radius:30px;display:flex;align-items:center;gap:12px;font-size:28px;font-weight:800;color:#fff;white-space:nowrap}
+.who.t{background:linear-gradient(145deg,#C9A45C,#A9823A)}.who.s{background:linear-gradient(145deg,#2FB3A8,#0E6E7A)}
+.who b{font-weight:800;opacity:.85;font-size:22px}
+.steps.r4{left:385px;width:800px}.steps.r4 .st{font-size:23px}.steps.r4 .st.cur{font-size:26px}
+.scrim{position:absolute;left:40px;top:104px;width:1840px;height:856px;border-radius:26px;background:rgba(8,36,40,.55)}
+.role{position:absolute;left:50%;top:532px;transform:translate(-50%,-50%);width:1180px;padding:46px 60px 50px;border-radius:40px;background:#FBF8F1;box-shadow:0 40px 90px rgba(0,0,0,.35);text-align:center;direction:rtl}
+.role .k{display:inline-block;padding:10px 34px;border-radius:30px;color:#fff;font-size:30px;font-weight:800}
+.role h2{margin:22px 0 8px;font-size:64px;font-weight:800;color:#0E4A52}
+.role p{margin:0 0 28px;font-size:32px;font-weight:700;color:#5B7275}
+.role .ch{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.role .ch div{padding:16px 28px;border-radius:22px;background:#E6F3F0;color:#0E4A52;font-size:30px;font-weight:800}
+.role.t .k{background:#C9A45C}.role.t .ch div{background:#F5ECD8;color:#6E5320}
+.role.s .k{background:#1F8A86}
+</style></head><body>
+<section class="L" id="badge"><div class="bar"><div class="r"><div class="mk"><i></i></div><div class="t1">مبادرة القيادة الذكية</div></div><div style="display:flex;align-items:center;gap:22px"><div class="moe"><img src="media/moe-logo.svg"></div><div class="t2">إعداد المبادرة وتنفيذها: مديرة المدرسة <b>أ. هيفاء خالد الثبيتي</b></div></div></div></section>
+<section class="L" id="uibg"><div class="blob" style="width:800px;height:600px;left:-200px;top:200px;background:#D2EDE8"></div><div class="blob" style="width:700px;height:500px;right:-150px;top:-100px;background:#F1DFB5"></div><div class="blob" style="width:600px;height:400px;right:400px;bottom:-200px;background:#E3EFEA"></div></section>
+<div id="rails"></div>
+<section class="L" id="cap_team"><div class="cap">افتحي <span>فريق الصف</span> في <span class="lat">Teams</span></div></section>
+<section class="L" id="cap_tab"><div class="cap">ثم تبويب <span class="lat">Class Notebook</span></div></section>
+<script>
+const R=document.getElementById('rails');
+function rail(id,names,k,who,cls){const s=document.createElement('section');s.className='L';s.id=id;
+ const n=names.length,w=n>1?(k-1)/(n-1)*740:0;
+ s.innerHTML=`<div class="rail"></div><div class="who ${cls}">${who}</div>`+(n?`<div class="steps r4"><div class="prog" style="width:${w}px"></div>`+names.map((m,i)=>`<div class="st ${i+1<k?'done':i+1==k?'cur':''}"><i>${i+1<k?'✓':i+1}</i>${m}</div>`).join('')+`</div>`:'');R.appendChild(s);}
+const PN=['فريق الصف','دفتر الصف'];
+for(let k=1;k<=2;k++){rail('rail_'+k,PN,k,'المعلمة والطالبة','t');}
+window.show=(id)=>{document.querySelectorAll('.L').forEach(e=>e.classList.toggle('on',e.id===id));};
+window.ids=()=>[...document.querySelectorAll('.L')].map(e=>e.id);
+</script></body></html>
