@@ -187,7 +187,7 @@
    } catch (e) {
     if ((e.kind === 'cert' && e.code === 'session') || (e.kind === 'rule' && e.code === 'invalid_token')) { lost(); return { ok: false, moved: true }; }
     const code = e.kind === 'cert' ? ({ signature_unavailable: 'generation_failed', unavailable: 'busy', origin_not_allowed: 'not_configured' }[e.code] || e.code)
-      : ['network', 'offline', 'timeout'].includes(e.kind) ? 'offline' : e.kind === 'config' ? 'not_configured' : 'unknown';
+      : e.kind === 'offline' || (e.kind === 'network' && navigator.onLine === false) ? 'offline' : ['network', 'timeout'].includes(e.kind) ? 'unreachable' : e.kind === 'config' ? 'not_configured' : 'unknown';
     if (code === 'certificate_revoked' || code === 'not_completed') { try { SL.store.merge(j, await API.get(j.token)); save(); } catch (x) { /* */ } }
     return { ok: false, code, msg: O[code] || O.unknown };
    }

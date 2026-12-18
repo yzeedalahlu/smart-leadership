@@ -94,7 +94,9 @@ function applyLigatures(lookups, seq) {
         const hit = set.find(L => L.comp.length && L.comp.every((c, k) => seq[i + 1 + k] && seq[i + 1 + k].gid === c));
         if (!hit) continue;
         const parts = seq.splice(i, 1 + hit.comp.length, null);
-        seq[i] = { gid: hit.glyph, text: parts.map(p => p.text).join('') };
+        // نص المحرف المركّب (مثل لام ألف) يُخزَّن بترتيب العرض المرئي من اليمين إلى اليسار، فتعيد برامج القراءة
+        // (Chrome/pdfium وAcrobat) ترتيبه عند النسخ والبحث كما تفعل بباقي النص العربي
+        seq[i] = { gid: hit.glyph, text: parts.map(p => p.text).reverse().join('') };
         break;
       }
     }
