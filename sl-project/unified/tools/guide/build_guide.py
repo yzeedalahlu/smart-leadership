@@ -109,9 +109,9 @@ async def capture():
         await shot(pg, 'mobile', [])
         await ctx.close(); await b.close()
 
-def fig(name, caption, notes=(), width='100%'):
+def fig(name, caption, notes=(), width='94%'):
     s = SHOTS[name]
-    pins = ''.join(f'<span class="pin" style="right:{100 - m["x"]:.2f}%;top:{m["y"]:.2f}%">{i + 1}</span>'
+    pins = ''.join(f'<span class="pin" style="right:{100 - m["x"] - m["w"] / 2:.2f}%;top:{m["y"]:.2f}%">{i + 1}</span>'
                    f'<span class="ring" style="right:{100 - m["x"] - m["w"] / 2 - .6:.2f}%;top:{m["y"] - m["h"] / 2 - .6:.2f}%;width:{m["w"] + 1.2:.2f}%;height:{m["h"] + 1.2:.2f}%"></span>'
                    for i, m in enumerate(s['marks']) if m)
     lst = ''.join(f'<li><b>{i + 1}</b><span>{t}</span></li>' for i, t in enumerate(notes))
@@ -128,14 +128,14 @@ h1,h2,h3{{font-family:"El Messiri",sans-serif;color:#0B3A42;line-height:1.4;marg
 .cover{{height:255mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1.2mm double #C9A45C;padding:10mm;box-sizing:border-box;break-after:page}}
 .cover img{{width:46mm}} .cover .k{{color:#8A6A2A;font:700 15pt "El Messiri"}} .cover h1{{font-size:28pt;margin:8mm 0 4mm}} .cover p{{color:#44656B}}
 .cover .meta{{margin-top:14mm;background:#F5FAF9;border:1px solid #D9EAE7;border-radius:3mm;padding:5mm 9mm;font-size:10.5pt}}
-section{{break-before:page}} section.cont{{break-before:auto}}
+section{{margin-top:9mm}} section:first-of-type{{break-before:page;margin-top:0}} h2{{break-after:avoid}} h3{{break-after:avoid}}
 h2{{font-size:17pt;margin-bottom:3mm;padding-bottom:1.5mm;border-bottom:.6mm solid #C9A45C;display:inline-block}}
 h3{{font-size:12.5pt;margin:5mm 0 1.5mm;color:#14525C}}
 p,li{{margin:0 0 2mm}} ol.steps{{padding-inline-start:6mm}} ol.steps li{{margin-bottom:1.5mm}}
 figure{{margin:4mm auto 5mm;break-inside:avoid}}
 .shot{{position:relative;height:0;border:1px solid #D9EAE7;border-radius:2mm;overflow:hidden;box-shadow:0 1mm 3mm rgba(11,58,66,.12)}}
 .shot img{{position:absolute;inset:0;width:100%;height:100%}}
-.pin{{position:absolute;transform:translate(50%,-50%);width:7mm;height:7mm;border-radius:50%;background:#A23B22;color:#fff;font:700 10pt/7mm Tajawal;text-align:center;box-shadow:0 0 0 .7mm #fff;z-index:2;margin-top:-4mm;margin-right:-4mm}}
+.pin{{position:absolute;transform:translate(115%,-50%);width:6mm;height:6mm;border-radius:50%;background:#A23B22;color:#fff;font:700 9pt/6mm Tajawal;text-align:center;box-shadow:0 0 0 .6mm #fff;z-index:2}}
 .ring{{position:absolute;border:.6mm solid #A23B22;border-radius:1.5mm;box-sizing:border-box}}
 figcaption{{font-size:9.5pt;color:#5C7478;text-align:center;margin-top:1.5mm}}
 ol.legend{{list-style:none;padding:0;margin:2mm 0 0;font-size:10pt}} ol.legend li{{display:flex;gap:2mm;align-items:flex-start}}
@@ -158,11 +158,11 @@ ol.legend b{{flex:none;width:5.5mm;height:5.5mm;border-radius:50%;background:#A2
 
 <section><h2>1. تسجيل الدخول</h2>
 {fig('login', 'شاشة الدخول', ['اكتبي البريد الإلكتروني لحسابكِ في اللوحة.', 'اكتبي كلمة المرور. يمكنكِ إظهارها للتأكد من كتابتها.', 'اضغطي «تسجيل الدخول».', 'إن نسيتِ كلمة المرور اضغطي «نسيتِ كلمة المرور؟».'])}
-{fig('login-error', 'رسالة واضحة عند خطأ البريد أو كلمة المرور', ['تظهر رسالة الخطأ هنا، وتُمسح كلمة المرور لإعادة كتابتها.'], '82%')}</section>
+{fig('login-error', 'رسالة واضحة عند خطأ البريد أو كلمة المرور', ['تظهر رسالة الخطأ هنا، وتُمسح كلمة المرور لإعادة كتابتها.'], '74%')}</section>
 
 <section><h2>2. نسيان كلمة المرور</h2>
 <ol class="steps"><li>اضغطي «نسيتِ كلمة المرور؟» واكتبي بريدكِ ثم «إرسال الرابط».</li><li>افتحي الرسالة من البريد نفسه على الجهاز نفسه، واضغطي الرابط؛ تعود بكِ إلى اللوحة لتكتبي كلمة مرور جديدة (8 أحرف على الأقل) مرتين.</li><li>سجّلي الدخول بكلمة المرور الجديدة.</li></ol>
-{fig('forgot', 'طلب رابط تعيين كلمة المرور', ['البريد الإلكتروني المسجل للوحة.', 'إرسال الرابط.'], '82%')}
+{fig('forgot', 'طلب رابط تعيين كلمة المرور', ['البريد الإلكتروني المسجل للوحة.', 'إرسال الرابط.'], '74%')}
 <div class="tip">إن لم تصلكِ الرسالة خلال دقائق، فتحققي من مجلد الرسائل غير المرغوب فيها. وإن تعذّر ذلك، يعيّن مسؤول المنصة كلمة مرور مؤقتة من لوحة Supabase وفق «دليل النشر» (الاستعادة الآمنة عبر المسؤول).</div></section>
 
 <section><h2>3. قراءة الأرقام والنتائج</h2>
@@ -182,7 +182,7 @@ ol.legend b{{flex:none;width:5.5mm;height:5.5mm;border-radius:50%;background:#A2
 
 <section><h2>6. سجل المستفيدات</h2>
 {fig('records', 'البحث والتصفية', ['ابحثي بالاسم (يتجاهل الهمزات والتاء المربوطة).', 'حالة الإتمام: الكل، أو مكتملة، أو غير مكتملة.', 'حالة الشهادة: الكل، أو صادرة، أو لم تصدر، أو ملغاة.', 'اضغطي الاسم لعرض تفاصيل المشاركة.'])}
-{fig('person', 'تفاصيل مشاركة (للاطلاع فقط)', ['مراحل الرحلة وتواريخها.', 'النتائج والحالة والرقم المرجعي للشهادة.'], '82%')}</section>
+{fig('person', 'تفاصيل مشاركة (للاطلاع فقط)', ['مراحل الرحلة وتواريخها.', 'النتائج والحالة والرقم المرجعي للشهادة.'], '74%')}</section>
 
 <section><h2>7. الشهادات</h2>
 <p>تصدر الشهادة الرسمية الموقّعة حين تؤكد المستفيدة اسمها بعد إتمام القياس البعدي، ويحمل كل منها رقمًا مرجعيًا فريدًا يمكن التحقق منه في صفحة «التحقق من الشهادة» العامة دون إظهار الاسم.</p>
@@ -192,12 +192,12 @@ ol.legend b{{flex:none;width:5.5mm;height:5.5mm;border-radius:50%;background:#A2
 
 <section><h2>8. تنزيل التقارير</h2>
 {fig('reports', 'قسم «التقارير والشواهد»', ['التقرير الشامل للمبادرة (PDF).', 'تقرير قياس الأثر (PDF).', 'كشف المستفيدات (Excel).', 'كشف الشهادات (PDF).', 'كشف الشهادات (Excel).'])}
-<ol class="steps"><li>اختاري المسار والفترة أعلى الصفحة أولًا؛ فالتقارير تُنشأ بالبيانات المعروضة نفسها.</li><li>اضغطي «معاينة» لرؤية ملخص سريع، أو «تحميل» مباشرة.</li><li>ينزل الملف إلى مجلد التنزيلات باسم واضح يتضمن تاريخ التصدير، مثل: <i>التقرير الشامل للمبادرة - مبادرة القيادة الذكية - 2026-12-18.pdf</i>.</li></ol>
-{fig('preview', 'المعاينة وزر التحميل', ['تحميل الملف من نافذة المعاينة.'], '82%')}
+<ol class="steps"><li>اختاري المسار والفترة أعلى الصفحة أولًا؛ فالتقارير تُنشأ بالبيانات المعروضة نفسها.</li><li>اضغطي «معاينة» لرؤية ملخص سريع، أو «تحميل» مباشرة.</li><li>ينزل الملف إلى مجلد التنزيلات باسم واضح يتضمن تاريخ التصدير، مثل:<br><bdi style="unicode-bidi:isolate">التقرير الشامل للمبادرة - مبادرة القيادة الذكية - <span dir="ltr">2026-12-18.pdf</span></bdi></li></ol>
+{fig('preview', 'المعاينة وزر التحميل', ['تحميل الملف من نافذة المعاينة.'], '74%')}
 <div class="warn">كشف المستفيدات وكشف الشهادات يتضمنان أسماء: احفظيهما في مكان آمن، ولا تُرسليهما إلا لمن يحق له الاطلاع. والتقرير الشامل وتقرير قياس الأثر بلا أسماء.</div></section>
 
 <section><h2>9. انقطاع الإنترنت وانتهاء الجلسة</h2>
-{fig('offline', 'رسالة واضحة عند انقطاع الاتصال؛ تبقى الأرقام من آخر تحديث', ['رسالة الحالة.'], '82%')}
+{fig('offline', 'رسالة واضحة عند انقطاع الاتصال؛ تبقى الأرقام من آخر تحديث', ['رسالة الحالة.'], '74%')}
 <p>إذا انتهت الجلسة (بعد مدة من عدم الاستخدام) تعود اللوحة إلى شاشة الدخول برسالة توضيحية؛ سجّلي الدخول مرة أخرى. ولا تُعرض أي أرقام قبل اكتمال تحميل البيانات، حرصًا على دقتها.</p></section>
 
 <section><h2>10. تسجيل الخروج والجوال</h2>
@@ -213,6 +213,10 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = await b.new_page()
         await pg.goto('file://' + hp); await pg.wait_for_load_state('networkidle'); await pg.evaluate('document.fonts.ready')
+        # لا عنوان يتيم: كل عنوان مع الكتلة التي تليه في وحدة لا تنقسم بين صفحتين
+        await pg.evaluate("""() => document.querySelectorAll('section h2, section h3').forEach(h => {
+          const n = h.nextElementSibling; if (!n) return;
+          const k = document.createElement('div'); k.style.breakInside = 'avoid'; h.before(k); k.append(h, n); })""")
         await pg.pdf(path=os.path.join(OUT, 'دليل استخدام لوحة القيادة المدرسية.pdf'), format='A4', print_background=True, prefer_css_page_size=True)
         await b.close()
     os.remove(hp)
