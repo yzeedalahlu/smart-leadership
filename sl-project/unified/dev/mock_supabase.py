@@ -44,7 +44,7 @@ b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b'=').decode()
 def jwt_make(user):
     now = int(time.time())
     head = b64(json.dumps({'alg': 'HS256', 'typ': 'JWT'}).encode())
-    body = b64(json.dumps({'sub': user['id'], 'role': 'authenticated', 'aud': 'authenticated', 'email': user['email'], 'iat': now, 'exp': now + TTL,
+    body = b64(json.dumps({'sub': user['id'], 'role': 'authenticated', 'aud': 'authenticated', 'email': user['email'], 'iat': now, 'exp': now + TTL, 'jti': secrets.token_hex(8),   # رمز فريد دائمًا (لا يتطابق مع رمز منتهٍ صدر في الثانية نفسها)
                            'app_metadata': {'sl_role': 'principal'} if user['admin'] else {}}).encode())
     sig = b64(hmac.new(JWT_SECRET, f'{head}.{body}'.encode(), hashlib.sha256).digest())
     tok = f'{head}.{body}.{sig}'; STATE['issued'].add(tok)

@@ -47,6 +47,12 @@ def rpc(fn, **args):
     except urllib.error.HTTPError as e:
         return json.loads(e.read())
 
+def issue(token, origin='http://localhost:8765'):
+    """[الإصدار الرسمي] إصدار الشهادة عبر دالة الخادم (dev/cert_function_server.mjs) كما في المنصة؛
+    الإصدار المباشر من المتصفح (sl_issue_certificate) لم يعد متاحًا بعد الترحيل 005."""
+    req = urllib.request.Request(CERT_URL, data=json.dumps({'token': token}).encode(), method='POST', headers={'Content-Type': 'application/json', 'Origin': origin})
+    with urllib.request.urlopen(req, timeout=60) as r: return {'ref': r.headers.get('X-SL-Ref'), 'issued': r.headers.get('X-SL-Issued'), 'pdf': r.read()}
+
 def mock(what, **body):
     req = urllib.request.Request(f'{API}/__mock/{what}', data=json.dumps(body).encode(), method='POST', headers={'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=10) as r: return json.loads(r.read())

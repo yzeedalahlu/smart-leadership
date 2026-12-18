@@ -211,7 +211,8 @@ async def t_main(b):
     cards = await pg.eval_on_selector_all('.ad-report h2', 'h => h.map(x => x.textContent)')
     check(cards == ['التقرير الشامل للمبادرة', 'تقرير قياس الأثر', 'كشف المستفيدات', 'كشف الشهادات الصادرة'], 'التقارير: أربع بطاقات بالمسميات المطلوبة')
     check(await pg.evaluate("() => [...document.querySelectorAll('.ad-report')].every(r => r.querySelector('.ad-rp-d').textContent.length > 30)"), 'التقارير: وصف مختصر لكل تقرير')
-    check(await pg.evaluate("() => [...document.querySelectorAll('.ad-rp-act button:not([data-preview])')].every(b => b.disabled)"), 'التقارير: التحميل غير منفذ في هذه المرحلة (معطل مع توضيح)')
+    # [الإصدار النهائي] التحميل صار فعليًا: زر تحميل مفعّل لكل صيغة (يُختبر الملف نفسه في final_e2e_test.py)
+    check(await pg.evaluate("() => [...document.querySelectorAll('.ad-rp-act [data-export]')].length === 5 && [...document.querySelectorAll('.ad-rp-act [data-export]')].every(b => !b.disabled)"), 'التقارير: زر تحميل مفعّل لكل صيغة (5)')
     s = summ(rows)
     for rid, fmt in [('full', 'PDF'), ('impact', 'PDF'), ('people', 'Excel'), ('certs', 'PDF'), ('certs', 'Excel')]:
         await pg.click(f'[data-preview="{rid}"][data-fmt="{fmt}"]'); await pg.wait_for_selector('#adDlg[open]')

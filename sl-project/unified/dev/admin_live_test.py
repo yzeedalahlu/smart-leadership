@@ -59,7 +59,7 @@ def seed():
     toks = []
     for (tr, stage, pre, post), nm in zip(plan, names):
         tok = T.make_journey(tr, nm, 'result' if stage == 'cert' else stage, pre=pre, post=post)
-        if stage == 'cert': T.rpc('sl_issue_certificate', p_token=tok)
+        if stage == 'cert': T.issue(tok)   # [الإصدار الرسمي] عبر دالة الخادم
         toks.append(tok)
     st, ses = http('/auth/v1/token?grant_type=password', {'email': ADMIN[0], 'password': ADMIN[1]})
     ref = psql("select c.ref_no from certificates c join participations p on p.id = c.participation_id where p.display_name = 'سمر تجريبية'")
