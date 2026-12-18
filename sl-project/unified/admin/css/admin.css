@@ -52,6 +52,15 @@ body[data-view=login]{background:#fff}
 .ad-reset-act{display:flex;gap:.5rem;flex-wrap:wrap}
 .ad-reset-msg{font-size:.9rem;color:var(--sl-petrol);font-weight:700}
 .ad-reset-msg:empty{display:none}
+.ad-reset-msg.err{color:var(--sl-err)}
+.ad-login-notice{margin:0 0 1rem;padding:.6rem .85rem;border-radius:.9rem;font-weight:700;font-size:.92rem;line-height:1.7;text-align:start;background:var(--sl-mint);color:var(--sl-petrol-d)}
+.ad-login-notice:empty{display:none}
+.ad-login-notice.warn{background:var(--sl-warnbg);color:var(--sl-gold-d)}
+.ad-login-notice.err{background:#FBECE8;color:var(--sl-err)}
+#lgNewForm{display:grid;gap:1rem;text-align:start}
+#lgNewForm[hidden],#lgForm[hidden]{display:none}
+.ad-new-h{font-weight:800;color:var(--sl-petrol-d);font-size:1.05rem}
+.ad-btn[aria-busy=true]{cursor:progress;opacity:.8}
 .ad-login-foot{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--sl-line);font-size:.875rem;color:var(--sl-ink2);font-weight:700}
 
 /* ---------- الشريط والترحيب ---------- */
@@ -94,6 +103,21 @@ body[data-view=login]{background:#fff}
 .ad-scope{flex:1 1 100%;display:flex;gap:.45rem;align-items:flex-start;font-size:.9rem;color:var(--sl-ink2);line-height:1.6}
 .ad-scope .u-ico{color:var(--sl-teal);margin-top:.2rem}
 .ad-scope b{color:var(--sl-petrol)}
+
+/* ---------- الحالات: التحميل والخطأ ---------- */
+.ad-hello+#adMain{margin-top:1.25rem}
+.ad-state{display:grid;justify-items:center;gap:.6rem;text-align:center;padding:3rem 1.25rem;background:#fff;border:1px solid var(--sl-line);border-radius:1.25rem;box-shadow:var(--sl-shadow)}
+.ad-state h2{font-family:var(--sl-head);color:var(--sl-petrol-d);font-size:1.35rem}
+.ad-state p{color:var(--sl-ink2);max-width:34rem;line-height:1.8}
+.ad-state-n{font-size:.875rem}
+.ad-state-ic{display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:1rem;background:var(--sl-warnbg);color:var(--sl-gold-d)}
+.ad-state-ic .u-ico{width:1.7rem;height:1.7rem}
+.ad-spin{width:2.6rem;height:2.6rem;border-radius:50%;border:4px solid var(--sl-mint2);border-top-color:var(--sl-teal);animation:ad-spin 1s linear infinite}
+@keyframes ad-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ad-spin{animation:none;border-top-color:var(--sl-mint2);border-inline-start-color:var(--sl-teal)}}
+.ad-period-hint{flex:1 1 100%;display:flex;gap:.45rem;align-items:flex-start;font-size:.85rem;color:var(--sl-ink3);margin-top:-.4rem}
+.ad-period-hint .u-ico{color:var(--sl-gold);margin-top:.15rem}
+.ad-period-hint b{color:var(--sl-ink2)}
 
 /* ---------- البطاقات ---------- */
 .ad-card{background:#fff;border:1px solid var(--sl-line);border-radius:1.25rem;padding:1.35rem 1.4rem;box-shadow:var(--sl-shadow);min-width:0}

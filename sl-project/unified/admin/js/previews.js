@@ -46,8 +46,8 @@
  const trackTable = c => table(['المسار', 'المشاركات', 'المكتملة', 'القبلي', 'البعدي', 'الفرق'], c.tracks.map(t => [esc(L.track(t.track)), t.total, t.n, pc(t.avgPre), pc(t.avgPost), pts(t.diff)]));
  const appTable = c => table(['التطبيق', 'المشمولات', 'القبلي', 'البعدي', 'الفرق'], c.apps.map(a => [`<bdi>${L.app[a.app]}</bdi>`, a.n, pc(a.avgPre), pc(a.avgPost), pts(a.diff)]));
  const impactBlock = c => `<div class="rp-impact">${A.charts.prePost(c.s.avgPre, c.s.avgPost)}<p class="rp-diff">الفرق: <b>${pts(c.s.diff)}</b> نقطة مئوية</p></div>
-   <p class="rp-small">محسوبة من المستفيدات اللاتي أتممن القياسين (${c.s.n}).</p>
-   ${table(['تحسنت نتائجهن', 'بقيت ثابتة', 'منها بالدرجة الكاملة', 'انخفضت نتائجهن'], [[c.s.improved, c.s.same, c.s.sameFull, c.s.declined]])}`;
+   <p class="rp-small">محسوبة من المشاركات التي اكتمل فيها القياسان (${c.s.n}).</p>
+   ${table(['تحسنت النتائج', 'بقيت ثابتة', 'منها بالدرجة الكاملة', 'انخفضت النتائج'], [[c.s.improved, c.s.same, c.s.sameFull, c.s.declined]])}`;
  function readingBlock(c) {
   const r = A.narrative.reading(c.s, c.tracks, c.apps, A.views.names());
   return `${r.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}
@@ -63,7 +63,7 @@
    page(3, `<h2>إحصائيات المشاركات والإتمام</h2>${kpis(c.s)}
     ${table(['بدأت الرحلة فقط', 'أتمّت القياس القبلي', 'اطّلعت على المحتوى', 'مكتملة'], [[c.s.stages.started, c.s.stages.pre, c.s.stages.ack, c.s.completed]])}
     <h2>توزيع المشاركات حسب المسارات</h2>${A.charts.counts(c.tracks.map(t => ({ label: L.track(t.track), total: t.total, completed: t.completed })))}
-    <h2>إحصائيات الشهادات</h2>${table(['الشهادات الصادرة', 'أتممن ولم تصدر لهن شهادة', 'شهادات ملغاة'], [[c.s.certs, c.s.completedNoCert, c.rows.filter(x => x.certificate_status === 'revoked').length]])}
+    <h2>إحصائيات الشهادات</h2>${table(['الشهادات الصادرة', 'مكتملة دون شهادة', 'شهادات ملغاة'], [[c.s.certs, c.s.completedNoCert, c.rows.filter(x => x.certificate_status === 'revoked').length]])}
     <h2>النشاط الزمني</h2>${A.charts.timeline(c.tl, A.fmtShort)}`),
    page(4, `<h2>تحليل نتائج القياسات</h2>${impactBlock(c)}<h3>حسب المسارات</h3>${trackTable(c)}<h3>حسب التطبيقات</h3>${appTable(c)}`),
    page(5, `<h2>القراءة التحليلية لنتائج المبادرة</h2>${readingBlock(c)}`)].join('');

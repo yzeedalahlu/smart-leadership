@@ -12,6 +12,7 @@
  7) معاينات التقارير الخمس، والتحميل معطل.
  8) المقاسات 360 و390 و768 و1024 و1440 دون تمرير أفقي، وأحجام الأزرار.
  9) لا أخطاء JavaScript ولا طلبات خارجية.
+النموذج التجريبي (?demo=) دون اتصال؛ والنسخة الفعلية في admin_live_test.py.
 التشغيل من مجلد sl-project:  python3 -m http.server 8765 &   ثم   python3 unified/dev/admin_test.py [مجلد_اللقطات]
 """
 import asyncio, json, os, re, sys
@@ -19,7 +20,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from playwright.async_api import async_playwright
 
-BASE = os.environ.get('SL_BASE', 'http://localhost:8765/'); U = BASE + 'unified/admin/index.html'
+BASE = os.environ.get('SL_BASE', 'http://localhost:8765/'); UA = BASE + 'unified/admin/index.html'; U = UA + '?demo=full'   # النموذج التجريبي (الاتصال غير مضبوط)
 SHOTS = sys.argv[1] if len(sys.argv) > 1 else None
 if SHOTS: os.makedirs(SHOTS, exist_ok=True)
 R, ERR, EXT = [], [], []
@@ -246,7 +247,7 @@ async def t_narrative(b):
         smalltrack: j(R(S({ avgPre: 50, avgPost: 70, diff: 20 }), T([5, 12, 3, 1]).map((t, i) => i === 0 ? Object.assign(t, { n: 2 }) : t), Ap([60,62,58,80,85,55]), N))
       };
     }""")
-    check('ارتفع متوسط النتائج' in res['up'] and 'مسار المعلمة الذكية أكبر فرق' in res['up'] and 'Microsoft Whiteboard أعلى متوسط' in res['up'] and 'OneNote Class Notebook إلى مزيد من الدعم' in res['up'], 'القراءة: حالة التحسن (المسار الأكبر فرقًا، وأعلى تطبيق، والتطبيق الذي يحتاج دعمًا)')
+    check('ارتفع متوسط النتائج' in res['up'] and 'مسار المعلمة الذكية أكبر فرق' in res['up'] and 'Microsoft Whiteboard أعلى متوسط' in res['up'] and 'مزيد من الدعم لتطبيق OneNote Class Notebook' in res['up'], 'القراءة: حالة التحسن (المسار الأكبر فرقًا، وأعلى تطبيق، والتطبيق الذي يحتاج دعمًا)')
     check('متقاربًا' in res['flat'] and 'ارتفع' not in res['flat'] and 'تحسن في' not in res['flat'] and 'لم يسجّل أي مسار فرقًا إيجابيًا' in res['flat'] and 'تساوى' in res['flat'], 'القراءة: حالة الثبات دون عبارات نجاح، والتعادل في التطبيقات')
     check('انخفض متوسط النتائج' in res['down'] and 'يستدعي المراجعة' in res['down'] and 'ارتفع' not in res['down'] and 'مع انخفاض عن القياس القبلي' in res['down'], 'القراءة: حالة الانخفاض بلغة محايدة وتوصية بالمراجعة')
     check('وتساوى مسار المعلمة الذكية ومسار القيادة المدرسية' in res['tie'] or ('وتساوى' in res['tie'] and 'مسار القيادة المدرسية' in res['tie'] and 'مسار المعلمة الذكية' in res['tie']), 'القراءة: التعادل بين المسارين يُذكر صراحة')
@@ -257,7 +258,7 @@ async def t_narrative(b):
 
 async def t_scenarios(b):
     ctx = await newctx(b, 390, 844, True); pg = await page(ctx, 'empty')
-    await login(pg, U + '?demo=empty')
+    await login(pg, UA + '?demo=empty')
     k = await pg.evaluate("() => Object.fromEntries([...document.querySelectorAll('[data-kpi]')].map(e => [e.dataset.kpi, e.textContent.trim()]))")
     check(k == {'total': '0', 'completed': '0', 'certs': '0', 'rate': '—', 'incomplete': '0'} and await pg.is_visible('.ad-tl .ad-nodata, #ov-time ~ .ad-nodata, .ad-card .ad-nodata'), 'بلا مشاركات: أصفار و«—» ورسائل واضحة دون أخطاء')
     await sec(pg, 'analysis'); check(await pg.get_attribute('.ad-reading', 'data-reading') == 'empty', 'بلا مشاركات: القراءة التحليلية توضح عدم توفر البيانات')
@@ -266,7 +267,7 @@ async def t_scenarios(b):
     check('لا توجد بيانات' in await txt(pg, '#adDlgBody'), 'بلا مشاركات: معاينة الكشف فارغة بوضوح'); await pg.click('.ad-dlg-close')
     if SHOTS: await sec(pg, 'overview'); await pg.screenshot(path=os.path.join(SHOTS, 'm-empty-overview.png'), full_page=True)
     await ctx.close()
-    ctx = await newctx(b); pg = await page(ctx, 'few'); await login(pg, U + '?demo=few')
+    ctx = await newctx(b); pg = await page(ctx, 'few'); await login(pg, UA + '?demo=few')
     check('غير كافٍ' in await txt(pg, '[data-short]'), 'نتائج غير كافية: تنبيه في بطاقة قياس الأثر')
     await sec(pg, 'analysis'); check(await pg.get_attribute('.ad-reading', 'data-reading') == 'insufficient', 'نتائج غير كافية: لا قراءة استنتاجية')
     check(await pg.eval_on_selector_all('.ad-warn', 'w => w.length') >= 1, 'نتائج غير كافية: تنبيه «العدد غير كافٍ للمقارنة» في المسارات')

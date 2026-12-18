@@ -33,7 +33,7 @@
  Object.assign(A, { stageChip, certChip, resChip });
 
  const sec = (id, title, sub, body, extra = '') => `<section class="ad-card ${extra}" aria-labelledby="${id}"><header class="ad-card-h"><h2 id="${id}">${title}</h2>${sub ? `<p>${sub}</p>` : ''}</header>${body}</section>`;
- const sample = s => `<p class="ad-sample">${ico('users')}<span>محسوبة من المستفيدات اللاتي أتممن القياسين القبلي والبعدي: <b>${s.n}</b></span></p>`;
+ const sample = s => `<p class="ad-sample">${ico('users')}<span>محسوبة من المشاركات التي اكتمل فيها القياسان القبلي والبعدي: <b>${s.n}</b></span></p>`;
 
  /* ============ 1) نظرة عامة ============ */
  function overview(c) {
@@ -45,8 +45,8 @@
     <li><span>اطّلعت على المحتوى ولم تُتم القياس البعدي</span><b>${s.stages.ack}</b></li></ul></details>`;
   const rateBar = `<span class="ad-kpi-bar" aria-hidden="true"><i style="width:${s.rate || 0}%"></i></span>`;
   return `<div class="ad-kpis">
-   ${kpi('total', s.total, 'إجمالي المشاركات', 'كل من بدأن الرحلة المعرفية', 'users')}
-   ${kpi('completed', s.completed, 'المشاركات المكتملة', 'أتممن القياسين القبلي والبعدي', 'check')}
+   ${kpi('total', s.total, 'إجمالي المشاركات', 'كل رحلة معرفية بدأت', 'users')}
+   ${kpi('completed', s.completed, 'المشاركات المكتملة', 'اكتمل فيها القياسان القبلي والبعدي', 'check')}
    ${kpi('certs', s.certs, 'الشهادات الصادرة', 'شهادات إتمام سارية', 'award')}
    ${kpi('rate', s.rate === null ? '—' : s.rate + '%', 'نسبة إتمام المبادرة', 'المكتملة من إجمالي المشاركات', 'target', rateBar + stages)}
   </div>
@@ -74,14 +74,16 @@
     ${tile('pre', pc(s.avgPre), 'متوسط القياس القبلي', 'قبل الرحلة')}
     ${tile('post', pc(s.avgPost), 'متوسط القياس البعدي', 'بعد الرحلة')}
     ${tile('diff', pts(s.diff), 'الفرق بالنقاط المئوية', 'البعدي ناقص القبلي')}
-    ${tile('up', s.n ? s.improved : '—', 'تحسنت نتائجهن', 'عدد المستفيدات')}
-    ${tile('same', s.n ? s.same : '—', 'بقيت نتائجهن ثابتة', s.sameFull ? `منهن ${s.sameFull} بالدرجة الكاملة` : 'عدد المستفيدات')}
-    ${tile('down', s.n ? s.declined : '—', 'انخفضت نتائجهن', 'عدد المستفيدات')}
+    ${tile('up', s.n ? s.improved : '—', 'تحسنت النتائج', 'عدد المشاركات')}
+    ${tile('same', s.n ? s.same : '—', 'بقيت النتائج ثابتة', s.sameFull ? `منها ${s.sameFull} بالدرجة الكاملة` : 'عدد المشاركات')}
+    ${tile('down', s.n ? s.declined : '—', 'انخفضت النتائج', 'عدد المشاركات')}
    </div>${sample(s)}
    <details class="ad-explain"><summary>${ico('about')}ماذا تعني هذه الأرقام؟</summary><ul>
-    <li><b>متوسط القياس:</b> متوسط درجات المستفيدات محوّلًا إلى نسبة من 100.</li>
+    <li><b>متوسط القياس:</b> متوسط الدرجات محوّلًا إلى نسبة من 100.</li>
     <li><b>الفرق بالنقاط المئوية:</b> كم ارتفع المتوسط أو انخفض. مثلًا من 50% إلى 70% فرق قدره +20 نقطة.</li>
-    <li><b>المقارنة عادلة:</b> تُحسب من المستفيدات اللاتي أجبن عن القياسين كليهما فقط.</li></ul></details>`;
+    <li><b>المقارنة عادلة:</b> تُحسب من المشاركات التي اكتمل فيها القياسان كلاهما فقط.</li>
+    <li><b>المشاركات لا الأشخاص:</b> المنصة بلا حسابات للمستفيدات، فقد تبدأ المستفيدة أكثر من مشاركة.</li>
+    <li><b>قواعد القراءة المكتوبة:</b> لا استنتاج قبل اكتمال ${A.narrative.MIN_N} مشاركات، ولا مقارنة لمسار أو تطبيق فيه أقل من ${A.narrative.MIN_GROUP}، والفرق الأقل من نقطتين يُعد تقاربًا، ومتوسط بعدي أقل من ${A.narrative.STRONG}% يُقترح معه دعم إضافي. هذه قواعد وصفية داخل اللوحة، وليست معايير إحصائية رسمية.</li></ul></details>`;
   const groupCard = (title, icon, x, sub) => `<article class="ad-group">
     <header><span class="ad-g-ic">${ico(icon)}</span><div><h3>${esc(title)}</h3><p>${sub}</p></div>
      ${x.n >= A.narrative.MIN_GROUP ? `<span class="ad-g-diff ${A.narrative.changeKind(x.diff)}">${pts(x.diff)} <small>نقطة</small></span>` : ''}</header>

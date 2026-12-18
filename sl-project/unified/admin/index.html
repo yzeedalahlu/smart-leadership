@@ -7,7 +7,7 @@
 <title>لوحة القيادة المدرسية · مبادرة القيادة الذكية</title>
 <meta name="theme-color" content="#14525C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%2710%27 fill=%27%2314525C%27/%3E%3C/svg%3E">
-<!-- لوحة المديرة · المرحلة الأولى: نموذج تجريبي ببيانات افتراضية (غير مرتبط بقاعدة البيانات، ولا يُنشر) -->
+<!-- لوحة المديرة · المرحلة الثانية: دخول Supabase Auth وبيانات فعلية (الحماية في قاعدة البيانات). النموذج التجريبي محليًا فقط بـ ?demo= -->
 <link rel="stylesheet" href="../css/fonts.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="css/admin.css">
@@ -87,7 +87,7 @@
  </defs>
 </svg>
 
-<!-- صفحة الدخول (نموذج تجريبي: لا مصادقة فعلية) -->
+<!-- صفحة الدخول: Supabase Auth (لا تسجيل عام) -->
 <div class="ad-login" id="adLogin" hidden>
  <svg class="ad-login-pat" aria-hidden="true" focusable="false"><defs id="lgPat"></defs><rect width="100%" height="100%" fill="url(#lg-lat)"/></svg>
  <main class="ad-login-card" aria-labelledby="lgTitle">
@@ -97,15 +97,27 @@
   </div>
   <p class="ad-login-k">مبادرة القيادة الذكية</p>
   <h1 id="lgTitle">لوحة القيادة المدرسية</h1>
-  <p class="ad-login-demo">نموذج تجريبي — لا يتحقق من بيانات حقيقية. أدخلي أي بريد إلكتروني وكلمة مرور للتجربة.</p>
+  <p class="ad-login-demo" id="lgDemo" hidden>نموذج تجريبي — لا يتحقق من بيانات حقيقية. أدخلي أي بريد إلكتروني وكلمة مرور للتجربة.</p>
+  <p class="ad-login-demo" id="lgConfig" hidden>لم يُضبط الاتصال بقاعدة البيانات بعد، فلا يمكن الدخول. يُرجى التواصل مع المسؤول التقني.</p>
+  <p class="ad-login-notice" id="lgNotice" role="status" aria-live="polite"></p>
   <form id="lgForm" novalidate>
    <label class="ad-field big" for="lgEmail"><span>البريد الإلكتروني</span>
-    <span class="ad-input"><svg class="u-ico" aria-hidden="true"><use href="#i-mail"/></svg><input type="email" id="lgEmail" autocomplete="off" inputmode="email" dir="ltr" placeholder="name@example.com" aria-describedby="lgErr"></span></label>
+    <span class="ad-input"><svg class="u-ico" aria-hidden="true"><use href="#i-mail"/></svg><input type="email" id="lgEmail" autocomplete="username" inputmode="email" dir="ltr" placeholder="name@example.com" aria-describedby="lgErr"></span></label>
    <label class="ad-field big" for="lgPass"><span>كلمة المرور</span>
-    <span class="ad-input"><svg class="u-ico" aria-hidden="true"><use href="#i-lock"/></svg><input type="password" id="lgPass" autocomplete="off" dir="ltr" aria-describedby="lgErr">
+    <span class="ad-input"><svg class="u-ico" aria-hidden="true"><use href="#i-lock"/></svg><input type="password" id="lgPass" autocomplete="current-password" dir="ltr" aria-describedby="lgErr">
      <button type="button" class="ad-eye" id="lgEye" aria-pressed="false" aria-controls="lgPass"><svg class="u-ico" aria-hidden="true"><use href="#i-view"/></svg><span>إظهار</span></button></span></label>
    <p class="u-err" id="lgErr" role="alert"></p>
    <button type="submit" class="ad-btn primary lg block">تسجيل الدخول</button>
+  </form>
+  <form id="lgNewForm" novalidate hidden>
+   <p class="ad-new-h">تعيين كلمة مرور جديدة</p>
+   <label class="ad-field big" for="lgNew1"><span>كلمة المرور الجديدة (8 أحرف على الأقل)</span>
+    <span class="ad-input"><svg class="u-ico" aria-hidden="true"><use href="#i-lock"/></svg><input type="password" id="lgNew1" autocomplete="new-password" dir="ltr" aria-describedby="lgNewErr">
+     <button type="button" class="ad-eye" id="lgNewEye" aria-pressed="false" aria-controls="lgNew1 lgNew2"><svg class="u-ico" aria-hidden="true"><use href="#i-view"/></svg><span>إظهار</span></button></span></label>
+   <label class="ad-field big" for="lgNew2"><span>تأكيد كلمة المرور</span>
+    <span class="ad-input"><svg class="u-ico" aria-hidden="true"><use href="#i-lock"/></svg><input type="password" id="lgNew2" autocomplete="new-password" dir="ltr" aria-describedby="lgNewErr"></span></label>
+   <p class="u-err" id="lgNewErr" role="alert"></p>
+   <button type="submit" class="ad-btn primary lg block">حفظ كلمة المرور</button>
   </form>
   <button type="button" class="ad-link" id="lgForgot">نسيتِ كلمة المرور؟</button>
   <div class="ad-reset" id="lgReset" hidden>
@@ -132,6 +144,9 @@
 <script src="../js/content/tracks.js"></script>
 <script src="../js/core/geo.js"></script>
 <!-- اللوحة: البيانات ← التحليل ← العرض -->
+<script src="../js/config.js"></script>
+<script src="../js/core/api.js"></script>
+<script src="js/auth.js"></script>
 <script src="js/demo-data.js"></script>
 <script src="js/data.js"></script>
 <script src="js/analytics.js"></script>

@@ -406,10 +406,12 @@ select pg_temp.chk('P.4 anon لا يملك أي صلاحية على الجداو
 -- P.5 النطاق: دوال المبادرة فقط = كل دوال sl_private، ودوال public التي تبدأ بـ sl_.
 -- دوال يضيفها Supabase نفسه في public (مثل rls_auto_enable بإعداد search_path=pg_catalog)
 -- ليست من المبادرة ولا تدخل في الفحص. الشرط لدوال المبادرة لم يُخفَّف: search_path فارغ تمامًا.
--- ويُشترط وجود دوال SECURITY DEFINER للمبادرة فعلًا (12 دالة)، حتى لا ينجح الفحص على نطاق فارغ.
+-- ويُشترط وجود دوال SECURITY DEFINER للمبادرة فعلًا (12 دالة في 001، و13 بعد الترحيل 003
+-- الذي يضيف sl_admin_dashboard)، حتى لا ينجح الفحص على نطاق فارغ.
 select pg_temp.chk('P.5 كل دوال SECURITY DEFINER للمبادرة (sl_private و public.sl_*) بمسار بحث ثابت فارغ',
   (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-    where p.prosecdef and (n.nspname = 'sl_private' or (n.nspname = 'public' and p.proname like 'sl\_%'))) = 12
+    where p.prosecdef and (n.nspname = 'sl_private' or (n.nspname = 'public' and p.proname like 'sl\_%')))
+      = 12 + (to_regproc('public.sl_admin_dashboard') is not null)::int
   and not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
                where p.prosecdef
                  and (n.nspname = 'sl_private' or (n.nspname = 'public' and p.proname like 'sl\_%'))
