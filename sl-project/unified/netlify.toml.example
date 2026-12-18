@@ -1,0 +1,13 @@
+# إعداد Netlify المقترح (نموذج — لا يغيّر الموقع الحالي حتى يُعتمد ويُنسخ باسم netlify.toml
+# في جذر المجلد الذي يبني منه Netlify). الترويسات الأمنية تُكتب في dist/_headers بواسطة أداة البناء.
+# المتغيرات في Netlify → Site configuration → Environment variables (قيم عامة فقط):
+#   SUPABASE_URL                 عنوان مشروع Supabase
+#   SUPABASE_PUBLISHABLE_KEY     المفتاح المنشور (publishable) — لا مفتاح سري إطلاقًا
+#   CERTIFICATE_URL              اختياري؛ الافتراضي <SUPABASE_URL>/functions/v1/certificate-pdf
+[build]
+  base    = "sl-project/unified"
+  command = "python3 tools/build-public.py dist"
+  publish = "dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
