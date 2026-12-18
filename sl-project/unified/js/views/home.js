@@ -112,6 +112,7 @@
   <footer class="u-foot">
    <p><span>${C.creditLabel}</span> <b>${C.creditRole}: ${C.creditName}</b></p>
    <p class="u-foot-tag">${C.tagline}</p>
+   <p class="u-foot-links"><a href="verify.html">التحقق من الشهادة</a><span aria-hidden="true"> · </span><a href="privacy.html">إشعار الخصوصية</a></p>
   </footer>
  </div>`;
  }

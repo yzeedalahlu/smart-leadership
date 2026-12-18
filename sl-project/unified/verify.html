@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>التحقق من الشهادة · مبادرة القيادة الذكية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314525C'/%3E%3Cg fill='none' stroke='%23C9A45C' stroke-width='1.8'%3E%3Crect x='9' y='9' width='14' height='14'/%3E%3Crect x='9' y='9' width='14' height='14' transform='rotate(45 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/verify.css">
+</head>
+<body>
+<main class="vf" id="main">
+ <header class="vf-head">
+  <img class="vf-moe" src="assets/moe-logo.svg" alt="شعار وزارة التعليم" width="541" height="411">
+  <p class="vf-school">مدرسة وج للطفولة المبكرة والروضة الملحقة بها والابتدائية 47</p>
+ </header>
+ <section class="vf-card" aria-labelledby="vf-h">
+  <p class="vf-kicker">مبادرة القيادة الذكية</p>
+  <h1 id="vf-h">التحقق من الشهادة</h1>
+  <p class="vf-lead">أدخلي الرقم المرجعي المطبوع على الشهادة للتحقق من صدورها وحالتها. لا تعرض هذه الصفحة الأسماء ولا النتائج.</p>
+  <form class="vf-form" id="vf-form" novalidate>
+   <label for="vf-ref">الرقم المرجعي</label>
+   <div class="vf-row">
+    <input id="vf-ref" name="ref" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" maxlength="24" placeholder="SL-2026-XXXX-XXXX" aria-describedby="vf-hint vf-err">
+    <button class="vf-btn" type="submit" id="vf-go">تحقّق</button>
+   </div>
+   <p class="vf-hint" id="vf-hint">الصيغة: SL-سنة-أربعة أحرف-أربعة أحرف</p>
+   <p class="vf-err" id="vf-err" role="alert"></p>
+  </form>
+  <div class="vf-out" id="vf-out" aria-live="polite" hidden></div>
+ </section>
+ <p class="vf-foot"><a href="./">العودة إلى الصفحة الرئيسية</a> · <a href="privacy.html">إشعار الخصوصية</a></p>
+</main>
+<noscript><p class="vf-noscript">تتطلب صفحة التحقق تفعيل JavaScript.</p></noscript>
+<script src="js/config.js"></script>
+<script src="js/content/tracks.js"></script>
+<script src="js/core/api.js"></script>
+<script src="js/verify.js"></script>
+</body>
+</html>

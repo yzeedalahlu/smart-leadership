@@ -17,8 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SQL = os.path.join(HERE, '..', 'supabase', '001_initial_schema.sql')
 STATE_KEY = 'sl-unified-state'
 
+CERT_URL = os.environ.get('SL_CERT_URL', 'http://127.0.0.1:8798/')   # dev/cert_function_server.mjs (دالة الخادم محليًا)
 def config_js(url=API, key=KEY, timeout=4000):
-    return f"window.SL_CONFIG={{SUPABASE_URL:{json.dumps(url)},SUPABASE_PUBLISHABLE_KEY:{json.dumps(key)},TIMEOUT_MS:{timeout}}};"
+    return f"window.SL_CONFIG={{SUPABASE_URL:{json.dumps(url)},SUPABASE_PUBLISHABLE_KEY:{json.dumps(key)},TIMEOUT_MS:{timeout},CERTIFICATE_URL:{json.dumps(CERT_URL)}}};"
 
 async def use_mock(ctx, timeout=4000, url=API, key=KEY):
     body = config_js(url, key, timeout)

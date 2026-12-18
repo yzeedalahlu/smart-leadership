@@ -127,3 +127,5 @@
 .u-foot{text-align:center;padding:2rem 1.25rem 2.5rem;font-size:.875rem;color:var(--sl-ink2);line-height:1.8}
 .u-foot b{font-family:var(--sl-head);color:var(--sl-petrol);font-size:1rem}
 .u-foot-tag{color:var(--sl-ink3);margin-top:.2rem}
+.u-foot-links{margin-top:.5rem;font-size:.8125rem;color:var(--sl-ink3)}
+.u-foot-links a{color:var(--sl-teal-d);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:.35rem .2rem}

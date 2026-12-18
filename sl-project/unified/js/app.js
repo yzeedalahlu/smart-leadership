@@ -144,6 +144,7 @@
  }
 
  /* ---------- العرض ---------- */
+ let certFile = null;                    // آخر ملف شهادة نزل في هذه الجلسة (في الذاكرة فقط)
  const measureHost = {
   save, confirm: confirmBox,
   render(o = {}) {                       // القياس يضع j.stage عند الاعتماد أو الانتقال بين المراحل
@@ -173,6 +174,25 @@
     note.show(API.messageOf(e)); return 'fail';
    }
   },
+  /* [الإصدار الرسمي] طلب الشهادة الموقّعة من دالة الخادم. الإصدار يتحقق منه الخادم
+     ويُعاد الرقم نفسه عند الإعادة (لا تكرار). الملف يبقى في الذاكرة فقط لهذه الجلسة. */
+  async issue() {
+   const j = J(), O = SL.content.certOfficial.errors;
+   try {
+    const r = await API.certificate(j.token);
+    certFile = { ref: r.ref, blob: r.blob };
+    try { SL.store.merge(j, await API.get(j.token)); } catch (e) { /* الحالة تُحدَّث لاحقًا */ }
+    if (!j.cert || j.cert.ref !== r.ref) { j.cert = { ref: r.ref, name: j.name, issuedAt: r.issued }; j.certState = 'valid'; }
+    save(); return { ok: true, ref: r.ref, blob: r.blob };
+   } catch (e) {
+    if ((e.kind === 'cert' && e.code === 'session') || (e.kind === 'rule' && e.code === 'invalid_token')) { lost(); return { ok: false, moved: true }; }
+    const code = e.kind === 'cert' ? ({ signature_unavailable: 'generation_failed', unavailable: 'busy', origin_not_allowed: 'not_configured' }[e.code] || e.code)
+      : ['network', 'offline', 'timeout'].includes(e.kind) ? 'offline' : e.kind === 'config' ? 'not_configured' : 'unknown';
+    if (code === 'certificate_revoked' || code === 'not_completed') { try { SL.store.merge(j, await API.get(j.token)); save(); } catch (x) { /* */ } }
+    return { ok: false, code, msg: O[code] || O.unknown };
+   }
+  },
+  certFile(ref) { return certFile && certFile.ref === ref ? certFile.blob : null; },
   /* [ربط] تصحيح الاسم من صفحة الشهادة (ما لم تصدر شهادة رسمية) */
   async rename(name) {
    const j = J();

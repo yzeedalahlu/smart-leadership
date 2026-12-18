@@ -1,0 +1,44 @@
+/* صفحة التحقق من الشهادة — بهوية المبادرة (المتغيرات من base.css) */
+body{background:linear-gradient(180deg,var(--sl-bg) 0%,#fff 60%);min-height:100vh}
+.vf{max-width:38rem;margin:0 auto;padding:2rem 1.15rem 3rem}
+.vf-head{display:flex;align-items:center;gap:.9rem}
+.vf-moe{width:4.4rem;height:auto;flex:none}
+.vf-school{font-size:.8125rem;line-height:1.6;color:var(--sl-ink2);font-weight:500;border-inline-start:1px solid var(--sl-line);padding-inline-start:.9rem}
+.vf-card{margin-top:1.6rem;padding:1.6rem 1.25rem 1.4rem;border-radius:1.5rem;background:#fff;border:1px solid var(--sl-line);box-shadow:var(--sl-shadow);position:relative;overflow:hidden}
+.vf-card::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,var(--sl-gold),var(--sl-teal) 40%,var(--sl-petrol))}
+.vf-kicker{font-weight:700;font-size:.875rem;color:var(--sl-gold-d)}
+.vf-card h1{font-family:var(--sl-head);font-weight:700;color:var(--sl-petrol-d);font-size:clamp(1.6rem,1.3rem + 1.4vw,2.1rem);line-height:1.4;margin-top:.2rem}
+.vf-lead{color:var(--sl-ink2);font-size:.975rem;line-height:1.85;margin-top:.5rem}
+.vf-form{margin-top:1.25rem}
+.vf-form label{font-weight:700;font-size:.9375rem;color:var(--sl-petrol)}
+.vf-row{display:flex;gap:.5rem;margin-top:.4rem}
+.vf-row input{flex:1;min-width:0;min-height:3.2rem;padding:.55rem .9rem;border-radius:.95rem;border:1.5px solid var(--sl-line);font:700 1.05rem/1.3 "Courier New",monospace;letter-spacing:.04em;text-align:left;color:var(--sl-petrol-d);background:#fff}
+@media (max-width:420px){.vf-row input{font-size:.95rem;letter-spacing:0;padding-inline:.7rem}.vf-btn{padding-inline:1.05rem}}
+.vf-row input:focus{outline:none;border-color:var(--sl-teal);box-shadow:0 0 0 4px rgba(42,157,149,.18)}
+.vf-row input[aria-invalid=true]{border-color:var(--sl-err)}
+.vf-btn{flex:none;min-height:3.2rem;padding:.55rem 1.4rem;border:0;border-radius:.95rem;background:var(--sl-petrol);color:#fff;font-weight:700;font-size:1rem}
+.vf-btn:hover{background:var(--sl-petrol-d)}
+.vf-btn:disabled{opacity:.6;cursor:progress}
+.vf-hint{font-size:.8125rem;color:var(--sl-ink3);margin-top:.35rem}
+.vf-err{font-size:.875rem;color:var(--sl-err);font-weight:700;margin-top:.35rem}
+.vf-err:empty{display:none}
+.vf-out{margin-top:1.25rem;padding:1rem 1.1rem;border-radius:1.1rem;border:1px solid var(--sl-line);background:var(--sl-bg)}
+.vf-out.is-valid{background:#EAF7F1;border-color:#BFE3D4}
+.vf-out.is-revoked{background:var(--sl-warnbg);border-color:#EBC98E}
+.vf-status{font-family:var(--sl-head);font-weight:700;font-size:1.25rem;color:var(--sl-petrol-d)}
+.is-valid .vf-status{color:#17714B}
+.is-revoked .vf-status{color:var(--sl-err)}
+.vf-out dl{display:grid;grid-template-columns:1fr;gap:.45rem;margin:.7rem 0 0}
+.vf-out dl div{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px solid rgba(15,60,68,.08)}
+.vf-out dt{color:var(--sl-ink3);font-weight:700;font-size:.875rem;white-space:nowrap}
+.vf-out dd{margin:0;font-weight:700;color:var(--sl-ink);text-align:left;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:flex-end}
+.vf-out dd span{white-space:nowrap}
+.vf-note{font-size:.875rem;color:var(--sl-ink2);margin-top:.6rem;line-height:1.7}
+.vf-foot{text-align:center;margin-top:1.4rem;font-size:.875rem;color:var(--sl-ink3)}
+.vf-foot a{color:var(--sl-teal-d)}
+.vf-noscript{padding:2rem;text-align:center}
+@media (min-width:640px){.vf{padding-top:3rem}.vf-card{padding:2rem 2rem 1.75rem}}
+.vf-doc h2{font-family:var(--sl-head);font-weight:700;font-size:1.15rem;color:var(--sl-petrol);margin-top:1.2rem}
+.vf-doc .vf-card p,.vf-doc li{font-size:.975rem;line-height:1.9;color:var(--sl-ink)}
+.vf-doc .vf-card p{margin-top:.35rem}
+.vf-doc ul{list-style:disc;padding-inline-start:1.3rem;margin-top:.35rem}

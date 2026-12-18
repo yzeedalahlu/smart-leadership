@@ -11,7 +11,10 @@
      sl_submit_pre(p_token, p_answers)           ← الحالة
      sl_acknowledge(p_token)                     ← الحالة
      sl_submit_post(p_token, p_answers)          ← الحالة
-   لا تُستدعى sl_issue_certificate في هذه المرحلة.
+     sl_verify_certificate(p_ref)                ← { found, status, track, issued_on } (صفحة التحقق)
+   الشهادة الرسمية لا تُصدر من المتصفح مباشرة: يطلبها certificate() من دالة
+   الخادم certificate-pdf (برمز الرحلة في الجسم فقط)، فتتحقق القاعدة من
+   الإتمام وتولّد الخادم ملف PDF الموقّع ثم تعتمد الإصدار.
    كل خطأ يتحول إلى كائن { kind, code } ورسالة عربية من messageOf؛
    ولا تُعرض رسائل PostgreSQL التقنية للمستفيدة.
    ===================================================================== */
@@ -80,6 +83,39 @@
   throw new ApiError(code ? 'rule' : (res.status === 401 || res.status === 403 ? 'auth' : 'server'), code || String(body && body.code || ''), res.status);
  }
 
+ /* دالة الخادم certificate-pdf: تعيد ملف PDF والرقم المرجعي وتاريخ الإصدار */
+ function certUrl() {
+  const c = window.SL_CONFIG || {}, own = String(c.CERTIFICATE_URL || '').trim();
+  if (own) return /^https:\/\//.test(own) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(own + '/') ? own : '';
+  const { url } = cfg();
+  return url ? url + '/functions/v1/certificate-pdf' : '';
+ }
+ async function certificate(token) {
+  if (!configured()) throw new ApiError('config', status());
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new ApiError('offline');
+  const endpoint = certUrl(); if (!endpoint) throw new ApiError('config', 'certificate');
+  const { key } = cfg();
+  const headers = { 'Content-Type': 'application/json', 'apikey': key };
+  if (key.split('.').length === 3) headers.Authorization = 'Bearer ' + key;
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 45000);
+  let res;
+  try {
+   res = await fetch(endpoint, { method: 'POST', headers, body: JSON.stringify({ token }), signal: ctl.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
+   if (res.ok && (res.headers.get('content-type') || '').includes('application/pdf')) {
+    const blob = await res.blob();
+    const ref = res.headers.get('X-SL-Ref') || '', issued = res.headers.get('X-SL-Issued') || '';
+    if (blob.size < 1000 || !/^SL-\d{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$/.test(ref)) throw new ApiError('cert', 'generation_failed', res.status);
+    return { blob, ref, issued };
+   }
+  } catch (e) {
+   if (e instanceof ApiError) throw e;
+   throw new ApiError(ctl.signal.aborted ? 'timeout' : 'network');
+  } finally { clearTimeout(timer); }
+  let body = null; try { body = await res.json(); } catch (e) { /* */ }
+  const code = body && typeof body.error === 'string' && /^[a-z_]+$/.test(body.error) ? body.error : '';
+  throw new ApiError('cert', code || (res.status >= 500 ? 'unavailable' : 'unknown'), res.status);
+ }
+
  const MSG = {
   // الاتصال
   offline: 'لا يوجد اتصال بالإنترنت الآن. تحققي من الاتصال ثم حاولي مرة أخرى. إجاباتكِ محفوظة على هذا الجهاز.',
@@ -114,6 +150,8 @@
   get: token => call('sl_get', { p_token: token }),
   updateSetup: (token, track, name) => call('sl_update_setup', { p_token: token, p_track: track || null, p_name: name || null }),
   submit: (ph, token, answers) => call(ph === 'pre' ? 'sl_submit_pre' : 'sl_submit_post', { p_token: token, p_answers: answers }),
-  acknowledge: token => call('sl_acknowledge', { p_token: token })
+  acknowledge: token => call('sl_acknowledge', { p_token: token }),
+  certificate,
+  verify: ref => call('sl_verify_certificate', { p_ref: ref })
  };
 })(window.SL = window.SL || {});

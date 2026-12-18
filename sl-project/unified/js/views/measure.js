@@ -236,24 +236,69 @@
  }
 
  /* ============================ الشهادة ============================ */
+ /* [الإصدار الرسمي] ثلاث حالات من الخادم:
+    - قبل الإصدار (none/pending): معاينة الشهادة المعتمدة + تأكيد الاسم ثم الإصدار.
+    - سارية (valid): الرقم المرجعي وتاريخ الإصدار، وتنزيل PDF الموقّع وإعادة تنزيله دون إصدار جديد.
+    - ملغاة (revoked): رسالة واضحة، ولا إصدار ذاتي.
+    تصميم الشهادة نفسه دون تغيير (certificate.js مطابق بالبايت)؛ في الحالة السارية
+    يُعرض الرقم الحقيقي ويُزال وسم «نموذج تجريبي» من المعاينة. التوقيع في ملف PDF فقط. */
+ const O = () => SL.content.certOfficial;
+ const issuedOn = iso => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Riyadh' }).format(new Date(iso)) + 'م'; } catch (e) { return String(iso).slice(0, 10); } };
+ const issuedOnHijri = iso => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Riyadh' }).format(new Date(iso)).replace(/\s*هـ$/, '') + ' هـ'; } catch (e) { return ''; } };
+ const official = () => S.certState === 'valid' && S.cert;
+ function certContentFor() {
+  const c = certContent();
+  if (official()) c.cert = Object.assign({}, c.cert, { refValue: esc(S.cert.ref), refNote: O().refNoteOfficial });
+  return c;
+ }
+ function issuePanel() {
+  const K = O();
+  if (S.certState === 'revoked') return `<div class="co-panel co-revoked" role="status">${ico('shield')}<p>${K.errors.certificate_revoked}</p></div>`;
+  if (official()) {
+   return `<div class="co-panel co-done" aria-live="polite">
+    <p class="co-title">${ico('check')}<span>${K.issuedTitle}</span></p>
+    <dl class="co-meta">
+     <div><dt>${K.refLabel}</dt><dd><bdi dir="ltr" class="co-ref">${esc(S.cert.ref)}</bdi></dd></div>
+     <div><dt>${K.issuedLabel}</dt><dd>${issuedOnHijri(S.cert.issuedAt)} · ${issuedOn(S.cert.issuedAt)}</dd></div>
+    </dl>
+    <div class="co-act">
+     <button class="btn btn-gold" type="button" data-act="download">${ico('download')}<span>${K.download}</span></button>
+     <a class="btn btn-ghost" href="verify.html?ref=${encodeURIComponent(S.cert.ref)}" target="_blank" rel="noopener">${ico('shield')}<span>${K.verify}</span></a>
+    </div>
+    <p class="err" id="co-err" role="alert"></p>
+    <p class="hint">${K.lockedNote}</p>
+   </div>`;
+  }
+  const pending = S.certState === 'pending';
+  return `<form class="co-panel co-confirm" id="co-form" novalidate>
+   <h2 class="co-h">${K.confirmTitle}</h2>
+   <p class="co-text">${K.confirmText}</p>
+   <p class="co-lbl">${K.confirmLabel}</p>
+   <p class="co-name" id="co-name"></p>
+   <label class="co-check"><input type="checkbox" id="co-ok"${pending ? ' checked' : ''}><span>${K.confirmCheck}</span></label>
+   <p class="err" id="co-err" role="alert"></p>
+   <button class="btn btn-gold btn-lg" type="submit" id="co-issue"${pending ? '' : ' disabled'}>${ico('award')}<span>${K.issue}</span></button>
+  </form>`;
+ }
  function certView() {
-  const K = C.cert;
+  const K = C.cert, X = O(), off = official(), locked = S.certState !== 'none';
   return `<section class="screen certs">
    <div class="cs-head">
-    <div><p class="kicker">${ico('award')}${K.title}</p><h1 data-focus tabindex="-1">معاينة الشهادة</h1></div>
+    <div><p class="kicker">${ico('award')}${K.title}</p><h1 data-focus tabindex="-1">${off ? X.officialHeading : X.previewHeading}</h1></div>
     <div class="cs-tools">
      <button class="btn btn-ghost" type="button" data-act="back">${ico('prev')}<span>${K.back}</span></button>
-     <button class="btn btn-ghost" type="button" data-act="edit" aria-expanded="false" aria-controls="ed">${ico('edit')}<span>${K.edit}</span></button>
-     <button class="btn btn-primary" type="button" data-act="print">${ico('print')}<span>${K.print}</span></button>
+     ${locked ? '' : `<button class="btn btn-ghost" type="button" data-act="edit" aria-expanded="false" aria-controls="ed">${ico('edit')}<span>${K.edit}</span></button>`}
+     ${off ? '' : `<button class="btn btn-primary" type="button" data-act="print">${ico('print')}<span>${K.print}</span></button>`}
     </div>
    </div>
-   <p class="note draft-note">${ico('shield')}<span>${K.banner}</span></p>
+   <p class="note draft-note">${ico('shield')}<span>${off ? X.officialBanner : X.previewBanner}</span></p>
    <form class="ed" id="ed" hidden novalidate>
     <label for="ed-n">الاسم كما يظهر في الشهادة</label>
     <div class="ed-row"><input id="ed-n" type="text" maxlength="60" spellcheck="false" aria-describedby="ed-err"><button class="btn btn-primary" type="submit">حفظ</button></div>
     <p class="err" id="ed-err" role="alert"></p>
    </form>
-   <div class="cert-stage" id="pmStage"><div class="cert-scale" id="pmScale">${CERT.render(certState(), certContent(), Q)}</div></div>
+   ${issuePanel()}
+   <div class="cert-stage" id="pmStage"><div class="cert-scale" id="pmScale">${CERT.render(certState(), certContentFor(), Q)}</div></div>
    <div class="act"><button class="btn btn-link" type="button" data-act="restart">${ico('restart')}<span>${K.restart}</span></button></div>
   </section>`;
  }
@@ -265,16 +310,51 @@
   scale.style.transform = `scale(${k})`;
   stage.style.height = Math.ceil(h * k) + 'px';
  }
+ function saveBlob(blob, ref) {
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = `certificate-${ref}.pdf`; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+ }
  function bindCert() {
   const sheet = view.querySelector('.cert');
+  if (official()) { const d = sheet.querySelector('.draft'); if (d) d.remove(); sheet.dataset.official = 'true'; }
   const refit = () => { CERT.fit(sheet); fitStage(); };
   refit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+  const nm = $('#co-name'); if (nm) nm.textContent = S.name;          // الاسم نصًا آمنًا
+  const ok = $('#co-ok'), issueBtn = $('#co-issue');
+  if (ok && issueBtn) ok.addEventListener('change', () => { issueBtn.disabled = !ok.checked; });
+  const form = $('#co-form');
+  if (form) form.addEventListener('submit', async e => {
+   e.preventDefault();
+   if (issueBtn.disabled || issueBtn.getAttribute('aria-busy') === 'true') return;
+   if (!ok.checked) { $('#co-err').textContent = O().confirmCheck; return; }
+   issueBtn.disabled = true; issueBtn.setAttribute('aria-busy', 'true');
+   const label = issueBtn.querySelector('span'), was = label.textContent; label.textContent = O().issuing;
+   $('#co-err').textContent = '';
+   const r = await host.issue();
+   if (r.moved) return;
+   if (r.ok) { saveBlob(r.blob, r.ref); render({ focus: true }); return; }
+   issueBtn.disabled = false; issueBtn.removeAttribute('aria-busy'); label.textContent = was;
+   $('#co-err').textContent = r.msg;
+   if (r.code === 'certificate_revoked' || r.code === 'not_completed') render({ keepScroll: true });
+  });
   view.firstElementChild.addEventListener('click', async e => {
    const b = e.target.closest('button'); if (!b) return;
    const a = b.dataset.act;
    if (a === 'back') { S.stage = 'result'; save(); render(); }
    else if (a === 'print') { CERT.fit(sheet); window.print(); }
+   else if (a === 'download') {
+    if (b.getAttribute('aria-busy') === 'true') return;
+    const cached = host.certFile(S.cert.ref);
+    if (cached) { saveBlob(cached, S.cert.ref); return; }
+    b.setAttribute('aria-busy', 'true'); b.disabled = true;
+    const r = await host.issue();                      // إعادة التنزيل: الخادم يعيد الشهادة نفسها برقمها، دون إصدار جديد
+    b.removeAttribute('aria-busy'); b.disabled = false;
+    if (r.moved) return;
+    if (r.ok) saveBlob(r.blob, r.ref); else $('#co-err').textContent = r.msg;
+   }
    else if (a === 'edit') {
     const ed = $('#ed'), open = ed.hidden; ed.hidden = !open; b.setAttribute('aria-expanded', open);
     if (open) { const i = $('#ed-n'); i.value = S.name; i.focus(); }
@@ -283,7 +363,8 @@
     if (await confirmBox({ title: K.restartTitle, text: K.restartText, yes: K.restartYes, no: 'إلغاء' })) host.restart();   // [دمج] مسح الرحلة عبر المنصة
    }
   });
-  $('#ed').addEventListener('submit', async e => {
+  const ed = $('#ed');
+  if (ed) ed.addEventListener('submit', async e => {
    e.preventDefault();
    const btn = $('#ed button[type=submit]'); if (btn.disabled) return;
    const n = cleanName($('#ed-n').value), err = nameError(n);
@@ -296,6 +377,7 @@
     if (!r.ok) { $('#ed-err').textContent = r.msg; return; }
    }
    CERT.setName(sheet, S.name); refit(); host.bar();
+   if (nm) nm.textContent = S.name;
    $('#ed').hidden = true; view.querySelector('[data-act=edit]').setAttribute('aria-expanded', 'false');
   });
  }

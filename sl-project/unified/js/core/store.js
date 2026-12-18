@@ -16,6 +16,8 @@
                         submittedAt, correct, percent, byApp }  ← من الخادم بعد الاعتماد
             booklet   { ackAt (من الخادم), page (محلي) }
             result    { diff, kind } من الخادم بعد الإتمام
+            cert      { ref, name, issuedAt } للشهادة الرسمية السارية، أو null   ← من الخادم
+            certState none | pending | valid | revoked                          ← من الخادم
             last      آخر شاشة في الرحلة (محلي)
    browse   التصفح الحر، منفصل تمامًا ولا يتصل بالخادم: { track, page }
    ===================================================================== */
@@ -54,6 +56,8 @@
   });
   j.booklet.ackAt = srv.ack_at || null;
   j.result = srv.result ? { diff: srv.result.diff_points, kind: srv.result.kind } : null;
+  j.cert = srv.certificate ? { ref: srv.certificate.ref_no, name: srv.certificate.name, issuedAt: srv.certificate.issued_at } : null;
+  j.certState = srv.certificate_state || (srv.certificate ? 'valid' : 'none');
   return j;
  }
 
