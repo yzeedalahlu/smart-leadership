@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""فيديو Microsoft Reading Coach (للمعلمة والطالبة) — المسودة الأولى.
+"""فيديو Microsoft Reading Coach (للمعلمة والطالبة) — النسخة المعتمدة.
 مبني على قالب مشروعي Power Automate وLists المعتمدين.
 الواجهة الحقيقية: القارئ الشامل في OneNote للويب ومدرب القراءة، بقراءة صوتية حقيقية للنص التجريبي (التقرير والملاحظة حقيقيان).
 الاستخدام: python3 compose_rc.py | --stills 45,50 | --audio-only
@@ -10,7 +10,7 @@ import cv2, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS, W, H = 30, 1920, 1080
 DUR = 85.5
-OUT = os.path.join(HERE, 'out', 'SL_V05_ReadingCoach_draft1_1080p30.mp4')
+OUT = os.path.join(HERE, 'out', 'SL_V05_ReadingCoach_final_1080p30.mp4')
 RAW = os.path.join(HERE, 'media', 'ui_recording_rc_clean.mp4')     # يبدأ عند الثانية 228 من التسجيل الأصلي
 EVENTS = os.path.join(HERE, 'media', 'ui_events_rc_clean.json')
 VO = os.path.join(HERE, 'media', 'mona_vo_reading_coach.mp3')     # تعليق منى (72.2 ث)
