@@ -31,6 +31,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PORT = int(os.environ.get('SL_MOCK_PORT', '8799'))
 KEY = os.environ.get('SL_MOCK_KEY', 'sb_publishable_LOCALTEST_only_not_a_real_key')
+# مفتاح خادم وهمي (للاختبار المحلي فقط) يمثل sb_secret_ / service_role لدالة certificate-pdf
+SERVICE_KEY = os.environ.get('SL_MOCK_SERVICE_KEY', 'sb_secret_LOCALTEST_only_not_a_real_key')
+# ملف توقيع اصطناعي للاختبار يُقدَّم كأنه في مستودع Storage الخاص (لا توقيع حقيقي إطلاقًا)
+SIGNATURE_FILE = os.environ.get('SL_MOCK_SIGNATURE', '')
 PG = ['psql', '-h', os.environ.get('SL_PGHOST', '/tmp'), '-p', os.environ.get('SL_PGPORT', '54329'), '-U', 'postgres', '-d', 'postgres', '-X', '-q', '-tA', '-v', 'ON_ERROR_STOP=1']
 LOCK = threading.Lock()
 STATE = {'fail': [], 'latency': 0, 'log': [], 'users': {}, 'refresh': {}, 'issued': set(), 'dead': set(), 'auth_log': []}
@@ -73,7 +77,7 @@ def signatures():
     return out
 SIGS = signatures()
 
-def run(fn, args, claims=None):
+def run(fn, args, claims=None, service=False, headers=None):
     params, vars_ = [], {}
     for i, (pname, ptype) in enumerate(SIGS[fn]):
         if pname not in args: continue
@@ -83,10 +87,12 @@ def run(fn, args, claims=None):
         params.append(f"{pname} => :'a{i}'::{ptype}")
     unknown = set(args) - {p for p, _ in SIGS[fn]}
     if unknown: return 404, {'code': 'PGRST202', 'message': 'Could not find the function', 'details': None, 'hint': None}
-    role = 'authenticated' if claims else 'anon'
-    vars_['claims'] = json.dumps({'role': role, 'sub': claims['sub'], 'email': claims['email']} if claims else {'role': 'anon'})
+    role = 'service_role' if service else 'authenticated' if claims else 'anon'
+    vars_['claims'] = json.dumps({'role': role, 'sub': claims['sub'], 'email': claims['email']} if claims else {'role': role})
+    vars_['hdrs'] = json.dumps(headers or {})
     sql = (f"\\set VERBOSITY verbose\nbegin;\nset local role {role};\n"
            "select set_config('request.jwt.claims', :'claims', true) \\g /dev/null\n"
+           "select set_config('request.headers', :'hdrs', true) \\g /dev/null\n"
            f"select public.{fn}({', '.join(params)});\ncommit;\n")
     r = psql(sql, vars_)
     if r.returncode == 0:
@@ -123,6 +129,14 @@ class H(BaseHTTPRequestHandler):
         if self.path == '/__mock/auth_log':
             with LOCK: return self.reply(200, STATE['auth_log'])
         if self.path == '/auth/v1/user': return self.auth_user('GET')
+        if self.path.startswith('/storage/v1/object/'):
+            # مستودع خاص: بمفتاح الخادم فقط (كما في Supabase Storage لمستودع غير عام)
+            if self.headers.get('apikey') != SERVICE_KEY: return self.reply(400 if not self.headers.get('apikey') else 403, {'statusCode': '403', 'error': 'Unauthorized'})
+            with LOCK: STATE['log'].append({'fn': 'storage', 'status': 200 if SIGNATURE_FILE else 404})
+            if self.path != '/storage/v1/object/sl-private/signature.png' or not SIGNATURE_FILE or not os.path.exists(SIGNATURE_FILE):
+                return self.reply(404, {'statusCode': '404', 'error': 'not_found'})
+            data = open(SIGNATURE_FILE, 'rb').read()
+            self.send_response(200); self.send_header('Content-Type', 'image/png'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
         self.reply(404, {'message': 'not found'})
     def bearer(self):
         a = self.headers.get('Authorization') or ''
@@ -187,14 +201,16 @@ class H(BaseHTTPRequestHandler):
                     STATE['dead'] |= STATE['issued']
                     if b.get('refresh'): STATE['refresh'].clear()
                 elif what == 'purge':
-                    psql('delete from public.certificates; delete from public.participations;')
+                    psql('delete from public.certificates; delete from public.participations; '
+                         "do $$ begin if to_regclass('sl_private.verify_hits') is not null then delete from sl_private.verify_hits; end if; end $$;")
             return self.reply(200, {'ok': True})
         m = re.fullmatch(r'/rest/v1/rpc/([a-z_]+)', self.path)
         if not m: return self.reply(404, {'message': 'not found'})
         fn = m.group(1)
         key = self.headers.get('apikey'); auth = self.headers.get('Authorization')
-        if key != KEY: return self.reply(401, {'message': 'Invalid API key'})
-        if auth and auth != 'Bearer ' + KEY and not auth.startswith('Bearer eyJ'): return self.reply(401, {'message': 'Invalid JWT'})
+        service = key == SERVICE_KEY and key != KEY
+        if key != KEY and not service: return self.reply(401, {'message': 'Invalid API key'})
+        if auth and auth != 'Bearer ' + key and not auth.startswith('Bearer eyJ'): return self.reply(401, {'message': 'Invalid JWT'})
         claims = None
         if self.bearer():
             claims, err = jwt_read(self.bearer())
@@ -213,7 +229,9 @@ class H(BaseHTTPRequestHandler):
         if mode and mode['mode'] == 'down':
             with LOCK: STATE['log'].append({'fn': fn, 'status': 503, 'mode': 'down'})
             return self.reply(503, {'message': 'Service Unavailable'})
-        status, body = run(fn, args, claims)
+        # كما يمرر PostgREST الترويسات إلى request.headers (عنوان العميل لحد التحقق)
+        hdrs = {'x-forwarded-for': self.headers.get('X-Forwarded-For') or self.client_address[0]}
+        status, body = run(fn, args, None if service else claims, service, hdrs)
         with LOCK: STATE['log'].append({'fn': fn, 'status': status, 'code': body.get('message') if status != 200 else None, 'mode': mode and mode['mode']})
         if mode and mode['mode'] == 'drop':            # حُفظ في القاعدة، ولم تصل الاستجابة
             self.connection.shutdown(socket.SHUT_RDWR); self.close_connection = True; return
