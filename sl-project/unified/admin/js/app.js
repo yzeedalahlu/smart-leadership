@@ -272,11 +272,27 @@
    </ol>
    <p class="ad-note">${ico('shield')}<span>اللوحة للاطلاع فقط: لا تعدّل النتائج ولا تحذف المشاركات.</span></p>`, 'guide');
  }
+ /* التصدير: ملف حقيقي عند الطلب بالبيانات المعروضة؛ يتطلب جلسة المديرة (النسخة الفعلية) */
+ async function exportFile(btn, id, fmt) {
+  if (!st.data || btn.getAttribute('aria-busy') === 'true') return;
+  const label = $('span', btn), was = label.textContent;
+  btn.setAttribute('aria-busy', 'true'); btn.disabled = true; label.textContent = 'جارٍ إعداد الملف…';
+  try {
+   if (MODE === 'live' && !A.auth.has()) throw new A.auth.AuthError('expired');
+   await A.exports.run(id, fmt, ctx());
+   toast('تم تنزيل الملف.');
+  } catch (x) {
+   if (x && (x.kind === 'expired' || x.kind === 'forbidden')) { await A.auth.signOut(); st.data = null; login(A.auth.message(x), 'warn'); return; }
+   console.error('SL admin export failed', x && x.message);
+   toast(x && (x.kind === 'offline' || x.kind === 'network') ? 'تعذّر إعداد الملف: لا يوجد اتصال بالإنترنت.' : 'تعذّر إعداد الملف. أعيدي المحاولة.');
+  } finally { if (btn.isConnected) { btn.removeAttribute('aria-busy'); btn.disabled = false; label.textContent = was; } }
+ }
  function toast(t) { const x = $('#adToast'); if (!x) return; x.textContent = t; x.classList.add('on'); clearTimeout(x._t); x._t = setTimeout(() => x.classList.remove('on'), 2600); }
 
  /* ============================ الأحداث ============================ */
  async function logout() {
   st.data = null; st.shown = 0; st.f = blankF(); st.q = blankQ();
+  const dlg = $('#adDlg'); if (dlg.open) dlg.close(); $('#adDlgBody').innerHTML = '';     // لا تبقى أسماء أو أرقام معروضة بعد الخروج
   if (MODE === 'demo') { try { sessionStorage.removeItem(DEMO_KEY); } catch (x) { /* */ } }
   else await A.auth.signOut();
   history.replaceState(null, '', location.pathname + location.search);
@@ -291,6 +307,7 @@
    if (d.more !== undefined) { st.shown = (st.shown || A.views.PAGE) + A.views.PAGE; const n = st.shown - A.views.PAGE; draw(); const vis = $$('#adMain .ad-name').filter(x => x.offsetParent); if (vis[n]) vis[n].focus(); return; }
    if (d.person) { const x = st.data && st.data.rows.find(r => r.id === d.person); if (x) open(A.views.person(x), 'person'); return; }
    if (d.preview) { open(A.previews.render(d.preview, d.fmt, ctx()), 'preview'); return; }
+   if (d.export) { exportFile(b, d.export, d.fmt); return; }
    if (d.clear !== undefined) { st.q = blankQ(); st.f = blankF(); st.shown = 0; shell(); draw(); const s = $('#adSearch'); if (s) s.focus(); toast('تم مسح عوامل التصفية.'); return; }
    if (d.refresh !== undefined) { reload(b); return; }
    if (d.retry !== undefined) { reload(null); return; }

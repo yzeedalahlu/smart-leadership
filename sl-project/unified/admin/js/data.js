@@ -19,7 +19,7 @@
   const m = /[?&]demo=(full|few|empty)\b/.exec(location.search);
   return m ? m[1] : null;
  };
- const mode = A.auth && A.auth.configured() ? 'live' : scenario() ? 'demo' : 'none';
+ const mode = A.auth && A.auth.configured() ? 'live' : scenario() && A.demo ? 'demo' : 'none';   // النموذج التجريبي غير موجود في نسخة النشر
  const pageSize = () => Math.min(1000, Math.max(1, +window.SL_ADMIN_PAGE || 500));
 
  async function live(onProgress) {

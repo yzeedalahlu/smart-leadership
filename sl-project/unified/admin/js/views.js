@@ -16,7 +16,7 @@
   appIcon: { copilot: 'copilot', automate: 'flow', lists: 'list', reading: 'book', whiteboard: 'board', notebook: 'notebook' },
   trackIcon: { prin: 'star8', teach: 'teacher', stud: 'student', admin: 'admin' },
   stage: { started: 'بدأت الرحلة', pre_submitted: 'أتمّت القياس القبلي', acknowledged: 'اطّلعت على المحتوى', completed: 'مكتملة' },
-  cert: { valid: 'صادرة', none: 'لم تصدر', revoked: 'ملغاة' },
+  cert: { valid: 'صادرة', none: 'لم تصدر', revoked: 'ملغاة', pending: 'قيد الإصدار' },
   result: { up: 'تحسنت', same: 'ثابتة', fullSame: 'ثابتة (كاملة)', down: 'انخفضت' }
  };
  const names = () => ({ track: Object.fromEntries(A.analytics.TRACKS.map(t => [t, L.track(t)])), app: L.app });
@@ -28,7 +28,7 @@
  /* شارات الحالة: نص + أيقونة + لون (لا اعتماد على اللون وحده) */
  const chip = (kind, text, icon) => `<span class="ad-chip ${kind}">${ico(icon)}<span>${text}</span></span>`;
  const stageChip = x => x.status === 'completed' ? chip('ok', 'مكتملة', 'check') : chip('wait', 'غير مكتملة', 'pending');
- const certChip = x => x.certificate_status === 'valid' ? chip('ok', L.cert.valid, 'award') : x.certificate_status === 'revoked' ? chip('no', L.cert.revoked, 'close') : chip('none', L.cert.none, 'about');
+ const certChip = x => x.certificate_status === 'valid' ? chip('ok', L.cert.valid, 'award') : x.certificate_status === 'revoked' ? chip('no', L.cert.revoked, 'close') : x.certificate_status === 'pending' ? chip('wait', L.cert.pending, 'pending') : chip('none', L.cert.none, 'about');
  const resChip = x => !x.result_kind ? '<span class="ad-muted">—</span>' : x.result_kind === 'up' ? chip('ok', L.result.up, 'next') : x.result_kind === 'down' ? chip('no', L.result.down, 'prev') : chip('mid', L.result[x.result_kind], 'check');
  Object.assign(A, { stageChip, certChip, resChip });
 
@@ -113,7 +113,7 @@
   const tools = `<div class="ad-rtools" role="search">
     <label class="ad-field ad-search"><span>البحث بالاسم</span><span class="ad-input">${ico('search')}<input type="search" id="adSearch" value="${esc(q.search || '')}" placeholder="اكتبي اسم المستفيدة" autocomplete="off"></span></label>
     <label class="ad-field"><span>حالة الإتمام</span><select id="adDone">${opt('all', 'الكل', q.done)}${opt('done', 'مكتملة', q.done)}${opt('open', 'غير مكتملة', q.done)}</select></label>
-    <label class="ad-field"><span>حالة الشهادة</span><select id="adCert">${opt('all', 'الكل', q.cert)}${opt('valid', 'صادرة', q.cert)}${opt('none', 'لم تصدر', q.cert)}</select></label>
+    <label class="ad-field"><span>حالة الشهادة</span><select id="adCert">${opt('all', 'الكل', q.cert)}${opt('valid', 'صادرة', q.cert)}${opt('none', 'لم تصدر', q.cert)}${opt('revoked', 'ملغاة', q.cert)}</select></label>
     <button type="button" class="ad-btn ghost" data-clear>${ico('close')}<span>مسح عوامل التصفية</span></button>
    </div>
    <p class="ad-count" role="status" aria-live="polite">عدد النتائج: <b id="adCount">${all.length}</b> من ${c.rows.length} مشاركة</p>`;
@@ -160,9 +160,9 @@
     <h2>${r.t}</h2><p class="ad-rp-f">${r.f.map(x => `<span class="ad-fmt ${x.toLowerCase()}">${x}</span>`).join('')}</p>
     <p class="ad-rp-d">${r.d}</p>
     <div class="ad-rp-act">${r.f.map(f => `<button type="button" class="ad-btn" data-preview="${r.id}" data-fmt="${f}">${ico('view')}<span>معاينة${r.f.length > 1 ? ' ' + f : ''}</span></button>`).join('')}
-     <button type="button" class="ad-btn ghost" disabled aria-describedby="dl-note">${ico('download')}<span>تحميل</span></button></div>
+     ${r.f.map(f => `<button type="button" class="ad-btn gold" data-export="${r.id}" data-fmt="${f}" aria-describedby="dl-note">${ico('download')}<span>تحميل ${f}</span></button>`).join('')}</div>
    </article>`).join('')}</div>
-   <p class="ad-note" id="dl-note">${ico('about')}<span>المعاينة ببيانات افتراضية وبحسب المسار والفترة المحددين. يتاح التحميل بعد اعتماد التصميم وربط البيانات الفعلية.</span></p>`;
+   <p class="ad-note" id="dl-note">${ico('about')}<span>${A.data.mode === 'demo' ? 'نسخة تجريبية: الملفات ببيانات افتراضية وعليها وسم «نسخة تجريبية». ' : ''}يُنشأ الملف عند الطلب بالمسار والفترة المحددين أعلى الصفحة، ولا تُحفظ منه نسخة في المنصة. كشفا المستفيدات والشهادات فيهما أسماء: احفظيهما في مكان آمن.</span></p>`;
  }
 
  A.views = { PAGE, overview, analysis, records, person, reports, REPORTS, names };

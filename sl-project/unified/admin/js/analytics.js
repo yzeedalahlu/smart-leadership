@@ -101,7 +101,7 @@
   const s = norm(q.search);
   return rows.filter(x => (!s || norm(x.display_name).includes(s))
    && (!q.done || q.done === 'all' || (q.done === 'done' ? x.status === 'completed' : x.status !== 'completed'))
-   && (!q.cert || q.cert === 'all' || (q.cert === 'valid' ? x.certificate_status === 'valid' : x.certificate_status !== 'valid')));
+   && (!q.cert || q.cert === 'all' || (q.cert === 'valid' ? x.certificate_status === 'valid' : q.cert === 'revoked' ? x.certificate_status === 'revoked' : x.certificate_status !== 'valid')));
  }
 
  A.analytics = { TRACKS, TRACK_APPS, APPS, r1, day, addDays, range, filter, summary, byTrack, byApp, timeline, records, norm };

@@ -41,6 +41,7 @@ const MIRROR = { 0x28: 0x29, 0x29: 0x28, 0x5B: 0x5D, 0x5D: 0x5B, 0x7B: 0x7D, 0x7
 function dirClass(c) {
   if ((c >= 0x0590 && c <= 0x08FF) || (c >= 0xFB1D && c <= 0xFDFF) || (c >= 0xFE70 && c <= 0xFEFF)) {
     if (c >= 0x0660 && c <= 0x0669) return 'EN';
+    if (c === 0x060C || c === 0x061B || c === 0x061F || c === 0x066B || c === 0x066C) return 'N';   // الفاصلة والفاصلة المنقوطة وعلامة الاستفهام العربية محايدة
     return 'R';
   }
   if ((c >= 0x30 && c <= 0x39)) return 'EN';
@@ -52,6 +53,12 @@ function dirClass(c) {
 function runs(cps) {
   const cls = cps.map(dirClass), n = cps.length, ltr = new Array(n).fill(false);
   for (let i = 0; i < n; i++) if (cls[i] === 'L' || cls[i] === 'EN') ltr[i] = true;
+  // الإشارات الملاصقة للأرقام جزء منها (+5، −3.3، 52%)، كما في قاعدتي ES/ET في يونيكود
+  const SIGN = new Set([0x2B, 0x2D, 0x2212, 0x25, 0x066A, 0xB1]);
+  for (let i = 0; i < n; i++) {
+    if (!SIGN.has(cps[i])) continue;
+    if ((i + 1 < n && cls[i + 1] === 'EN') || (i > 0 && cls[i - 1] === 'EN' && (cps[i] === 0x25 || cps[i] === 0x066A))) ltr[i] = true;
+  }
   // المحايد بين مقطعين يساريين يتبعهما (مثل 2026-12-18 أو Ali Ahmed)
   for (let i = 0; i < n; i++) {
     if (cls[i] !== 'N') continue;
@@ -97,7 +104,8 @@ function applyLigatures(lookups, seq) {
 
 // تشكيل نص كامل للعرض: يعيد { glyphs: [{gid, text, adv}], width } بوحدات الخط
 export function shape(font, text) {
-  const cps = Array.from(text.normalize('NFC')).map(c => c.codePointAt(0));
+  // محارف التحكم في الاتجاه (LRI/PDI/LRM…) لا تُرسم؛ الأرقام وإشاراتها تُعزل تلقائيًا أعلاه
+  const cps = Array.from(String(text).normalize('NFC')).map(c => c.codePointAt(0)).filter(c => !(c === 0x200E || c === 0x200F || c === 0x061C || (c >= 0x202A && c <= 0x202E) || (c >= 0x2066 && c <= 0x2069)));
   const f = forms(cps);
   const G = font.gsub;
   const look = G ? { isol: G.lookupsFor('isol'), init: G.lookupsFor('init'), medi: G.lookupsFor('medi'), fina: G.lookupsFor('fina'),

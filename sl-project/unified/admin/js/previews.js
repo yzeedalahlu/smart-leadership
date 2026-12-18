@@ -1,7 +1,7 @@
 /* =====================================================================
    لوحة القيادة المدرسية · نماذج معاينة التقارير والشواهد
-   نماذج عرض فقط ببيانات اللوحة نفسها (المسار والفترة المحددان)؛ لا يُولَّد
-   أي ملف ولا يُنفَّذ أي تصدير في هذه المرحلة.
+   معاينة سريعة ببيانات اللوحة نفسها (المسار والفترة المحددان)؛ والملفات
+   الفعلية (PDF وExcel) يولّدها exports.js عند الضغط على «تحميل».
    النصوص التعريفية من مصادر المنصة المعتمدة: approved.js (عن المبادرة)
    و v3-content.js (الأهداف واسم المدرسة)، دون نسخها هنا.
    ===================================================================== */
@@ -23,7 +23,7 @@
   return `من ${r.from ? A.fmtShort(r.from) : 'البداية'} إلى ${r.to ? A.fmtShort(r.to) + ' ' + r.to.slice(0, 4) : 'اليوم'}`;
  }
  const trackText = c => !c.f.track || c.f.track === 'all' ? 'جميع المسارات' : L.track(c.f.track);
- const stamp = '<p class="rp-demo">نسخة تجريبية — بيانات افتراضية</p>';
+ const stamp = A.data.mode === 'demo' ? '<p class="rp-demo">نسخة تجريبية — بيانات افتراضية</p>' : '';
  const foot = n => `<footer class="rp-foot"><span>مبادرة القيادة الذكية · إعداد المبادرة وتنفيذها: ${PRINCIPAL}</span><span>صفحة ${n}</span></footer>`;
  const page = (n, body, cls = '') => `<section class="rp-page ${cls}">${stamp}${body}${foot(n)}</section>`;
 
@@ -102,8 +102,8 @@
   const body = id === 'full' ? full(c) : id === 'impact' ? impact(c) : id === 'people' ? people(c) : certs(c, fmt);
   const f = fmt || R.f[0];
   return `<header class="ad-dlg-h"><div><p class="ad-dlg-k">معاينة ${f}</p><h2 id="dlgTitle">${R.t}</h2><p>${esc(trackText(c))} · ${esc(periodText(c))}</p></div>
-   <button type="button" class="ad-btn ghost" disabled title="يتاح بعد اعتماد التصميم وربط البيانات">${ico('download')}<span>تحميل ${f}</span></button></header>
-   <p class="ad-note">${ico('about')}<span>نموذج معاينة ببيانات افتراضية؛ لا يُصدَر الملف في هذه المرحلة.</span></p>
+   <button type="button" class="ad-btn gold" data-export="${id}" data-fmt="${f}">${ico('download')}<span>تحميل ${f}</span></button></header>
+   <p class="ad-note">${ico('about')}<span>معاينة سريعة${A.data.mode === 'demo' ? ' ببيانات افتراضية' : ''}؛ الملف المنزَّل يتضمن الأقسام كاملة بتنسيق الطباعة.</span></p>
    <div class="rp ${f === 'Excel' ? 'is-xl' : 'is-pdf'}" data-doc="${id}-${f}">${body}</div>`;
  }
 
